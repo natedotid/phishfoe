@@ -1,0 +1,968 @@
+/* ── Global CSS: Senior-friendly defaults ───────────────────────────── */
+
+:root {
+  /* Color palette: warm, high-contrast, accessible */
+  --color-bg: #fafaf7;          /* warm white */
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;        /* near-black for max contrast */
+  --color-text-muted: #6b7280;
+  --color-primary: #006bb6;     /* navy: brand base, links, all primary CTAs (white text 5.56:1) */
+  --color-primary-deep: #005a99; /* hover/pressed: white text 7.19:1 */
+  --color-primary-light: #00aeef; /* cyan: graphics only (brand gradient, hover tints) */
+  --color-success: #0f766e;     /* teal: white text 5.47:1, on success-bg 4.83:1 */
+  --color-success-bg: #d1fae5;
+  --color-warning: #b45309;     /* amber: caution semantics only (icons, borders, text on warning-bg 4.51:1) */
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-text: #b91c1c; /* danger text on danger-bg (5.30:1) */
+  --color-danger-bg: #fee2e2;
+  --color-info: #006bb6;        /* info: unified with brand blue (on info-bg 4.96:1) */
+  --color-info-bg: #cffafe;     /* light cyan: matches PF logo palette */
+  --color-border: #e5e7eb;
+  --color-nav-bg: #ffffff;
+
+  /* Typography: large, readable */
+  --font-base: 18px;            /* larger base for senior readability */
+  --font-sm: 16px;
+  --font-lg: 24px;
+  --font-xl: 32px;
+  --font-2xl: 40px;
+  --line-height: 1.6;
+
+  /* Spacing: generous for large touch targets */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Border radius: friendly rounded */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows: soft and subtle */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* Nav height */
+  --nav-height: 80px;
+
+  /* Brand header height */
+  --brand-height: 64px;
+}
+
+/* ── Dark mode palette ───────────────────────────────────────────────── */
+
+[data-theme="dark"] {
+  --color-bg: #111111;
+  --color-surface: #1e1e1e;
+  --color-text: #f0f0f0;
+  --color-text-muted: #9ca3af;
+  --color-primary: #38bdf8;     /* sky blue: near-black text 8.28:1 */
+  --color-primary-light: #7dd3fc; /* button hover fill (near-black text) */
+  --color-success: #2dd4bf;
+  --color-success-bg: #064e3b;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #451a03;
+  --color-danger: #f87171;
+  --color-danger-text: #fecaca;
+  --color-danger-bg: #450a0a;
+  --color-info: #7dd3fc;
+  --color-info-bg: #0c4a6e;
+  --color-border: #333333;
+  --color-nav-bg: #1e1e1e;
+}
+
+/* ── Reset & base ────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--font-sm);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-height) + var(--space-lg));
+}
+
+.page {
+  padding: var(--space-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+
+h1 { font-size: var(--font-2xl); line-height: 1.25; margin-bottom: var(--space-sm); }
+h2 { font-size: var(--font-xl); line-height: 1.3; margin-bottom: var(--space-md); }
+h3 { font-size: var(--font-lg); line-height: 1.35; margin-bottom: var(--space-sm); }
+
+/* ── Buttons: large touch targets ───────────────────────────────────── */
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-sm);
+  line-height: 1.4;
+  padding: var(--space-md) var(--space-lg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  padding: var(--space-lg) var(--space-xl);
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-deep);
+}
+
+/* Secondary buttons */
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+
+.btn-success {
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  padding: var(--space-lg) var(--space-xl);
+  width: 100%;
+  text-align: center;
+}
+
+.btn-success:hover {
+  background: var(--color-primary-deep);
+}
+
+/* ── Safe Area Insets (iPhone notch/Dynamic Island) ── */
+/* body padding-top is set inline in app.html for all modes. */
+/* In standalone mode: */
+/*   A fixed <div> fills the top safe area (notch) with solid background. */
+/*   The header sticks at env(safe-area-inset-top) so it never goes behind the status bar. */
+/*   The nav bar is taller (88px) for comfortable icon + label spacing. */
+/*   A fixed pseudo-element on body fills the bottom safe area. */
+
+@media (display-mode: standalone) {
+  /* Standalone nav is taller (88px): sync the bottom-padding token with it
+     so the last line of content isn't hidden behind the nav. */
+  :root {
+    --nav-height: 88px;
+  }
+
+  /* Top safe area bar: real element (iOS Safari breaks position:fixed on pseudo-elements). */
+  /* CSS vars don't work in inline style attributes, so all styling is here. */
+  .safe-area-bar {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top);
+    background: var(--color-surface);
+    z-index: 51;
+  }
+
+  /* Header sticks below the safe area bar, not at the viewport edge. */
+  .brand-header {
+    top: env(safe-area-inset-top) !important;
+  }
+
+  .bottom-nav {
+    bottom: 0 !important;
+    height: var(--nav-height);
+  }
+
+  /* Bottom safe area overlay. */
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-bottom);
+    background: var(--color-nav-bg);
+    z-index: 99;
+  }
+}
+
+/* ── Landscape Mode ── */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-container {
+    max-width: 90vw;
+  }
+
+  .bottom-nav {
+    max-width: 90vw;
+  }
+}
+
+/* ── Focus states ─────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  transition: background-color 0.2s;
+}
+
+/* ── Progress bars ───────────────────────────────────────────────────── */
+
+.progress-bar {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+/* ── Search input ────────────────────────────────────────────────────── */
+
+.search-input {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--font-base);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* ── Badge / Tag pills ──────────────────────────────────────────────── */
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+/* ── Bottom nav ──────────────────────────────────────────────────────── */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  height: 76px;
+  background: var(--color-nav-bg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 10px var(--space-md);
+  font-size: var(--font-base);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-width: 64px;
+}
+
+.nav-item.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.nav-icon {
+  font-size: 32px;
+}
+
+/* ── Stats grid ──────────────────────────────────────────────────────── */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* ── Category grid ──────────────────────────────────────────────────── */
+
+.category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.category-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: background-color 0.2s;
+}
+
+.category-card:hover {
+  background: #f9fafb;
+}
+
+[data-theme="dark"] .category-card:hover {
+  background: #2a2a2a;
+}
+
+.category-icon {
+  font-size: 32px;
+  width: 48px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.category-info h3 {
+  margin: 0;
+  font-size: var(--font-base);
+}
+
+.category-info p {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+}
+
+/* ── Scenario card (email mockup) ───────────────────────────────────── */
+
+.scenario-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+
+/* ── Quiz buttons ───────────────────────────────────────────────────── */
+
+.quiz-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: 0;
+}
+
+.quiz-btn {
+  font-size: var(--font-xl);
+  padding: var(--space-lg) var(--space-xl);
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 300px;
+}
+
+.quiz-btn-real {
+  background: #fff;
+  color: var(--color-text);
+  border: 3px solid var(--color-border);
+}
+
+[data-theme="dark"] .quiz-btn-real {
+  background: #2a2a2a;
+}
+
+/* Dark success text: brighter than the token's teal for readability on the dark success bg. */
+[data-theme="dark"] .feedback-correct {
+  color: #a7f3d0;
+}
+
+/* Dark CTAs: the sky-blue primary fill needs near-black text (white fails at 2.1:1). */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-success {
+  color: #111827;
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-success:hover {
+  background: var(--color-primary-light);
+}
+
+[data-theme="dark"] .card {
+  border: 1px solid var(--color-border);
+}
+
+.quiz-btn-scam {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  border: 3px solid var(--color-danger);
+}
+
+/* ── Feedback section ───────────────────────────────────────────────── */
+
+.feedback-result {
+  text-align: center;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+}
+
+.feedback-correct {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.feedback-wrong {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.feedback-takeaway {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  margin-top: var(--space-sm);
+}
+
+.red-flag-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0;
+}
+
+.red-flag-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.red-flag-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Misc helpers ───────────────────────────────────────────────────── */
+
+.text-center { text-align: center; }
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.w-full { width: 100%; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.text-muted { color: var(--color-text-muted); }
+
+/* ── Bulletins (feed + detail) ────────────────────────────────────────── */
+/* Uses only tokens
+   defined in :root / [data-theme="dark"] above. */
+
+.back-btn {
+  display: inline-block;
+  font-size: var(--font-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--color-info-bg);
+}
+
+.bulletin-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  transition: box-shadow 0.2s, background-color 0.2s;
+  border-left: 4px solid var(--color-primary);
+}
+
+.bulletin-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.bulletin-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.bulletin-card-title {
+  font-size: var(--font-base);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.bulletin-card-blurb {
+  font-size: var(--font-sm);
+  color: var(--color-text);
+  line-height: 1.5;
+  margin: var(--space-sm) 0;
+}
+
+.bulletin-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.bulletin-card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.bulletin-card-date {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-right: auto;
+}
+
+.bulletin-card-targets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.bulletin-card-link {
+  font-size: var(--font-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bulletin-card-link:hover {
+  text-decoration: underline;
+}
+
+.vector-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vector-badge-email { background: #dbeafe; color: #1d4ed8; }
+.vector-badge-sms { background: #dcfce7; color: #15803d; }
+.vector-badge-call { background: #fef3c7; color: #b45309; }
+.vector-badge-social { background: #f3e8ff; color: #7c3aed; }
+.vector-badge-mail { background: #ffe4e6; color: #be123c; }
+.vector-badge-web { background: #cffafe; color: #0e7490; }
+
+[data-theme="dark"] .vector-badge-email { background: #1e3a5f; color: #93c5fd; }
+[data-theme="dark"] .vector-badge-sms { background: #14532d; color: #86efac; }
+[data-theme="dark"] .vector-badge-call { background: #451a03; color: #fcd34d; }
+[data-theme="dark"] .vector-badge-social { background: #3b0764; color: #c4b5fd; }
+[data-theme="dark"] .vector-badge-mail { background: #4c0519; color: #fda4af; }
+[data-theme="dark"] .vector-badge-web { background: #164e63; color: #67e8f9; }
+
+.target-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+}
+
+.bulletin-detail-header {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bulletin-detail-title {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: var(--space-md);
+}
+
+.bulletin-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.bulletin-detail-body p {
+  font-size: var(--font-base);
+  line-height: var(--line-height);
+  margin-bottom: var(--space-md);
+}
+
+.bulletin-detail-section {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.bulletin-detail-section h2 {
+  font-size: var(--font-base);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.bulletin-detail-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bulletin-detail-section li {
+  padding: var(--space-sm) 0;
+  padding-left: var(--space-lg);
+  position: relative;
+  font-size: var(--font-base);
+  line-height: 1.5;
+}
+
+.bulletin-detail-section li::before {
+  content: "\26a0";
+  position: absolute;
+  left: 0;
+  color: var(--color-warning);
+}
+
+.what-to-do-box {
+  background: var(--color-info-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  font-size: var(--font-base);
+  line-height: 1.5;
+}
+
+.bulletin-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--font-sm);
+}
+
+.bulletin-source:hover {
+  text-decoration: underline;
+}
+
+.intro-tagline {
+  font-size: var(--font-xl);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-sm) 0;
+  text-align: center;
+}
+
+.no-results {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-md);
+}
+
+.feed-section {
+  margin-bottom: var(--space-2xl);
+}
+
+.feed-section-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+}
+
+.archive-section {
+  margin-top: var(--space-xl);
+}
+
+.archive-toggle {
+  display: inline-block;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.archive-toggle:hover {
+  background: var(--color-info-bg);
+}
+
+@media (max-width: 480px) {
+  .bulletin-detail-title { font-size: var(--font-lg); }
+  .bulletin-card { padding: var(--space-md); }
+  .back-btn { margin-bottom: var(--space-xs); }
+}
+
+/* ── Mobile-Specific Overrides ── */
+
+@media (max-width: 480px) {
+  /* Compress font sizes for narrow screens while keeping senior readability */
+  :root {
+    --font-xl: 24px;     /* was 32px */
+    --font-lg: 20px;     /* was 24px */
+    --font-base: 17px;   /* was 18px: minimal reduction */
+  }
+
+  /* Headings compress more aggressively */
+  h1 { font-size: 28px; }  /* was --font-2xl (40px) */
+  h2 { font-size: 22px; }  /* was --font-xl (32px) */
+  h3 { font-size: 18px; }  /* was --font-lg (24px) */
+
+  /* Tighter page padding */
+  .page { padding: var(--space-md); }
+
+  /* Quiz buttons scale down, full-width within container */
+  .quiz-btn {
+    font-size: 22px;
+    padding: var(--space-md) var(--space-lg);
+    max-width: 260px;
+  }
+
+  /* Bottom nav compacting */
+  .nav-icon {
+    font-size: 26px;
+    line-height: 1;              /* prevents emoji ascender bleed above container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-item {
+    font-size: 14px;
+    padding: 6px var(--space-sm) 4px;
+  }
+
+  .bottom-nav {
+    height: 68px;
+    overflow: hidden;
+    align-items: flex-end;
+  }
+
+  /* Stat values less massive */
+  .stat-value { font-size: 32px; }
+
+  /* Category icons smaller */
+  .category-icon { font-size: 26px; width: 40px; }
+
+  /* Feedback takeaway smaller on mobile */
+  .feedback-takeaway { font-size: var(--font-base); }
+
+  /* Feedback result tighter */
+  .feedback-result {
+    padding: var(--space-md);
+    font-size: var(--font-lg);
+  }
+}
+
+/* ── Standalone Nav Override ── */
+/* MUST come after the mobile @media block so source order wins on iPhone. */
+@media (display-mode: standalone) {
+  .bottom-nav {
+    height: 88px;
+    overflow: visible;
+    align-items: center;
+  }
+
+  .bottom-nav .nav-item {
+    padding: 12px var(--space-md) 8px;
+  }
+}
+
+/* ── Desktop (≥1024px) ───────────────────────────────────────────────── */
+/* Desktop shell: wider centered frame, top nav (see +layout.svelte), and
+   multi-column page layouts. Everything below 1024px (all phones in both
+   orientations and the iPad-portrait PWA) keeps the mobile layout as-is. */
+
+@media (min-width: 1024px) {
+  /* Widen the app frame and drop the bottom-nav clearance */
+  .app-container {
+    max-width: 880px;
+    padding-bottom: var(--space-xl);
+  }
+
+  .page {
+    padding: var(--space-xl);
+  }
+
+  /* Navigation moves to the header. Hide the bottom nav */
+  .bottom-nav {
+    display: none;
+  }
+
+  /* Quiz answer buttons: styled in QuizFlow.svelte's scoped styles. A
+     global .quiz-buttons override there lost the specificity fight against
+     the scoped selector and the buttons stacked at full column width. */
+
+  /* Bulletins feed + archive: two-column card grids */
+  .feed-section,
+  .archive-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  .feed-section-title,
+  .archive-toggle {
+    grid-column: 1 / -1;
+  }
+
+  /* Grid gap replaces the cards' stack margin */
+  .feed-section .bulletin-card,
+  .archive-section .bulletin-card {
+    margin-bottom: 0;
+  }
+
+  /* Articles: cap at a comfortable reading measure */
+  .entry-article,
+  .bulletin-detail,
+  .help-article {
+    max-width: 72ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,101 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { saveSession, loadSession, clearSession, type QuizSession } from './quiz-session';
+
+const STORAGE_KEY = 'pflearn_quiz_session';
+
+// ── Helpers ─────────────────────────────────────────────────────────
+
+function makeStorage(): Storage {
+	const map = new Map<string, string>();
+	return {
+		getItem: (key: string) => {
+			const value = map.get(key);
+			return value === undefined ? null : value;
+		},
+		setItem: (key: string, value: string) => {
+			map.set(key, String(value));
+		},
+		removeItem: (key: string) => {
+			map.delete(key);
+		},
+		clear: () => {
+			map.clear();
+		},
+		key: (index: number) => [...map.keys()][index] ?? null,
+		get length() {
+			return map.size;
+		}
+	};
+}
+
+function makeSession(overrides: Partial<QuizSession> = {}): QuizSession {
+	return {
+		questionCount: 3,
+		correctInSession: 1,
+		shownIds: ['bank_001', 'gov_002'],
+		currentScenarioId: 'bank_003',
+		currentAnswered: false,
+		...overrides
+	};
+}
+
+// ── Tests ───────────────────────────────────────────────────────────
+
+describe('quiz-session', () => {
+	beforeEach(() => {
+		vi.stubGlobal('localStorage', makeStorage());
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it('round-trips a saved session', () => {
+		const session = makeSession();
+		saveSession(session);
+		expect(loadSession()).toEqual(session);
+	});
+
+	it('returns null when nothing is saved', () => {
+		expect(loadSession()).toBeNull();
+	});
+
+	it('returns null for corrupt JSON', () => {
+		localStorage.setItem(STORAGE_KEY, '{not json');
+		expect(loadSession()).toBeNull();
+	});
+
+	it('returns null when required fields are missing or wrong-typed', () => {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify({ questionCount: '3' }));
+		expect(loadSession()).toBeNull();
+
+		localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...makeSession(), currentAnswered: 'no' }));
+		expect(loadSession()).toBeNull();
+
+		localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...makeSession(), shownIds: 'bank_001' }));
+		expect(loadSession()).toBeNull();
+	});
+
+	it('clears a saved session', () => {
+		saveSession(makeSession());
+		clearSession();
+		expect(loadSession()).toBeNull();
+	});
+
+	it('keeps working when storage is unavailable', () => {
+		vi.stubGlobal('localStorage', {
+			getItem: () => {
+				throw new Error('denied');
+			},
+			setItem: () => {
+				throw new Error('denied');
+			},
+			removeItem: () => {
+				throw new Error('denied');
+			}
+		});
+		expect(() => saveSession(makeSession())).not.toThrow();
+		expect(loadSession()).toBeNull();
+		expect(() => clearSession()).not.toThrow();
+	});
+});
