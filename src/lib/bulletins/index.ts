@@ -81,6 +81,24 @@ export interface BulletinEntry {
 // Newest first. Each id is YYYY-MM-DD-slug, where the date is the published date; the id is also the page URL, so never change one.
 export const bulletins: BulletinEntry[] = [
   {
+    id: '2026-12-10-fake-seasonal-job-ads',
+    published: '2026-12-10',
+    title: 'Fake Seasonal Job Ads Pose as Companies You Know and Ask for Your Social Security Number',
+    blurb: 'Scammers post temporary job ads on job websites and social media, posing as companies you know that are likely hiring for the holidays. When you click to apply, you land on a site that has nothing to do with that company, and the application asks for your driver\'s license, Social Security or bank account number.',
+    body: 'The FTC warns that the holidays bring more opportunities for seasonal work, and some of the temporary job postings on job websites and social media are scams. Scammers post job ads posing as companies you know, which are likely hiring for the holidays.\n\nThe giveaway comes when you click to apply: you are redirected to a site that has nothing to do with the company you thought you were applying to. There, the application asks for your driver\'s license, Social Security or bank account number. According to the FTC, employers don\'t usually require that level of information before you get an offer.\n\nBefore you fill anything in, look at the web address and confirm that it\'s the employer\'s website. If you\'re not sure, contact the employer at a phone number or email address you know is real. It also helps to describe the offer to someone you trust, which gives you time to confirm that the offer is real. More tips on spotting job scams are at ftc.gov/jobscams.',
+    vector: 'web',
+    targets: ['job-seekers'],
+    scamopediaCategory: 'employment',
+    sourceUrl: 'https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams',
+    sourceName: 'FTC Consumer Alert',
+    whatToLookFor: [
+      'A seasonal job ad from a company you know that, when you click to apply, sends you to a site that has nothing to do with that company',
+      'A web address that is not the employer\'s own website',
+      'An application that asks for your driver\'s license, Social Security or bank account number before you get an offer',
+    ],
+    whatToDo: 'Confirm the web address is the employer\'s website before entering any information, and if you\'re not sure, contact the employer at a phone number or email address you know is real. Describe the offer to someone you trust before you share personal details.',
+  },
+  {
     id: '2026-12-03-home-warranty-letter-scam',
     published: '2026-12-03',
     title: 'Home Warranty Letters That Seem to Come From Your Mortgage or Utility Company May Be a Scam',
