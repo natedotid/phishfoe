@@ -19,7 +19,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 Some of these are enforced by tests:
 
-- Feedback and articles use plain language, no em dashes, and no "we" or "us".
+- Feedback, articles and page text use plain language, no em dashes, and no first-person words like "I", "we" or "us". Quoted scam messages are the exception.
 - A scam has 2 to 4 red flags; a real message has none.
 - Any claim that an organization "will never" do something must match that organization's own published guidance, with a link in the pull request.
 - Message text uses timeless dates ("Tuesday", "next month"), not calendar dates.
