@@ -470,13 +470,16 @@ a:focus-visible {
   max-width: 300px;
 }
 
-.quiz-btn-real {
+/* REAL and SCAM look the same, so the buttons never hint at the answer. */
+.quiz-btn-real,
+.quiz-btn-scam {
   background: #fff;
   color: var(--color-text);
   border: 3px solid var(--color-border);
 }
 
-[data-theme="dark"] .quiz-btn-real {
+[data-theme="dark"] .quiz-btn-real,
+[data-theme="dark"] .quiz-btn-scam {
   background: #2a2a2a;
 }
 
@@ -498,12 +501,6 @@ a:focus-visible {
 
 [data-theme="dark"] .card {
   border: 1px solid var(--color-border);
-}
-
-.quiz-btn-scam {
-  background: var(--color-danger-bg);
-  color: var(--color-danger-text);
-  border: 3px solid var(--color-danger);
 }
 
 /* ── Feedback section ───────────────────────────────────────────────── */

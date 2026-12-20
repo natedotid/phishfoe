@@ -118,6 +118,12 @@
 				{onfinish ? 'Finish Quiz' : 'Next Challenge'}
 			</button>
 		</div>
+
+		<!-- The message stays on screen so the feedback can be checked against it. -->
+		<section class="message-again" aria-labelledby="message-again-heading">
+			<h3 id="message-again-heading" class="message-again-heading">The message</h3>
+			<ScenarioCard {scenario} highlighted={false} answerRevealed={null} />
+		</section>
 	{/if}
 
 	{#if showModal}
@@ -130,6 +136,17 @@
 </div>
 
 <style>
+	.message-again {
+		margin-top: var(--space-lg);
+	}
+
+	.message-again-heading {
+		font-size: var(--font-base);
+		font-weight: 700;
+		color: var(--color-text-muted);
+		margin: 0 0 var(--space-sm);
+	}
+
 	.quiz-container {
 		display: flex;
 		flex-direction: column;
