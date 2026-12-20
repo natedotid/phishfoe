@@ -45,7 +45,7 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   bank_004: 'credit_card_phishing',
   bank_005: 'credit_card_phishing',
   bank_006: 'fake_bank_login',
-  bank_007: 'unauthorized_transfer',
+  bank_007: 'payment_app_scam',
   bank_008: 'credit_card_phishing',
   bank_009: 'fake_bank_login',
   bank_010: 'fake_bank_login',
@@ -57,7 +57,7 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   bank_016: 'credit_card_phishing',
   bank_017: 'fake_bank_login',
   bank_018: 'credit_card_phishing',
-  bank_019: 'unauthorized_transfer',
+  bank_019: 'payment_app_scam',
   // Government Impostors
   gov_001: 'irs_threat',
   gov_002: 'usps_imposter',
@@ -75,7 +75,7 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   gov_014: 'irs_threat',
   gov_015: 'ssa_suspended',
   gov_016: 'ssa_suspended',
-  gov_017: 'usps_imposter',
+  gov_017: 'unpaid_toll_text',
   gov_018: 'usps_imposter',
   gov_019: 'ssa_suspended',
   gov_020: 'irs_threat',
@@ -227,6 +227,11 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   rec_006: 'fund_recovery_scam',
   rec_007: 'fund_recovery_scam',
   rec_008: 'fund_recovery_scam',
+  // Charity & Disaster Relief
+  char_001: 'fake_charity',
+  char_002: 'fake_charity',
+  char_003: 'fake_charity',
+  char_004: 'fake_charity',
 };
 
 function s(id: string, type: ScenarioType, diff: Difficulty, cat: CategoryID, scam: boolean, renderData: Scenario['renderData'], feedback: Scenario['feedback'], scamopediaEntryId?: string): Scenario {
@@ -244,7 +249,7 @@ function s(id: string, type: ScenarioType, diff: Difficulty, cat: CategoryID, sc
 }
 
 // ─────────────────────────────────────────────────────────────────────
-// SCENARIOS: 176 total across 13 categories (108 scam, 68 real)
+// SCENARIOS: 180 total across 14 categories (110 scam, 70 real)
 // Feedback is PhishFoe's own voice: no em dashes, no "we/us". Scam and
 // real message text (renderData) is a mockup and keeps its own style.
 // Every "never" claim about a real organization must match that
@@ -1009,6 +1014,26 @@ s('rec_008', 'email', 2, 'recovery', false,
   { explanation: 'This update comes from your bank about a claim you filed, says there\'s nothing more to do, and points to the number on your card. It asks for no fee or details.', redFlags: [], takeaway: 'Real claim updates come from the institution you filed with. Anyone who contacts you first offering to recover money for a fee is a scammer.' }
 ),
 
+// ═══════════════════════════════════════════════════════════════════
+// CHARITY & DISASTER RELIEF
+// ═══════════════════════════════════════════════════════════════════
+s('char_001', 'call', 2, 'charity', true,
+  { senderName: 'Veterans Support Line', senderAddress: '+18885550146', subject: '', bodyText: '', callMessage: 'Transcript: "Hi, this is Dave, calling on behalf of veterans in your area. We want to thank you for your generous pledge last year! Can we count on you for $50 again this year? The quickest way is a gift card. You can pick one up at the store and read me the numbers."' },
+  { explanation: 'Thanking you for a pledge you don\'t remember is a common trick to make a call feel familiar. Real charities take checks and credit cards. No real charity asks for a donation by gift card.', redFlags: ['Thanks for a pledge you don\'t remember', 'Asks for a gift card', 'No charity name, just "veterans in your area"'], takeaway: 'Ask for the charity\'s exact name, then hang up and look it up yourself. If it checks out, give through its own website by credit card or check.' }
+),
+s('char_002', 'sms', 1, 'charity', true,
+  { senderName: 'Relief Alert', senderAddress: '+19295550113', subject: '', bodyText: 'Families hit by the flooding have lost everything. Every $25 feeds a family tonight. Please give now: {{URL:https://flood-families-relief.org}}' },
+  { explanation: 'Fake "relief" groups appear within hours of a disaster. This one is an unexpected text from an unknown number, with a link to a group you\'ve never heard of.', redFlags: ['Unexpected text from an unknown number', 'Pressure to give tonight', 'Relief group you\'ve never heard of'], takeaway: 'To help after a disaster, give to a charity you already know, on the website you type yourself. If you want to give by text, confirm the number on the charity\'s website first.' }
+),
+s('char_003', 'email', 2, 'charity', false,
+  { senderName: 'Riverbend Food Bank', senderAddress: 'giving@riverbendfoodbank.org', subject: 'Your donation receipt', toAddress: 'you', date: 'Today, 9:05 AM', bodyText: 'Thank you for your gift of $40 on our website yesterday. Please keep this email as your receipt for tax purposes. No goods or services were provided in exchange for your gift.\n\nOur annual report, including how donations are used, is at riverbendfoodbank.org/report.\n\nRiverbend Food Bank' },
+  { explanation: 'This receipt matches a donation you made, comes from the charity\'s own address, and asks for nothing. Charities send receipts like this after you give.', redFlags: [], takeaway: 'A receipt for a gift you remember is normal. If you get one for a donation you didn\'t make, contact the charity using details you look up yourself.' }
+),
+s('char_004', 'web', 2, 'charity', false,
+  { senderName: 'American Red Cross', senderAddress: 'redcross.org', subject: 'Donate Now | American Red Cross', platform: 'Search results', sponsored: false, bodyText: 'Help people affected by disasters. Give online, or donate by phone or mail.' },
+  { explanation: 'This is a regular search result, not an ad, for a charity you know, at its real web address, redcross.org.', redFlags: [], takeaway: 'Check the web address before you give. Donating on a charity\'s own website, by credit card, is one of the safest ways to give.' }
+),
+
 ]; // end scenarios
 
 // ─────────────────────────────────────────────────────────────────────
@@ -1029,6 +1054,7 @@ export const CATEGORY_WEIGHTS: Record<CategoryID, number> = {
   online_shopping: 4,
   employment: 4,
   subscription: 3,
+  charity: 3,
   recovery: 3,
 };
 

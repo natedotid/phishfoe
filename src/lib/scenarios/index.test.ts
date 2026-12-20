@@ -13,8 +13,8 @@ const FIRST_PERSON_PLURAL = /\b(we|we've|we're|we'll|us|our)\b/i;
 // ── Data integrity ──────────────────────────────────────────────────
 
 describe('scenario data integrity', () => {
-	it('has 176 scenarios with unique IDs', () => {
-		expect(scenarios.length).toBe(176);
+	it('has 180 scenarios with unique IDs', () => {
+		expect(scenarios.length).toBe(180);
 		expect(new Set(allIds).size).toBe(allIds.length);
 	});
 

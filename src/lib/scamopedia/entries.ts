@@ -1,4 +1,4 @@
-// Scamopedia content: 13 scam categories
+// Scamopedia content: 14 scam categories
 
 import { categories, type CategoryID } from './categories';
 
@@ -83,6 +83,31 @@ export const entries: ScamopediaEntry[] = [
 		],
 		whatToDo: 'Card networks never email you asking for card details. If you\'re concerned about your card, log in to your card issuer\'s official website directly or call the number on the back of your card.',
 	},
+	{
+		id: 'payment_app_scam',
+		categoryId: 'banking',
+		title: 'Payment App Scams (Zelle, Venmo, Cash App, PayPal)',
+		subtitle: 'I sent you money by mistake. Can you send it back?',
+		description: 'Scams that get you to send money through a payment app, where a payment works like cash and is very hard to get back. In one common version, a stranger "accidentally" pays you and asks for a refund. In another, someone pretending to be your bank tells you to move your money to a new account in your name to keep it safe. Others ask you to pay through an app to claim a prize or to help a relative in an emergency.',
+		redFlags: [
+			'A stranger says they paid you by mistake and asks you to send the money back',
+			'Someone claiming to be your bank tells you to move money to a new account to protect it',
+			'You have to pay through an app to claim a prize or collect winnings',
+			'A relative or friend asks for money by text or social media, out of the blue',
+			'A buyer insists on paying through an app and sends a payment notice before the money shows up in your account'
+		],
+		examples: [
+			{
+				text: '"Hi, sorry to bother you! I just sent you $300 on Cash App by mistake. It was meant for my landlord. Could you please send it back? Thank you so much!"',
+				whyItWorks: 'It plays on your honesty. The "payment" may be a fake notice, or it may come from a stolen account and be taken back later. If you send money back, the only money that\'s gone is yours.'
+			},
+			{
+				text: '"This is the fraud department at your bank. We stopped a suspicious charge, and your account isn\'t safe. To protect your money, we\'ll walk you through moving it to a new account in your name using Zelle."',
+				whyItWorks: 'The caller sounds helpful and urgent, and caller ID may even show your bank\'s name. But the new account belongs to the scammer. Your bank will never call to tell you to transfer money.'
+			}
+		],
+		whatToDo: 'Treat a payment app like cash: send money only to people you know, and double-check who you\'re paying before you tap send. If a stranger pays you by mistake, don\'t send money back yourself. Contact the payment app through the app and let it handle the payment. If someone claiming to be your bank calls, hang up and call the number on the back of your card. If you sent money to a scammer, report it to the app right away, then report it to the FTC at ReportFraud.ftc.gov.'
+	},
 
 	// ── Government Impostors ────────────────────────────────────────────
 	{
@@ -144,6 +169,26 @@ export const entries: ScamopediaEntry[] = [
 			}
 		],
 		whatToDo: 'The USPS will never demand payment by email. If you\'re expecting a package, check tracking at usps.com directly. Report suspicious USPS impersonation emails to uspishsc@usps.gov.'
+	},
+	{
+		id: 'unpaid_toll_text',
+		categoryId: 'government',
+		title: 'Unpaid Toll Texts',
+		subtitle: 'You have an unpaid toll balance. Pay today to avoid a late fee.',
+		description: 'Text messages that pretend to come from a toll program like E-ZPass, SunPass, FasTrak, or TxTag, saying you owe a small amount for an unpaid toll. The link goes to a fake payment page that collects your card number and personal details, such as your driver\'s license number. The FTC says reports of government impostor scams rose 40% in 2025, partly because of these texts.',
+		redFlags: [
+			'A text you weren\'t expecting about an unpaid toll, often for a few dollars',
+			'A deadline of today or tonight, with a late fee or a threat to suspend your vehicle registration',
+			'A link to a website that isn\'t your toll program\'s real website',
+			'A request for your driver\'s license number or card details to clear the balance'
+		],
+		examples: [
+			{
+				text: '"Final notice: Your vehicle has an unpaid toll balance of $4.15. To avoid a $40 late fee and suspension of your registration, pay by 11:59 PM today at toll-balance-pay.com"',
+				whyItWorks: 'Most drivers have used a toll road at some point, so a small balance sounds believable. The amount is low enough to pay without thinking twice, and the deadline and registration threat push you to do it right away.'
+			}
+		],
+		whatToDo: 'Don\'t click the link or reply. If you think you might owe a toll, contact your state\'s toll program using a phone number or website you already know is real, not anything in the text. Report the text with your phone\'s "report junk" option or by forwarding it to 7726 (SPAM), then delete it. If you entered card details, call your card company right away.'
 	},
 
 	// ── Package Delivery ────────────────────────────────────────────────
@@ -872,6 +917,32 @@ export const entries: ScamopediaEntry[] = [
 			}
 		],
 		whatToDo: 'Verify any law firm with your state bar association before paying anything. Real attorneys accept retainers by check, wire to a verified trust account, or credit card, not cryptocurrency.',
+	},
+	{
+		id: 'fake_charity',
+		categoryId: 'charity',
+		title: 'Fake Charities and Disaster Relief Scams',
+		subtitle: 'Families lost everything in the flood. Please give today.',
+		description: 'Scammers pose as charities, especially after a disaster and at the end of the year, when many people give. They use names that sound like well-known charities, impersonate real charities on crowdfunding sites, or call to thank you for a pledge you never made. The donations go to them, not to the cause.',
+		redFlags: [
+			'A name that sounds like a well-known charity, but isn\'t quite the same',
+			'Pressure to give right away, especially over the phone',
+			'Thanks for a pledge you don\'t remember making',
+			'Asks you to pay only by cash, gift card, wire transfer, cryptocurrency, or a payment app',
+			'A charity that seems to have appeared overnight after a disaster or a news story',
+			'A prize or sweepstakes entry promised in return for a donation'
+		],
+		examples: [
+			{
+				text: '"Hi, I\'m calling from the veterans\' relief fund to thank you for your pledge last year. Can we count on you for $50 again today? The quickest way is a gift card or a payment app."',
+				whyItWorks: 'Thanking you for a past pledge makes it feel like you already know them, and a cause like veterans is hard to turn down. Real charities accept checks and credit cards, and they don\'t mind if you take time to look them up first.'
+			},
+			{
+				text: '"Hurricane victims need your help tonight. Families have lost everything. Give $25 now at hurricane-relief-families.org"',
+				whyItWorks: 'After a disaster, people want to help quickly, and scammers count on that. A new website with an emotional story but no details about who runs it or how the money is used is a warning sign.'
+			}
+		],
+		whatToDo: 'Take your time. Before you give, search the charity\'s name plus "complaint," "review," "rating," or "scam," and look it up with BBB Wise Giving Alliance (Give.org) or Charity Watch. Donate through the charity\'s own website, typed in yourself, and pay by credit card or check, which are the safest ways to give. If someone asks you to donate by text, confirm the number on the charity\'s website. Report charity scams to the FTC at ReportFraud.ftc.gov and to your state\'s charity regulator, which you can find at nasconet.org.'
 	}
 ];
 
@@ -897,7 +968,11 @@ const SEARCH_SYNONYMS: Record<string, string[]> = {
 	bitcoin: ['crypto'],
 	ssn: ['social security'],
 	sms: ['text'],
-	'e-mail': ['email']
+	'e-mail': ['email'],
+	ezpass: ['e-zpass'],
+	cashapp: ['cash app'],
+	donation: ['donat'],
+	donations: ['donat']
 };
 
 function escapeRegExp(s: string): string {

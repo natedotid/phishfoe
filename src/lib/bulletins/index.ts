@@ -124,6 +124,7 @@ export const bulletins: BulletinEntry[] = [
     body: 'Ahead of Giving Tuesday 2026, the FTC reminded donors that scammers might use names that sound like a well-known charity, or even impersonate real charities on crowdfunding websites, to confuse people into donating to them instead.\n\nBefore giving, the FTC suggests searching the name of the organization plus the word "complaint," "review," "rating," or "scam," and looking up charities on places like Charity Watch and Give.org. If the request to donate comes on social media, research that, too.\n\nDonate using contact information you know is real. If someone asks you to donate by text, use the charity\'s website to confirm you have the right number. And don\'t donate to anyone who says you can only pay by cash, gift card, wiring money, or cryptocurrency.',
     vector: 'web',
     targets: ['everyone'],
+    scamopediaCategory: 'charity',
     sourceUrl: 'https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday',
     sourceName: 'FTC Consumer Alert',
     whatToLookFor: [
@@ -481,6 +482,7 @@ export const bulletins: BulletinEntry[] = [
     body: 'After every major weather emergency or natural disaster, scammers rush in to steal money meant for relief. They create fake charities that seem official, or they impersonate well-known organizations, hoping the familiar name will draw your donation. Either way, your money goes to the scammer, not the people in need.\n\nBefore you give, do some research: search for the cause using terms like "hurricane relief" or "wildfire recovery," and look charities up on CharityWatch or Give.org to see whether they are established organizations or ones that appeared overnight. If someone asks you to donate by text, check the charity\'s website first and confirm you have the right number. Legitimate charities accept donations in many ways, never only cash, gift cards, wires, or cryptocurrency.',
     vector: 'web',
     targets: ['everyone'],
+    scamopediaCategory: 'charity',
     sourceUrl: 'https://consumer.ftc.gov/consumer-alerts/2026/08/when-donating-support-those-need-not-scammer',
     sourceName: 'FTC Consumer Alert',
     whatToLookFor: [

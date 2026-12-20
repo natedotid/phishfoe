@@ -113,6 +113,17 @@ describe('Scamopedia helpers', () => {
 	it('searchEntries understands a few everyday words', () => {
 		expect(searchEntries('grandson').map((e) => e.id)).toContain('grandparent_scam');
 		expect(searchEntries('bitcoin').map((e) => e.id)).toContain('crypto_scam');
+		expect(searchEntries('ezpass').map((e) => e.id)).toContain('unpaid_toll_text');
+		expect(searchEntries('cashapp').map((e) => e.id)).toContain('payment_app_scam');
+		expect(searchEntries('donation').map((e) => e.id)).toContain('fake_charity');
+	});
+
+	it('searchEntries finds the toll, payment app and charity articles by name', () => {
+		expect(searchEntries('toll')[0].id).toBe('unpaid_toll_text');
+		for (const app of ['zelle', 'venmo', 'cash app', 'paypal']) {
+			expect(searchEntries(app)[0].id, app).toBe('payment_app_scam');
+		}
+		expect(searchEntries('charity')[0].id).toBe('fake_charity');
 	});
 
 	it('searchEntries also searches examples and category names', () => {

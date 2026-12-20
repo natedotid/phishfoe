@@ -4,8 +4,8 @@ PhishFoe is a free way to practice spotting phishing and scam messages, at [phis
 
 ## What's in it
 
-- The quiz: 176 realistic emails, texts, calls, social media messages and web pages, a mix of scams and real messages, with feedback on every answer.
-- The Scamopedia: 40 articles in 13 categories, each with the red flags, examples, and what to do.
+- The quiz: 180 realistic emails, texts, calls, social media messages and web pages, a mix of scams and real messages, with feedback on every answer.
+- The Scamopedia: 43 articles in 14 categories, each with the red flags, examples, and what to do, plus a search box.
 - The Bulletins: summaries of current scam alerts from official sources, each linking to the original alert.
 - The "Think you've been scammed?" guide: what to do after a scam, from stopping a payment to reporting it.
 - Stats: your quiz accuracy and the scam categories you missed, with links to the matching Scamopedia articles.

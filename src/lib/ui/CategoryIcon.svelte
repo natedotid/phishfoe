@@ -3,6 +3,7 @@
 	import type { CategoryID } from '$lib/scamopedia/categories';
 	import Briefcase from '@lucide/svelte/icons/briefcase';
 	import CreditCard from '@lucide/svelte/icons/credit-card';
+	import HandHeart from '@lucide/svelte/icons/hand-heart';
 	import Heart from '@lucide/svelte/icons/heart';
 	import Landmark from '@lucide/svelte/icons/landmark';
 	import Laptop from '@lucide/svelte/icons/laptop';
@@ -30,6 +31,7 @@
 		investment: TrendingUp,
 		subscription: RefreshCw,
 		healthcare: Stethoscope,
+		charity: HandHeart,
 		recovery: LifeBuoy
 	};
 
