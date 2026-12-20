@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TriangleAlert from '@lucide/svelte/icons/triangle-exclamation-point';
 	import type { Scenario } from '$lib/scenarios';
 	import { recordAnswerSafely } from '$lib/db/store';
 	import ScenarioCard from './ScenarioCard.svelte';
@@ -98,7 +99,7 @@
 					<ul class="red-flag-list">
 						{#each scenario.feedback.redFlags as flag}
 							<li class="red-flag-item">
-								<span class="red-flag-icon">⚠️</span>
+								<span class="red-flag-icon"><TriangleAlert size={20} strokeWidth={2} /></span>
 								{flag}
 							</li>
 						{/each}
@@ -110,7 +111,7 @@
 			<div class="scamopedia-link">
 				<p class="link-text">{scenario.isScam ? 'Want to learn more about this type of scam?' : 'Want to see what makes this one legitimate?'}</p>
 				<button class="link-btn" onclick={() => { trackEvent('scamopedia_opened_from_quiz'); showModal = true; }}>
-					📚 Read more in the Scamopedia
+					Read more in the Scamopedia
 				</button>
 			</div>
 

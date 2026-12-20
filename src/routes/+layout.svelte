@@ -1,4 +1,9 @@
 <script lang="ts">
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import ChartColumn from '@lucide/svelte/icons/chart-column';
+	import ListChecks from '@lucide/svelte/icons/list-checks';
+	import Newspaper from '@lucide/svelte/icons/newspaper';
+	import X from '@lucide/svelte/icons/x';
 	import '../styles/globals.css';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
@@ -64,7 +69,7 @@
 				Because the address changed, your earlier stats and settings couldn't come along. Sorry about that!
 				If you added the old app to your home screen, remove it and add this one instead.
 			</p>
-			<button type="button" class="moved-dismiss" onclick={() => (showMovedNotice = false)} aria-label="Dismiss notice">✕</button>
+			<button type="button" class="moved-dismiss" onclick={() => (showMovedNotice = false)} aria-label="Dismiss notice"><X size={20} /></button>
 		</div>
 	{/if}
 
@@ -76,19 +81,19 @@
 	{#if $page.route.id && ($page.route.id as string) !== '/'}
 		<nav class="bottom-nav">
 		<a href="/quiz" class={['nav-item', { active: $page.route.id === '/quiz' }]}>
-			<span class="nav-icon">&#x1f3af;</span>
+			<span class="nav-icon"><ListChecks size={28} strokeWidth={1.75} /></span>
 			<span class="nav-label">Quiz</span>
 		</a>
 		<a href="/scamopedia" class={['nav-item', { active: $page.route.id?.startsWith('/scamopedia') }]}>
-			<span class="nav-icon">&#x1f4da;</span>
+			<span class="nav-icon"><BookOpen size={28} strokeWidth={1.75} /></span>
 			<span class="nav-label">Scamopedia</span>
 		</a>
 		<a href="/scams" class={['nav-item', { active: $page.route.id?.startsWith('/scams') }]}>
-			<span class="nav-icon">&#x1F4F0;</span>
+			<span class="nav-icon"><Newspaper size={28} strokeWidth={1.75} /></span>
 			<span class="nav-label">Bulletins</span>
 		</a>
 		<a href="/stats" class={['nav-item', { active: $page.route.id === '/stats' }]}>
-			<span class="nav-icon">&#x1f4ca;</span>
+			<span class="nav-icon"><ChartColumn size={28} strokeWidth={1.75} /></span>
 			<span class="nav-label">Stats</span>
 		</a>
 	</nav>
@@ -201,8 +206,9 @@
 		background: transparent;
 		border: none;
 		color: inherit;
-		font-size: 16px;
-		line-height: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 		cursor: pointer;
 		border-radius: var(--radius-sm);
 	}

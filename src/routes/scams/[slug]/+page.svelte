@@ -63,7 +63,6 @@
 	<BulletinDetail entry={data.entry} />
 {:else}
 	<div class="no-results">
-		<div class="no-results-icon">🔍</div>
 		<p>Bulletin not found. <a href="/scams">Back to feed</a></p>
 	</div>
 {/if}

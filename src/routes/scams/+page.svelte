@@ -33,7 +33,6 @@
 
 {#if allBulletins.length === 0}
 	<div class="no-results">
-		<div class="no-results-icon">📭</div>
 		<p>No bulletins yet. Check back soon!</p>
 	</div>
 {:else}

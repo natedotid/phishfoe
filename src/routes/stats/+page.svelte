@@ -1,7 +1,8 @@
 <script lang="ts">
+	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { onMount } from 'svelte';
 	import { loadProgress, resetProgress, type UserProgress } from '$lib/db/store';
-	import { categories } from '$lib/scamopedia/entries';
+	import { categories, type CategoryID } from '$lib/scamopedia/entries';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 	import Toast from '$lib/ui/Toast.svelte';
 
@@ -12,9 +13,8 @@
 	let toast = $state<{ message: string; type: 'success' | 'warning' | 'error' } | null>(null);
 
 	interface CategoryStat {
-		categoryId: string;
+		categoryId: CategoryID;
 		categoryName: string;
-		icon: string;
 		correct: number;
 		total: number;
 		accuracy: number;
@@ -57,9 +57,8 @@
 			if (!catInfo) continue;
 
 			categoryBreakdown.push({
-				categoryId: catId,
+				categoryId: catInfo.id,
 				categoryName: catInfo.title,
-				icon: catInfo.icon,
 				correct: stats.correct,
 				total: stats.total,
 				accuracy: Math.round((stats.correct / stats.total) * 100)
@@ -128,13 +127,13 @@
 						<a href="/scamopedia?category={cat.categoryId}" class="category-card-link">
 							<div class="category-review-card">
 								<div class="category-review-header">
-									<span class="category-review-icon">{cat.icon}</span>
+									<span class="category-review-icon"><CategoryIcon id={cat.categoryId} size={28} /></span>
 									<div class="category-review-info">
 										<span class="category-review-name">{cat.categoryName}</span>
 										<span class="category-review-accuracy">{cat.accuracy}% accuracy ({cat.correct}/{cat.total})</span>
 									</div>
 								</div>
-								<span class="category-review-link">📚 Read in Scamopedia →</span>
+								<span class="category-review-link">Read in the Scamopedia →</span>
 							</div>
 						</a>
 					{/each}
@@ -144,7 +143,6 @@
 			{#if progress.totalAttempted > 0}
 				<section class="mt-xl text-center">
 					<div class="empty-state">
-						<span class="empty-state-icon">🎉</span>
 						<h2 class="text-md">No Areas to Review</h2>
 						<p class="text-muted">You've answered correctly in every category you've tried so far. Keep practicing to cover more scam types!</p>
 					</div>
@@ -152,7 +150,6 @@
 			{:else}
 				<section class="mt-xl text-center">
 					<div class="empty-state">
-						<span class="empty-state-icon">🎯</span>
 						<h2 class="text-md">Ready to Start?</h2>
 						<p class="text-muted">Take your first quiz to see your progress here.</p>
 						<a href="/quiz" class="btn-start-quiz">Start Quiz</a>
@@ -236,9 +233,10 @@
 	}
 
 	.category-review-icon {
-		font-size: 28px;
+		display: flex;
+		justify-content: center;
 		min-width: 40px;
-		text-align: center;
+		color: var(--color-primary);
 	}
 
 	.category-review-info {
@@ -297,11 +295,6 @@
 		padding: var(--space-xl);
 	}
 
-	.empty-state-icon {
-		font-size: 48px;
-		display: block;
-		margin-bottom: var(--space-md);
-	}
 
 	/* ── Reset Section ── */
 
@@ -386,16 +379,12 @@
 			padding: var(--space-md);
 		}
 
-		.empty-state-icon {
-			font-size: 36px;
-		}
 
 		.category-review-card {
 			padding: var(--space-md);
 		}
 
 		.category-review-icon {
-			font-size: 24px;
 			min-width: 34px;
 		}
 

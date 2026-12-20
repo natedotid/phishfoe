@@ -1,4 +1,6 @@
 <script lang="ts">
+	import TriangleAlert from '@lucide/svelte/icons/triangle-exclamation-point';
+	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { formatDate, type BulletinEntry } from '$lib/bulletins/index.js';
 	import { categories } from '$lib/scamopedia/categories';
 	import { trackEvent } from '$lib/analytics';
@@ -39,7 +41,7 @@
 		<h2>What to look for</h2>
 		<ul>
 			{#each entry.whatToLookFor as item}
-				<li>{item}</li>
+				<li><span class="look-for-icon"><TriangleAlert size={20} /></span><span>{item}</span></li>
 			{/each}
 		</ul>
 	</div>
@@ -56,7 +58,7 @@
 				class="btn-secondary scamopedia-link"
 				onclick={() => trackEvent(`bulletin_scamopedia: ${category.id}`)}
 			>
-				<span aria-hidden="true">{category.icon}</span> Learn more about {category.title} in the Scamopedia →
+				<CategoryIcon id={category.id} size={20} /> Learn more about {category.title} in the Scamopedia →
 			</a>
 		</div>
 	{/if}

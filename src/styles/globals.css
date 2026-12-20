@@ -363,7 +363,9 @@ a:focus-visible {
 }
 
 .nav-icon {
-  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ── Stats grid ──────────────────────────────────────────────────────── */
@@ -395,50 +397,14 @@ a:focus-visible {
   margin-top: var(--space-xs);
 }
 
-/* ── Category grid ──────────────────────────────────────────────────── */
-
-.category-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.category-card {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  transition: background-color 0.2s;
-}
-
-.category-card:hover {
-  background: #f9fafb;
-}
-
-[data-theme="dark"] .category-card:hover {
-  background: #2a2a2a;
-}
+/* ── Category icon ──────────────────────────────────────────────────── */
 
 .category-icon {
-  font-size: 32px;
-  width: 48px;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-}
-
-.category-info h3 {
-  margin: 0;
-  font-size: var(--font-base);
-}
-
-.category-info p {
-  margin: 4px 0 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-sm);
+  color: var(--color-primary);
 }
 
 /* ── Scenario card (email mockup) ───────────────────────────────────── */
@@ -542,9 +508,10 @@ a:focus-visible {
 }
 
 .red-flag-icon {
-  font-size: 20px;
+  display: flex;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 4px;
+  color: var(--color-warning);
 }
 
 /* ── Misc helpers ───────────────────────────────────────────────────── */
@@ -737,17 +704,18 @@ a:focus-visible {
 }
 
 .bulletin-detail-section li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
   padding: var(--space-sm) 0;
-  padding-left: var(--space-lg);
-  position: relative;
   font-size: var(--font-base);
   line-height: 1.5;
 }
 
-.bulletin-detail-section li::before {
-  content: "\26a0";
-  position: absolute;
-  left: 0;
+.look-for-icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-top: 4px;
   color: var(--color-warning);
 }
 
@@ -785,11 +753,6 @@ a:focus-visible {
   text-align: center;
   padding: var(--space-2xl) var(--space-lg);
   color: var(--color-text-muted);
-}
-
-.no-results-icon {
-  font-size: 48px;
-  margin-bottom: var(--space-md);
 }
 
 .feed-section {
@@ -860,12 +823,9 @@ a:focus-visible {
   }
 
   /* Bottom nav compacting */
-  .nav-icon {
-    font-size: 26px;
-    line-height: 1;              /* prevents emoji ascender bleed above container */
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .nav-icon svg {
+    width: 24px;
+    height: 24px;
   }
 
   .nav-item {
@@ -881,9 +841,6 @@ a:focus-visible {
 
   /* Stat values less massive */
   .stat-value { font-size: 32px; }
-
-  /* Category icons smaller */
-  .category-icon { font-size: 26px; width: 40px; }
 
   /* Feedback takeaway smaller on mobile */
   .feedback-takeaway { font-size: var(--font-base); }

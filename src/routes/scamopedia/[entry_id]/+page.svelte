@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Link from '@lucide/svelte/icons/link';
+	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { goto } from '$app/navigation';
 	import { trackEvent } from '$lib/analytics';
 	import { siteUrl, SITE_URL, SITE_NAME, OG_IMAGE } from '$lib/site';
@@ -134,7 +136,7 @@
 		<header class="entry-header">
 			{#if category}
 				<span class="entry-category-badge">
-					<span class="category-icon">{category.icon}</span>
+					<span class="category-icon"><CategoryIcon id={category.id} size={20} /></span>
 					<a href="/scamopedia?category={category.id}" class="category-link" onclick={(e) => { e.preventDefault(); navigateToCategory(category.id); }}>{category.title}</a>
 				</span>
 			{/if}
@@ -191,7 +193,7 @@
 
 	<div class="entry-footer">
 		<button type="button" class="btn-share" onclick={copyLink} aria-label="Copy link to this entry">
-			<span class="share-icon" aria-hidden="true">&#x1f4cb;</span>
+			<span class="share-icon"><Link size={18} /></span>
 			Copy Link
 		</button>
 		<a href="/scamopedia" class="btn-secondary">← Browse all Scamopedia</a>
@@ -257,10 +259,6 @@
 		padding: var(--space-xs) var(--space-md);
 		font-size: var(--font-sm);
 		margin-bottom: var(--space-md);
-	}
-
-	.category-icon {
-		font-size: 16px;
 	}
 
 	.category-link {

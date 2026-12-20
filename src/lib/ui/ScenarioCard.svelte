@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Mail from '@lucide/svelte/icons/mail';
 	import type { Scenario } from '$lib/scenarios';
 
 	interface Props {
@@ -42,7 +43,7 @@
 		<div class="email-card">
 			<!-- Toolbar -->
 			<div class="email-toolbar">
-				<span class="email-icon">✉</span>
+				<span class="email-icon"><Mail size={18} /></span>
 				<span class="email-time">{scenario.renderData.date || 'Today'}</span>
 			</div>
 
@@ -195,7 +196,7 @@
 	   pinned to fixed dark values instead of the app's themed colors. */
 
 	.email-icon {
-		font-size: 1rem;
+		display: inline-flex;
 		opacity: 0.6;
 		color: #475569;
 	}

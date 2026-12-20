@@ -86,3 +86,5 @@ The code is under the MIT License (see `LICENSE`). The written content (the quiz
 Bulletins summarize the public alert each one links to. Most come from U.S. government agencies, whose work is in the public domain. Wording drawn from other publishers, such as AARP or the Better Business Bureau, remains theirs and isn't covered by this license.
 
 Company and agency names in the quiz show what impersonation looks like. They belong to their owners, and PhishFoe isn't affiliated with any of them. The PhishFoe name and logo aren't covered by either license.
+
+Icons are from [Lucide](https://lucide.dev), under the ISC License.

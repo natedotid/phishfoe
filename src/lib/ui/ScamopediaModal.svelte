@@ -1,4 +1,6 @@
 <script lang="ts">
+	import X from '@lucide/svelte/icons/x';
+	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { onMount } from 'svelte';
 	import type { CategoryID } from '$lib/scamopedia/entries';
 	import { categories, getEntriesByCategory, entries as allEntries } from '$lib/scamopedia/entries';
@@ -74,9 +76,10 @@
 		<div class="modal-content" onclick={(e) => e.stopPropagation()} role="document" aria-label="Scamopedia">
 			<div class="modal-header">
 				<h2 class="modal-title">
-					{category?.icon} {category?.title}
+					{#if category}<CategoryIcon id={category.id} size={28} />{/if}
+					{category?.title}
 				</h2>
-				<button class="modal-close" onclick={closeModal} aria-label="Close">✕</button>
+				<button class="modal-close" onclick={closeModal} aria-label="Close"><X size={24} /></button>
 			</div>
 
 			<p class="modal-description">{category?.description}</p>
@@ -91,7 +94,7 @@
 						<p class="entry-description">{entry.description}</p>
 
 						<div class="entry-red-flags">
-							<h4 class="red-flags-heading">🚩 What to Watch For</h4>
+							<h4 class="red-flags-heading">What to Watch For</h4>
 							<ul>
 								{#each entry.redFlags as flag}
 									<li>{flag}</li>
@@ -101,7 +104,7 @@
 
 						{#if entry.examples.length > 0}
 							<div class="entry-example">
-								<h4 class="example-heading">💬 Example</h4>
+								<h4 class="example-heading">Example</h4>
 								{#each entry.examples as example}
 									<blockquote>{example.text}</blockquote>
 									<p class="why-it-works">Why it works: {example.whyItWorks}</p>
@@ -180,8 +183,16 @@
 	}
 
 	.modal-title {
+		display: flex;
+		align-items: center;
+		gap: var(--space-sm);
 		font-size: var(--font-xl);
 		margin: 0;
+	}
+
+	.modal-title :global(svg) {
+		color: var(--color-primary);
+		flex-shrink: 0;
 	}
 
 	.modal-close {

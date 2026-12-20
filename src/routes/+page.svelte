@@ -1,4 +1,7 @@
 <script lang="ts">
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import ListChecks from '@lucide/svelte/icons/list-checks';
+	import Newspaper from '@lucide/svelte/icons/newspaper';
 	import { onMount } from 'svelte';
 	import { loadProgress } from '$lib/db/store';
 	import type { UserProgress } from '$lib/db/store';
@@ -44,7 +47,7 @@
 
 	<nav class="actions">
 		<a href="/quiz" class="action-card action-quiz" onclick={() => trackEvent('nav: quiz')}>
-			<span class="action-icon">🎯</span>
+			<span class="action-icon"><ListChecks size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Quiz</h2>
 				<p>View realistic scenarios. Answer REAL or SCAM, get instant feedback after every attempt.</p>
@@ -64,7 +67,7 @@
 		{/if}
 
 		<a href="/scamopedia" class="action-card action-scamopedia" onclick={() => trackEvent('nav: scamopedia')}>
-			<span class="action-icon">📚</span>
+			<span class="action-icon"><BookOpen size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Scamopedia</h2>
 				<p>A reference guide to the types of scams out there: how they work, red flags, and what to do.</p>
@@ -72,7 +75,7 @@
 		</a>
 
 		<a href="/scams" class="action-card action-scams" onclick={() => trackEvent('nav: current-scams')}>
-			<span class="action-icon">📰</span>
+			<span class="action-icon"><Newspaper size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Bulletins</h2>
 				<p>See the scams targeting real people right now: what to look for and what to do.</p>
@@ -155,7 +158,9 @@
 	}
 
 	.action-icon {
-		font-size: 40px;
+		display: flex;
+		justify-content: center;
+		color: var(--color-primary);
 		min-width: 56px;
 		text-align: center;
 	}
@@ -230,8 +235,12 @@
 		}
 
 		.action-icon {
-			font-size: 32px;
 			min-width: 44px;
+		}
+
+		.action-icon :global(svg) {
+			width: 30px;
+			height: 30px;
 		}
 
 		.action-card {

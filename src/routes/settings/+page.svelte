@@ -106,7 +106,7 @@
 	<!-- ─── Settings Section ─── -->
 	<section class="info-section">
 		<h2 class="section-title">
-			<span class="section-icon" aria-hidden="true">&#9881;</span> Settings
+			Settings
 		</h2>
 
 		<div class="settings-card card">
@@ -153,7 +153,7 @@
 	<!-- ─── Privacy Section ─── -->
 	<section class="info-section">
 		<h2 class="section-title">
-			<span class="section-icon" aria-hidden="true">&#128274;</span> Your Privacy
+			Your Privacy
 		</h2>
 
 		<div class="info-card card">
@@ -181,7 +181,7 @@
 	<!-- ─── Contact Section ─── -->
 	<section class="info-section" id="contact">
 		<h2 class="section-title">
-			<span class="section-icon" aria-hidden="true">&#9993;</span> Get in touch
+			Get in touch
 		</h2>
 
 		<div class="info-card card contact-card">
@@ -262,7 +262,7 @@
 	<!-- ─── About Section ─── -->
 	<section class="info-section">
 		<h2 class="section-title">
-			<span class="section-icon" aria-hidden="true">&#10024;</span> About PhishFoe
+			About PhishFoe
 		</h2>
 
 		<div class="info-card card">
@@ -316,10 +316,6 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-sm);
-	}
-
-	.section-icon {
-		font-size: 24px;
 	}
 
 	/* ─── Settings Card ─── */

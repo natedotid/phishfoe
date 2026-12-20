@@ -1,4 +1,5 @@
 <script lang="ts">
+	import X from '@lucide/svelte/icons/x';
 	import { onMount } from 'svelte';
 
 	interface Props {
@@ -20,7 +21,7 @@
 
 <div class="toast toast-{type}" role="alert">
 	<span class="message">{message}</span>
-	<button type="button" class="toast-dismiss" onclick={() => onclose?.()} aria-label="Dismiss">✕</button>
+	<button type="button" class="toast-dismiss" onclick={() => onclose?.()} aria-label="Dismiss"><X size={20} /></button>
 </div>
 
 <style>
@@ -82,10 +83,10 @@
 		background: none;
 		border: none;
 		color: inherit;
-		font-size: var(--font-lg);
+		display: inline-flex;
+		align-items: center;
 		cursor: pointer;
 		padding: 0 0 0 var(--space-sm);
-		line-height: 1;
 		opacity: 0.7;
 	}
 

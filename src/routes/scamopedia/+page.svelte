@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
@@ -80,7 +81,7 @@
 	<header>
 		{#if sel && contextualCategory}
 			<button type="button" class="contextual-back contextual-back-top" onclick={() => goto('/scamopedia')}>← Browse all categories</button>
-			<h1><span class="h1-icon" aria-hidden="true">{contextualCategory.icon}</span>{contextualCategory.title}</h1>
+			<h1><span class="h1-icon"><CategoryIcon id={contextualCategory.id} size={32} /></span>{contextualCategory.title}</h1>
 			<p class="text-muted">{contextualCategory.description}</p>
 		{:else}
 			<h1>Scamopedia</h1>
@@ -131,7 +132,7 @@
 			<section class="category-section" id={`category-${category.id}`}>
 				{#if !sel}
 					<h2 class="category-heading">
-						<span class="category-icon">{category.icon}</span>
+						<span class="category-icon"><CategoryIcon id={category.id} size={26} /></span>
 						{category.title}
 					</h2>
 					<p class="category-description">{category.description}</p>
@@ -164,7 +165,10 @@
 	}
 
 	.h1-icon {
-		margin-right: var(--space-xs);
+		display: inline-flex;
+		vertical-align: -2px;
+		margin-right: var(--space-sm);
+		color: var(--color-primary);
 	}
 
 	/* ── Back link (filtered view) ── */
@@ -203,10 +207,6 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-sm);
-	}
-
-	.category-icon {
-		font-size: 24px;
 	}
 
 	.category-description {

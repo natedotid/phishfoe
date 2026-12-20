@@ -27,16 +27,9 @@
 					? 'Getting better every round.'
 					: 'Keep practicing. You\'re learning the patterns.'
 	);
-	let icon = $derived(
-		accuracy >= 80 ? '⭐' : accuracy >= 60 ? '👍' : '💪'
-	);
 </script>
 
 <div class="session-summary">
-	<div class="summary-icon">
-		<span>{icon}</span>
-	</div>
-
 	<h2 class="summary-title">Round Complete!</h2>
 	<p class="summary-motivation">{motivation}</p>
 
@@ -80,11 +73,6 @@
 		to { opacity: 1; transform: translateY(0); }
 	}
 
-	.summary-icon span {
-		font-size: 56px;
-		display: block;
-		margin-bottom: var(--space-sm);
-	}
 
 	.summary-title {
 		font-size: var(--font-xl);
@@ -200,9 +188,6 @@
 			padding: var(--space-lg);
 		}
 
-		.summary-icon span {
-			font-size: 44px;
-		}
 
 		.summary-stats {
 			gap: var(--space-lg);
