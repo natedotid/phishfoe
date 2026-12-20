@@ -2,7 +2,7 @@
   "name": "PhishFoe | Practice Spotting Scams",
   "short_name": "PhishFoe",
   "id": "/",
-  "description": "Build your scam-spotting skills with realistic phishing practice.",
+  "description": "Practice spotting scam emails, texts, calls, and more.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fafaf7",

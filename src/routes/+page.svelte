@@ -21,27 +21,26 @@
 
 <svelte:head>
 	<title>PhishFoe | Practice Spotting Phishing Scams</title>
-	<meta name="description" content="Free, private practice spotting scam messages. Realistic emails, texts, and calls with plain-English explanations. No account needed." />
+	<meta name="description" content="Free, private practice spotting scam emails, texts, calls, and more, with a plain-English explanation of every red flag. No account needed." />
 	<link rel="canonical" href={siteUrl('/')} />
 	<meta property="og:title" content="PhishFoe | Practice Spotting Phishing Scams" />
-	<meta property="og:description" content="Free, private practice spotting scam messages. Realistic emails, texts, and calls with plain-English explanations. No account needed." />
+	<meta property="og:description" content="Free, private practice spotting scam emails, texts, calls, and more, with a plain-English explanation of every red flag. No account needed." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={siteUrl('/')} />
 	<meta property="og:image" content={OG_IMAGE} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="PhishFoe | Practice Spotting Phishing Scams" />
-	<meta name="twitter:description" content="Free, private practice spotting scam messages. Realistic emails, texts, and calls with plain-English explanations. No account needed." />
+	<meta name="twitter:description" content="Free, private practice spotting scam emails, texts, calls, and more, with a plain-English explanation of every red flag. No account needed." />
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 
 <div class="landing">
 	<section class="intro">
-		<p class="intro-tagline">A stress-free way to sharpen your scam-spotting skills.</p>
+		<p class="intro-tagline">Practice spotting scams before a real one reaches you.</p>
 		<p class="intro-body">
-			Scammers rely on pressure and surprise. PhishFoe lets you practice spotting their tricks in a calm,
-			no-stakes setting, with realistic emails, texts, and calls, and plain-English explanations of every
-			red flag.
+			Scammers count on pressure and surprise. The quiz shows realistic emails, texts, calls, social
+			media messages, and web pages, some real and some scams, and explains what gives each one away.
 		</p>
 	</section>
 
@@ -50,7 +49,7 @@
 			<span class="action-icon"><ListChecks size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Quiz</h2>
-				<p>View realistic scenarios. Answer REAL or SCAM, get instant feedback after every attempt.</p>
+				<p>Decide whether each message is real or a scam, then see what gave it away.</p>
 			</div>
 		</a>
 
@@ -70,7 +69,7 @@
 			<span class="action-icon"><BookOpen size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Scamopedia</h2>
-				<p>A reference guide to the types of scams out there: how they work, red flags, and what to do.</p>
+				<p>How common scams work, the warning signs, and what to do if one reaches you.</p>
 			</div>
 		</a>
 
@@ -78,7 +77,7 @@
 			<span class="action-icon"><Newspaper size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Bulletins</h2>
-				<p>See the scams targeting real people right now: what to look for and what to do.</p>
+				<p>Scams going around right now, summarized from public alerts.</p>
 			</div>
 		</a>
 

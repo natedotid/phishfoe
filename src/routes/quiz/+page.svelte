@@ -114,17 +114,17 @@
 
 <svelte:head>
 	<title>Quiz | PhishFoe</title>
-	<meta name="description" content="Test your eye with realistic phishing scenarios. Answer REAL or SCAM, get instant feedback after every attempt." />
+	<meta name="description" content="Practice with realistic emails, texts, calls, and more. Decide whether each one is real or a scam, then see what gave it away." />
 	<link rel="canonical" href={siteUrl('/quiz')} />
 	<meta property="og:title" content="Quiz | PhishFoe" />
-	<meta property="og:description" content="Test your eye with realistic phishing scenarios. Answer REAL or SCAM, get instant feedback after every attempt." />
+	<meta property="og:description" content="Practice with realistic emails, texts, calls, and more. Decide whether each one is real or a scam, then see what gave it away." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={siteUrl('/quiz')} />
 	<meta property="og:image" content={OG_IMAGE} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Quiz | PhishFoe" />
-	<meta name="twitter:description" content="Test your eye with realistic phishing scenarios. Answer REAL or SCAM, get instant feedback after every attempt." />
+	<meta name="twitter:description" content="Practice with realistic emails, texts, calls, and more. Decide whether each one is real or a scam, then see what gave it away." />
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 

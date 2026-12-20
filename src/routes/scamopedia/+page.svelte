@@ -3,7 +3,7 @@
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
-	import { categories, getEntriesByCategory, searchEntries, type CategoryID } from '$lib/scamopedia/entries';
+	import { categories, entries, getEntriesByCategory, searchEntries, type CategoryID } from '$lib/scamopedia/entries';
 	import { trackEvent } from '$lib/analytics';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
@@ -50,17 +50,17 @@
 
 <svelte:head>
 	<title>Scamopedia | PhishFoe</title>
-	<meta name="description" content="Your reference guide to the scams you'll actually encounter, and how to spot them. Browse by category, learn the red flags, and know what to do." />
+	<meta name="description" content="How common scams work, the warning signs, and what to do if one reaches you. Browse by category or search." />
 	<link rel="canonical" href={siteUrl('/scamopedia')} />
 	<meta property="og:title" content="Scamopedia | PhishFoe" />
-	<meta property="og:description" content="Your reference guide to the scams you'll actually encounter, and how to spot them. Browse by category, learn the red flags, and know what to do." />
+	<meta property="og:description" content="How common scams work, the warning signs, and what to do if one reaches you. Browse by category or search." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={siteUrl('/scamopedia')} />
 	<meta property="og:image" content={OG_IMAGE} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Scamopedia | PhishFoe" />
-	<meta name="twitter:description" content="Your reference guide to the scams you'll actually encounter, and how to spot them. Browse by category, learn the red flags, and know what to do." />
+	<meta name="twitter:description" content="How common scams work, the warning signs, and what to do if one reaches you. Browse by category or search." />
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 
@@ -72,7 +72,7 @@
 			<p class="text-muted">{contextualCategory.description}</p>
 		{:else}
 			<h1>Scamopedia</h1>
-			<p class="text-muted">Your reference guide to the scams you'll actually encounter, and how to spot them.</p>
+			<p class="text-muted">{entries.length} articles on how common scams work, the warning signs, and what to do if one reaches you.</p>
 			<form class="search" role="search" onsubmit={(e) => e.preventDefault()}>
 				<label for="scamopedia-search" class="search-label">Search the Scamopedia</label>
 				<input

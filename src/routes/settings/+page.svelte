@@ -29,7 +29,7 @@
 		const result = await sendContact(fields);
 		sending = false;
 		if (result === 'sent') {
-			status = { kind: 'success', text: "Thanks, your message is on its way. I'll get back to you soon." };
+			status = { kind: 'success', text: 'Thanks, your message has been sent.' };
 			name = '';
 			email = '';
 			message = '';
@@ -83,17 +83,17 @@
 
 <svelte:head>
 	<title>Info &amp; Settings | PhishFoe</title>
-	<meta name="description" content="Customize PhishFoe with dark mode and font size, and learn about its privacy-first approach." />
+	<meta name="description" content="Dark mode and text size settings, how PhishFoe handles privacy, and how to get in touch." />
 	<link rel="canonical" href={siteUrl('/settings')} />
 	<meta property="og:title" content="Info & Settings | PhishFoe" />
-	<meta property="og:description" content="Customize PhishFoe with dark mode and font size, and learn about its privacy-first approach." />
+	<meta property="og:description" content="Dark mode and text size settings, how PhishFoe handles privacy, and how to get in touch." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={siteUrl('/settings')} />
 	<meta property="og:image" content={OG_IMAGE} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Info & Settings | PhishFoe" />
-	<meta name="twitter:description" content="Customize PhishFoe with dark mode and font size, and learn about its privacy-first approach." />
+	<meta name="twitter:description" content="Dark mode and text size settings, how PhishFoe handles privacy, and how to get in touch." />
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 
@@ -166,14 +166,14 @@
 				Except for the contact form below, no personal information is collected.
 			</p>
 			<p class="info-text">
-				The site uses <a href="https://usefathom.com/privacy" target="_blank" rel="noopener noreferrer" class="inline-link">Fathom Analytics</a> for anonymous,
-				aggregate pageview counts, with no cookies, no personal data, and full GDPR compliance.
-				It tracks only basic usage like page views and device types.
+				The site uses <a href="https://usefathom.com/privacy" target="_blank" rel="noopener noreferrer" class="inline-link">Fathom Analytics</a> to count
+				page views and a few actions, like starting a quiz. Fathom doesn't use cookies or collect
+				personal data.
 			</p>
 			<p class="info-text">
-				If you use the contact form, your name, email, and message are sent to Formspree, the service
-				that delivers them to me. Nothing else you do here leaves your device, apart from those
-				anonymous page-view counts.
+				If you use the contact form, your name, email, and message are sent to Formspree, which
+				delivers them by email. Nothing else you do here leaves your device, apart from those
+				anonymous counts.
 			</p>
 		</div>
 	</section>
@@ -186,7 +186,7 @@
 
 		<div class="info-card card contact-card">
 			<p class="info-text">
-				Have feedback, a suggestion, or a scam you'd like covered? I'd love to hear from you.
+				Feedback, suggestions, and scams you'd like to see covered are all welcome.
 			</p>
 
 			<div class="help-callout" role="note">
@@ -267,23 +267,19 @@
 
 		<div class="info-card card">
 			<p class="info-text">
-				PhishFoe helps you gain confidence in recognizing modern scams.
-				Practice with {data.scenarioCount} realistic examples of suspicious emails, texts, and calls,
-				all at your own pace. No timers, no pressure.
+				PhishFoe is a free place to practice spotting scams. The quiz has {data.scenarioCount}
+				messages, some real and some scams, in five formats: emails, texts, phone calls, social
+				media messages, and web pages. After each answer, it explains what gave the message away.
+				There are no timers and nothing to sign up for.
 			</p>
 			<p class="info-text">
-				The Scamopedia is your reference guide to understanding and avoiding
-				today's most common scams.
+				<a href="/scamopedia" class="inline-link">The Scamopedia</a> has {data.articleCount} articles on
+				how common scams work and what to do about them.
+				<a href="/scams" class="inline-link">The Bulletins</a> cover scams going around right now,
+				summarized from public alerts.
 			</p>
 			<p class="info-text">
-				When you want to stay informed about what's happening right now, check out
-				<a href="/scams" class="inline-link">the Bulletins</a>,
-				curated updates on active scam campaigns and what to do about them.
-			</p>
-			<p class="info-text">
-				PhishFoe is a passion project built by a solo developer.
-				The goal is to give everyday people the awareness, education, and defensive tools
-				they need to spot and avoid phishing scams. It is free, easy-to-use, and privacy-respecting.
+				PhishFoe is built and run by one person. It has no ads, and the code is open source.
 			</p>
 
 			<p class="copyright">&copy; 2026 PhishFoe</p>

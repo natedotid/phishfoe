@@ -15,25 +15,28 @@
 
 <svelte:head>
 	<title>Bulletins | PhishFoe</title>
-	<meta name="description" content="A curated look at what scammers are doing right now, and what you can do about it." />
+	<meta name="description" content="Scams going around right now, summarized from public alerts by the FTC, the FBI, and other consumer protection sources, with what to look for and what to do." />
 	<link rel="canonical" href={siteUrl('/scams')} />
 	<meta property="og:title" content="Bulletins | PhishFoe" />
-	<meta property="og:description" content="A curated look at what scammers are doing right now, and what you can do about it." />
+	<meta property="og:description" content="Scams going around right now, summarized from public alerts by the FTC, the FBI, and other consumer protection sources, with what to look for and what to do." />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={siteUrl('/scams')} />
 	<meta property="og:image" content={OG_IMAGE} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Bulletins | PhishFoe" />
-	<meta name="twitter:description" content="A curated look at what scammers are doing right now, and what you can do about it." />
+	<meta name="twitter:description" content="Scams going around right now, summarized from public alerts by the FTC, the FBI, and other consumer protection sources, with what to look for and what to do." />
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 
-<p class="intro-tagline">Curated scam bulletins: what's happening right now, what to look for, and what to do about it.</p>
+<header class="bulletins-header">
+	<h1>Bulletins</h1>
+	<p class="text-muted">Scams going around right now, summarized from public alerts by the FTC, the FBI, and other consumer protection sources. Each one covers what to look for and what to do.</p>
+</header>
 
 {#if allBulletins.length === 0}
 	<div class="no-results">
-		<p>No bulletins yet. Check back soon!</p>
+		<p>No bulletins yet.</p>
 	</div>
 {:else}
 	{#if currentBulletins.length > 0}
@@ -48,7 +51,7 @@
 	{#if archiveBulletins.length > 0}
 		<div class="archive-section">
 			<button class="archive-toggle" aria-expanded={showArchive} onclick={() => { showArchive = !showArchive; trackEvent('archive: toggled'); }}>
-				{showArchive ? 'Hide' : 'Show'} Past Scams ({archiveBulletins.length})
+				{showArchive ? 'Hide' : 'Show'} Past Bulletins ({archiveBulletins.length})
 			</button>
 			{#if showArchive}
 				{#each archiveBulletins as entry}
@@ -59,40 +62,21 @@
 	{/if}
 {/if}
 
-<aside class="report-prompt card">
-	<h2>Seen a scam I should know about?</h2>
-	<p>Tell me about it. It may help someone else spot it. Please leave out account numbers, passwords, and codes.</p>
-	<a href="/settings#contact" class="btn-secondary" onclick={() => trackEvent('bulletins: report_prompt')}>Send a message</a>
-	<p class="report-help">Just been scammed? <a href="/help">Here's what to do right now</a>.</p>
-</aside>
+<p class="report-help">Just been scammed? <a href="/help">Here's what to do right now</a>.</p>
 
 <style>
-	.report-prompt {
-		margin-top: var(--space-xl);
-		padding: var(--space-lg);
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-		align-items: flex-start;
+	.bulletins-header {
+		margin-bottom: var(--space-lg);
 	}
 
-	.report-prompt h2 {
-		margin: 0;
-		font-size: var(--font-lg);
-	}
-
-	.report-prompt p {
-		margin: 0;
-		line-height: 1.6;
-	}
-
-	.report-prompt .btn-secondary {
-		padding: var(--space-sm) var(--space-lg);
-		border-radius: var(--radius-md);
+	.bulletins-header h1 {
+		font-size: var(--font-2xl);
+		font-weight: 800;
+		margin: 0 0 var(--space-sm) 0;
 	}
 
 	.report-help {
-		font-size: var(--font-sm);
+		margin-top: var(--space-xl);
 		color: var(--color-text-muted);
 	}
 

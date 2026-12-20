@@ -103,7 +103,7 @@
 <div>
 	<header class="text-center">
 		<h1>Your Progress</h1>
-		<p class="text-muted">See how much you've learned</p>
+		<p class="text-muted">How your answers add up so far.</p>
 	</header>
 
 	{#if progress}
@@ -121,7 +121,7 @@
 		{#if categoryBreakdown.length > 0}
 			<section class="mt-xl">
 				<h2 class="text-md">Areas to Review</h2>
-				<p class="text-muted text-sm mb-md">Scam types you've gotten wrong. Click to learn more.</p>
+				<p class="text-muted text-sm mb-md">Scam types you've missed at least once. Select one to read about it.</p>
 				<div class="category-list">
 					{#each categoryBreakdown as cat}
 						<a href="/scamopedia?category={cat.categoryId}" class="category-card-link">
@@ -144,7 +144,7 @@
 				<section class="mt-xl text-center">
 					<div class="empty-state">
 						<h2 class="text-md">No Areas to Review</h2>
-						<p class="text-muted">You've answered correctly in every category you've tried so far. Keep practicing to cover more scam types!</p>
+						<p class="text-muted">You've answered correctly in every category you've tried so far. Keep going to cover more scam types.</p>
 					</div>
 				</section>
 			{:else}

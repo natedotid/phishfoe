@@ -20,9 +20,9 @@
 	let accuracy = $derived(Math.round((correctInSession / totalInSession) * 100));
 	let motivation = $derived(
 		accuracy === 100
-			? 'Perfect round. Impressive!'
+			? 'A perfect round.'
 			: accuracy >= 80
-				? 'Great eye for scams!'
+				? 'You caught almost everything.'
 				: accuracy >= 60
 					? 'Getting better every round.'
 					: 'Keep practicing. You\'re learning the patterns.'
@@ -30,7 +30,7 @@
 </script>
 
 <div class="session-summary">
-	<h2 class="summary-title">Round Complete!</h2>
+	<h2 class="summary-title">Round complete</h2>
 	<p class="summary-motivation">{motivation}</p>
 
 	<div class="summary-stats">
