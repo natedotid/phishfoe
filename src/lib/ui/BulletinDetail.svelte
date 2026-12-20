@@ -76,5 +76,18 @@
 		align-items: center;
 		gap: var(--space-sm);
 		min-height: 48px;
+		padding: var(--space-sm) var(--space-md);
+		border-radius: var(--radius-md);
+		text-decoration: none;
+		line-height: 1.4;
+	}
+
+	.scamopedia-link:hover {
+		border-color: var(--color-primary);
+	}
+
+	.scamopedia-link :global(svg) {
+		flex-shrink: 0;
+		color: var(--color-primary);
 	}
 </style>
