@@ -83,7 +83,7 @@
 	{/if}
 
 	{#if phase === 'feedback'}
-		<div class="feedback-container" role="status" aria-live="polite" class:correct={isCorrect} class:wrong={!isCorrect}>
+		<div class={['feedback-container', { correct: isCorrect, wrong: !isCorrect }]} role="status" aria-live="polite">
 			<h2 class="feedback-result">
 				{isCorrect ? 'Great catch!' : 'Not quite...'}
 			</h2>

@@ -57,8 +57,7 @@
 								<li>
 									<a
 										href={link.href}
-										class="help-link"
-										class:tel-link={link.href.startsWith('tel:')}
+										class={['help-link', { 'tel-link': link.href.startsWith('tel:') }]}
 										{...(ext ? { target: '_blank', rel: 'noopener' } : {})}
 										onclick={() => onLinkClick(link)}
 									>

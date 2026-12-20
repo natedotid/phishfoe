@@ -124,8 +124,7 @@
 		<a href="/scamopedia">Scamopedia</a>
 		<span class="breadcrumb-sep" aria-hidden="true">›</span>
 		{#if category}
-			{@const cat = category}
-			<a href="/scamopedia?category={cat.id}" onclick={(e) => { e.preventDefault(); navigateToCategory(cat.id); }}>{cat.title}</a>
+			<a href="/scamopedia?category={category.id}" onclick={(e) => { e.preventDefault(); navigateToCategory(category.id); }}>{category.title}</a>
 			<span class="breadcrumb-sep" aria-hidden="true">›</span>
 		{/if}
 		<span class="breadcrumb-current" aria-current="page">{entry.title}</span>
@@ -134,10 +133,9 @@
 	<article class="entry-article">
 		<header class="entry-header">
 			{#if category}
-				{@const cat = category}
 				<span class="entry-category-badge">
-					<span class="category-icon">{cat.icon}</span>
-					<a href="/scamopedia?category={cat.id}" class="category-link" onclick={(e) => { e.preventDefault(); navigateToCategory(cat.id); }}>{cat.title}</a>
+					<span class="category-icon">{category.icon}</span>
+					<a href="/scamopedia?category={category.id}" class="category-link" onclick={(e) => { e.preventDefault(); navigateToCategory(category.id); }}>{category.title}</a>
 				</span>
 			{/if}
 			<h1>{entry.title}</h1>

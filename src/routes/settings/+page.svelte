@@ -118,8 +118,7 @@
 				</div>
 				<button
 					id="dark-mode-toggle"
-					class="toggle"
-					class:toggle-active={darkMode}
+					class={['toggle', { 'toggle-active': darkMode }]}
 					onclick={toggleDarkMode}
 					aria-checked={darkMode}
 					aria-label="Toggle dark mode"
@@ -248,9 +247,7 @@
 						<p
 							role="status"
 							aria-live="polite"
-							class="form-status"
-							class:form-status-success={status.kind === 'success'}
-							class:form-status-error={status.kind === 'error'}
+							class={['form-status', { 'form-status-success': status.kind === 'success', 'form-status-error': status.kind === 'error' }]}
 						>
 							{status.text}
 						</p>

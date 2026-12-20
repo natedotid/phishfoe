@@ -36,7 +36,7 @@
 	);
 </script>
 
-<div class="card scenario-card" class:highlighted={highlighted}>
+<div class={['card scenario-card', { highlighted }]}>
 	{#if scenario.type === 'email'}
 		<!-- ── Email Mockup ── -->
 		<div class="email-card">
@@ -152,7 +152,7 @@
 
 	<!-- Answer overlay for quiz feedback -->
 	{#if answerRevealed}
-		<div class="answer-overlay" class:correct={answerRevealed === (scenario.isScam ? 'scam' : 'real')} class:wrong={answerRevealed === (scenario.isScam ? 'real' : 'scam')}>
+		<div class={['answer-overlay', { correct: answerRevealed === (scenario.isScam ? 'scam' : 'real'), wrong: answerRevealed === (scenario.isScam ? 'real' : 'scam') }]}>
 			<div class="badge-container">
 				{#if scenario.isScam}
 					<span class="badge-pill badge-scam">SCAM</span>

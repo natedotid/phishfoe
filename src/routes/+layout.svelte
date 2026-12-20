@@ -42,10 +42,10 @@
 		<!-- Top navigation: desktop only (hidden below 1024px via CSS).
 		     Active states mirror the bottom nav below. -->
 		<nav class="top-nav" aria-label="Primary">
-			<a href="/quiz" class:active={$page.route.id === '/quiz'}>Quiz</a>
-			<a href="/scamopedia" class:active={$page.route.id?.startsWith('/scamopedia')}>Scamopedia</a>
-			<a href="/scams" class:active={$page.route.id?.startsWith('/scams')}>Bulletins</a>
-			<a href="/stats" class:active={$page.route.id === '/stats'}>Stats</a>
+			<a href="/quiz" class={{ active: $page.route.id === '/quiz' }}>Quiz</a>
+			<a href="/scamopedia" class={{ active: $page.route.id?.startsWith('/scamopedia') }}>Scamopedia</a>
+			<a href="/scams" class={{ active: $page.route.id?.startsWith('/scams') }}>Bulletins</a>
+			<a href="/stats" class={{ active: $page.route.id === '/stats' }}>Stats</a>
 		</nav>
 		<a href="/settings" class="info-icon" aria-label="Info, settings, and privacy">
 			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -75,19 +75,19 @@
 	<!-- Persistent Bottom Navigation (hidden on homepage) -->
 	{#if $page.route.id && ($page.route.id as string) !== '/'}
 		<nav class="bottom-nav">
-		<a href="/quiz" class="nav-item" class:active={$page.route.id === '/quiz'}>
+		<a href="/quiz" class={['nav-item', { active: $page.route.id === '/quiz' }]}>
 			<span class="nav-icon">&#x1f3af;</span>
 			<span class="nav-label">Quiz</span>
 		</a>
-		<a href="/scamopedia" class="nav-item" class:active={$page.route.id?.startsWith('/scamopedia')}>
+		<a href="/scamopedia" class={['nav-item', { active: $page.route.id?.startsWith('/scamopedia') }]}>
 			<span class="nav-icon">&#x1f4da;</span>
 			<span class="nav-label">Scamopedia</span>
 		</a>
-		<a href="/scams" class="nav-item" class:active={$page.route.id?.startsWith('/scams')}>
+		<a href="/scams" class={['nav-item', { active: $page.route.id?.startsWith('/scams') }]}>
 			<span class="nav-icon">&#x1F4F0;</span>
 			<span class="nav-label">Bulletins</span>
 		</a>
-		<a href="/stats" class="nav-item" class:active={$page.route.id === '/stats'}>
+		<a href="/stats" class={['nav-item', { active: $page.route.id === '/stats' }]}>
 			<span class="nav-icon">&#x1f4ca;</span>
 			<span class="nav-label">Stats</span>
 		</a>
