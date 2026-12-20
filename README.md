@@ -56,7 +56,7 @@ Any static host can serve `build/`, as long as it maps an extensionless URL like
 For S3 + CloudFront:
 
 1. Create a private bucket and a CloudFront distribution with origin access control to it.
-2. Add `cloudfront-func.js` as a viewer-request function on the `cloudfront-js-1.0` runtime (ES5 only). It maps extensionless URLs to `index.html`, and it also redirects a former hostname; remove or change that branch for your own deployment.
+2. Add `cloudfront-func.js` as a viewer-request function on the `cloudfront-js-1.0` runtime (ES5 only). It maps extensionless URLs to `index.html`, and it also redirects a former hostname and the `www` hostname to `phishfoe.com`; remove or change that branch for your own deployment. For the `www` redirect, add `www.phishfoe.com` to the distribution's alternate domain names and its certificate.
 3. Set custom error responses for 403 and 404 to serve `/index.html` with status code 200, so unknown routes fall back to the app instead of an error page.
 4. Copy `deploy.env.example` to `deploy.env` and fill in your bucket name and distribution ID, plus the build-time values you want (Fathom site ID, contact form endpoint).
 5. Run `./deploy.sh`. It builds, syncs `build/` to the bucket, sets the cache headers below, and invalidates the distribution.
