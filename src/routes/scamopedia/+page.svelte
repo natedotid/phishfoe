@@ -46,19 +46,6 @@
 	});
 	let filteredCategories = $derived(sel ? categories.filter(c => c.id === sel) : categories);
 	let contextualCategory = $derived(sel ? categories.find(c => c.id === sel) : null);
-
-	// Scroll to category when ?category= is present
-	$effect(() => {
-		if (sel) {
-			setTimeout(() => {
-				const el = document.getElementById(`category-${sel}`);
-				if (el) {
-					const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-					el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-				}
-			}, 100);
-		}
-	});
 </script>
 
 <svelte:head>
