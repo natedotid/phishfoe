@@ -55,6 +55,19 @@ describe('Scamopedia data integrity', () => {
 			expect(text.includes(EM_DASH), `em dash in category ${c.id}`).toBe(false);
 		}
 	});
+
+	it('writes each example as a quoted message or a plain description', () => {
+		// The page shows example text as-is, so a message carries its own quote
+		// marks and a description of a situation carries none.
+		for (const e of entries) {
+			for (const ex of e.examples) {
+				if (ex.text.startsWith('"')) {
+					expect(ex.text.endsWith('"'), `unclosed quote in an example of ${e.id}`).toBe(true);
+				}
+				expect(ex.text.startsWith('""'), `doubled quotes in an example of ${e.id}`).toBe(false);
+			}
+		}
+	});
 });
 
 // ── Helpers ─────────────────────────────────────────────────────────

@@ -160,7 +160,7 @@
 				<h2>Examples</h2>
 				{#each entry.examples as example}
 					<div class="example-block">
-						<blockquote>"{example.text}"</blockquote>
+						<blockquote>{example.text}</blockquote>
 						<p class="why-it-works"><strong>Why it works:</strong> {example.whyItWorks}</p>
 					</div>
 				{/each}

@@ -99,7 +99,7 @@ export const entries: ScamopediaEntry[] = [
 		],
 		examples: [
 			{
-				text: '"FINAL NOTICE: Your Social Security number will be suspended unless you verify your identity at secure-irs.gov/verify. Failure to respond within 48 hours."',
+				text: '"FINAL NOTICE: Our records show you owe $1,847 in unpaid federal taxes. Pay today at irs-payment-portal.com to avoid arrest. Failure to respond within 48 hours will result in legal action."',
 				whyItWorks: 'Uses official-sounding language ("FINAL NOTICE"), fake urgency ("48 hours"), and a domain that looks almost real but isn\'t the actual IRS website.'
 			}
 		],
@@ -658,7 +658,7 @@ export const entries: ScamopediaEntry[] = [
 		],
 		examples: [
 			{
-				text: '"A sticker on your office building\'s parking pay kiosk reads: \'New system! Scan to pay parking.\' Scanning opens a page that looks like the real parking portal but has a slightly different URL."',
+				text: 'A sticker on your office building\'s parking pay kiosk reads: "New system! Scan to pay parking." Scanning opens a page that looks like the real parking portal but has a slightly different URL.',
 				whyItWorks: 'People scan QR codes without checking the destination URL. The parking pay context makes the request feel routine and safe.'
 			}
 		],
@@ -680,7 +680,7 @@ export const entries: ScamopediaEntry[] = [
 		],
 		examples: [
 			{
-				text: '"A voicemail arrives from an unfamiliar number. The voice sounds exactly like your son: \'Hi Mom, I\'m in trouble. I borrowed this phone. I need $500 for a hotel. Please call me back on this number. Don\'t tell Dad.\'"',
+				text: 'A voicemail arrives from an unfamiliar number. The voice sounds exactly like your son: "Hi Mom, I\'m in trouble. I borrowed this phone. I need $500 for a hotel. Please call me back on this number. Don\'t tell Dad."',
 				whyItWorks: 'Hearing your child\'s voice triggers an emotional response before rational thinking kicks in. The cloned voice is convincing enough to pass in a brief message, especially when you\'re already worried.'
 			}
 		],
@@ -704,7 +704,7 @@ export const entries: ScamopediaEntry[] = [
 		],
 		examples: [
 			{
-				text: '"An Instagram ad shows AirPods Pro for $29 (normally $249). The site looks professional with customer reviews and a secure checkout badge. You pay via the link, but nothing ever arrives and the website goes dark a week later."',
+				text: 'An Instagram ad shows AirPods Pro for $29 (normally $249). The site looks professional with customer reviews and a secure checkout badge. You pay via the link, but nothing ever arrives and the website goes dark a week later.',
 				whyItWorks: 'The deal seems too good to pass up. The site looks real, the reviews look genuine (they\'re fake), and the urgency ("limited quantity") prevents you from researching the seller.'
 			}
 		],
@@ -727,11 +727,11 @@ export const entries: ScamopediaEntry[] = [
 		],
 		examples: [
 			{
-				text: '"Searching for a sold-out toy, you click the first result: a store you\'ve never heard of that has it in stock at a normal price. You pay and get a confirmation email, then nothing. A few weeks later the site is gone."',
+				text: 'Searching for a sold-out toy, you click the first result: a store you\'ve never heard of that has it in stock at a normal price. You pay and get a confirmation email, then nothing. A few weeks later the site is gone.',
 				whyItWorks: 'The ad sat at the top of the results, so the store felt checked and trustworthy. Search engines and social media sites don\'t vet every ad before it runs, and a hard-to-find item makes people less careful about where they buy it.'
 			},
 			{
-				text: '"A dealership website lists the exact truck you want at a good price. The salesperson asks for a deposit by wire transfer to hold it before you visit. The site looks just like the real dealer\'s, but the phone number and payment details belong to a scammer."',
+				text: 'A dealership website lists the exact truck you want at a good price. The salesperson asks for a deposit by wire transfer to hold it before you visit. The site looks just like the real dealer\'s, but the phone number and payment details belong to a scammer.',
 				whyItWorks: 'Copying a real business\'s website borrows its reputation. A deposit to "hold" a good deal feels normal, and a wire transfer is very hard to get back once it\'s sent.'
 			}
 		],

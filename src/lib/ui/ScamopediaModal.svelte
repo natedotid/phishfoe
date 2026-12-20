@@ -103,7 +103,7 @@
 							<div class="entry-example">
 								<h4 class="example-heading">💬 Example</h4>
 								{#each entry.examples as example}
-									<blockquote>"{example.text}"</blockquote>
+									<blockquote>{example.text}</blockquote>
 									<p class="why-it-works">Why it works: {example.whyItWorks}</p>
 								{/each}
 							</div>
