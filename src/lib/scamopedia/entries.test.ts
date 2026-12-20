@@ -87,15 +87,36 @@ describe('Scamopedia helpers', () => {
 		expect(allCategoryIds).toEqual(categories.map((c) => c.id));
 	});
 
-	it('searchEntries matches on title, subtitle, description, or red flags', () => {
+	it('searchEntries returns nothing for an empty query', () => {
 		expect(searchEntries('')).toEqual([]);
-		const results = searchEntries('bank');
+		expect(searchEntries('   ')).toEqual([]);
+	});
+
+	it('searchEntries matches the start of words, not the middle', () => {
+		const irs = searchEntries('irs').map((e) => e.id);
+		expect(irs).toContain('irs_threat');
+		// These articles contain "first" but never "IRS"
+		expect(irs).not.toContain('grandparent_scam');
+		expect(irs).not.toContain('fake_trading_platform');
+		// "pop-ups" is one word, so "ups" doesn't match it
+		expect(searchEntries('ups').map((e) => e.id)).not.toContain('virus_warning');
+	});
+
+	it('searchEntries requires every word and ranks title matches first', () => {
+		const results = searchEntries('gift card');
 		expect(results.length).toBeGreaterThan(0);
-		for (const e of results) {
-			const haystack = [e.title, e.subtitle, e.description, ...e.redFlags]
-				.join(' ')
-				.toLowerCase();
-			expect(haystack).toContain('bank');
-		}
+		expect(searchEntries('gift zzzzz')).toEqual([]);
+		const tech = searchEntries('tech support');
+		expect(tech[0].title.toLowerCase()).toContain('tech support');
+	});
+
+	it('searchEntries understands a few everyday words', () => {
+		expect(searchEntries('grandson').map((e) => e.id)).toContain('grandparent_scam');
+		expect(searchEntries('bitcoin').map((e) => e.id)).toContain('crypto_scam');
+	});
+
+	it('searchEntries also searches examples and category names', () => {
+		expect(searchEntries('romance').length).toBeGreaterThanOrEqual(3);
+		expect(searchEntries('anydesk').map((e) => e.id)).toContain('spoofed_call');
 	});
 });

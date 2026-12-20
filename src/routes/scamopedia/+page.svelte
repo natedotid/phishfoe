@@ -1,18 +1,39 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
-	import { categories, getEntriesByCategory, type CategoryID } from '$lib/scamopedia/entries';
+	import { categories, getEntriesByCategory, searchEntries, type CategoryID } from '$lib/scamopedia/entries';
 	import { trackEvent } from '$lib/analytics';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
 	// ?category= param: read from URL after hydration for client-side navigations
 	let sel: CategoryID | null = $state(null);
 
+	// Search: the query is kept in the URL (?q=) so Back returns to the same results.
+	let query = $state('');
+	let searchTracked = false;
+	let trimmedQuery = $derived(query.trim());
+	let results = $derived(searchEntries(query));
+
+	const categoryTitle = (id: CategoryID) => categories.find(c => c.id === id)?.title ?? '';
+
+	function onSearchInput() {
+		if (!searchTracked && trimmedQuery) {
+			// Counts that search was used; the words typed are never sent.
+			searchTracked = true;
+			trackEvent('scamopedia: search');
+		}
+		const url = new URL(window.location.href);
+		if (trimmedQuery) url.searchParams.set('q', trimmedQuery);
+		else url.searchParams.delete('q');
+		replaceState(url, {});
+	}
+
 	onMount(() => {
 		const params = new URLSearchParams(window.location.search);
 		const catParam = params.get('category');
 		sel = catParam && categories.find(c => c.id === catParam) ? catParam as CategoryID : null;
+		query = params.get('q') ?? '';
 	});
 
 	$effect(() => {
@@ -64,10 +85,48 @@
 		{:else}
 			<h1>Scamopedia</h1>
 			<p class="text-muted">Your reference guide to the scams you'll actually encounter, and how to spot them.</p>
+			<form class="search" role="search" onsubmit={(e) => e.preventDefault()}>
+				<label for="scamopedia-search" class="search-label">Search the Scamopedia</label>
+				<input
+					id="scamopedia-search"
+					class="search-input"
+					type="search"
+					bind:value={query}
+					oninput={onSearchInput}
+					placeholder="For example: gift card, toll, Medicare"
+					autocomplete="off"
+					spellcheck="false"
+				/>
+			</form>
 		{/if}
 	</header>
 
-	<div class="mt-lg">
+	{#if !sel && trimmedQuery}
+		<section class="search-results" aria-labelledby="search-results-heading">
+			<h2 id="search-results-heading" class="results-heading" role="status">
+				{#if results.length > 0}
+					{results.length} {results.length === 1 ? 'article matches' : 'articles match'} "{trimmedQuery}"
+				{:else}
+					Nothing matches "{trimmedQuery}"
+				{/if}
+			</h2>
+			{#if results.length > 0}
+				<div class="entry-list">
+					{#each results as entry}
+						<a href="/scamopedia/{entry.id}" class="entry-link-card" onclick={(e) => { e.preventDefault(); trackEvent(`scamopedia_entry: ${entry.id}`); goto(`/scamopedia/${entry.id}`); }}>
+							<div class="entry-title">{entry.title}</div>
+							<div class="entry-subtitle">{entry.subtitle}</div>
+							<div class="entry-category">{categoryTitle(entry.categoryId)}</div>
+						</a>
+					{/each}
+				</div>
+			{:else}
+				<p class="no-results">Try a different word, or browse the categories below.</p>
+			{/if}
+		</section>
+	{/if}
+
+	<div class="mt-lg" hidden={!sel && !!trimmedQuery && results.length > 0}>
 		{#each filteredCategories as category}
 			<section class="category-section" id={`category-${category.id}`}>
 				{#if !sel}
@@ -155,6 +214,55 @@
 		color: var(--color-text-muted);
 		margin: 0 0 var(--space-md) 0;
 		line-height: 1.4;
+	}
+
+	/* ── Search ── */
+
+	.search {
+		margin-top: var(--space-md);
+	}
+
+	.search-label {
+		display: block;
+		font-weight: 700;
+		margin-bottom: var(--space-xs);
+	}
+
+	.search-input {
+		width: 100%;
+		font-size: var(--font-base);
+		padding: var(--space-sm) var(--space-md);
+		border: 2px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-text);
+	}
+
+	.search-input:focus {
+		outline: 3px solid var(--color-primary);
+		outline-offset: 2px;
+		border-color: var(--color-primary);
+	}
+
+	.search-results {
+		margin-top: var(--space-lg);
+	}
+
+	.results-heading {
+		font-size: var(--font-base);
+		font-weight: 700;
+		margin: 0 0 var(--space-sm) 0;
+	}
+
+	.no-results {
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+
+	.entry-category {
+		font-size: var(--font-sm);
+		color: var(--color-primary);
+		margin-top: var(--space-xs);
 	}
 
 	/* ── Entry Link Cards ── */

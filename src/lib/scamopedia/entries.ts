@@ -1,6 +1,6 @@
 // Scamopedia content: 13 scam categories
 
-import type { CategoryID } from './categories';
+import { categories, type CategoryID } from './categories';
 
 export { categories, allCategoryIds } from './categories';
 export type { CategoryID, ScamopediaCategory } from './categories';
@@ -880,14 +880,71 @@ export function getEntriesByCategory(categoryId: CategoryID): ScamopediaEntry[] 
 	return entries.filter(e => e.categoryId === categoryId);
 }
 
-// Helper: search all entries by keyword
+// ── Search ──────────────────────────────────────────────────────────
+
+// Words people type that the articles phrase differently. Each key also
+// matches the words in its list.
+const SEARCH_SYNONYMS: Record<string, string[]> = {
+	grandson: ['grandchild', 'grandparent'],
+	granddaughter: ['grandchild', 'grandparent'],
+	grandkid: ['grandchild', 'grandparent'],
+	grandkids: ['grandchild', 'grandparent'],
+	grandchildren: ['grandchild', 'grandparent'],
+	grandma: ['grandparent'],
+	grandpa: ['grandparent'],
+	grandmother: ['grandparent'],
+	grandfather: ['grandparent'],
+	bitcoin: ['crypto'],
+	ssn: ['social security'],
+	sms: ['text'],
+	'e-mail': ['email']
+};
+
+function escapeRegExp(s: string): string {
+	return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Everything a reader can see about an entry, including its category, as one lowercase string. */
+function searchText(e: ScamopediaEntry): string {
+	const category = categories.find((c) => c.id === e.categoryId);
+	return [
+		e.title,
+		e.subtitle,
+		e.description,
+		...e.redFlags,
+		...e.examples.flatMap((ex) => [ex.text, ex.whyItWorks]),
+		e.whatToDo,
+		category?.title ?? '',
+		category?.description ?? ''
+	]
+		.join(' ')
+		.toLowerCase();
+}
+
+/**
+ * Finds entries that match every word of the query. A word matches when some
+ * word in the entry starts with it, or when one of its synonyms does: "check"
+ * matches "checks", but "irs" doesn't match "first" and "ups" doesn't match
+ * "pop-ups". Entries whose title matches come first; otherwise the original
+ * order is kept.
+ */
 export function searchEntries(query: string): ScamopediaEntry[] {
-	const q = query.toLowerCase().trim();
-	if (!q) return [];
-	return entries.filter(e =>
-		e.title.toLowerCase().includes(q) ||
-		e.subtitle.toLowerCase().includes(q) ||
-		e.description.toLowerCase().includes(q) ||
-		e.redFlags.some(f => f.toLowerCase().includes(q))
+	const words = query
+		.toLowerCase()
+		.split(/\s+/)
+		.map((w) => w.replace(/^[^\p{L}\p{N}$]+|[^\p{L}\p{N}]+$/gu, ''))
+		.filter(Boolean);
+	if (words.length === 0) return [];
+
+	const patterns = words.map((w) =>
+		[w, ...(SEARCH_SYNONYMS[w] ?? [])].map((term) => new RegExp(`(^|[^\\p{L}\\p{N}-])${escapeRegExp(term)}`, 'u'))
 	);
+	const matchesWord = (text: string, i: number) => patterns[i].some((re) => re.test(text));
+
+	return entries
+		.map((entry, index) => ({ entry, index, text: searchText(entry), title: entry.title.toLowerCase() }))
+		.filter(({ text }) => words.every((_, i) => matchesWord(text, i)))
+		.map((r) => ({ ...r, score: words.filter((_, i) => matchesWord(r.title, i)).length }))
+		.sort((a, b) => b.score - a.score || a.index - b.index)
+		.map((r) => r.entry);
 }
