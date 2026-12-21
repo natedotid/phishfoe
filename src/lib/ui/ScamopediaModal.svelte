@@ -294,8 +294,8 @@
 		margin: 0 0 var(--space-xs) 0;
 		padding: var(--space-sm) var(--space-md);
 		background: var(--color-surface);
-		border-left: 3px solid var(--color-primary);
-		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
 		font-size: var(--font-sm);
 		font-style: italic;
 		line-height: 1.5;

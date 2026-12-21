@@ -331,20 +331,25 @@
 
 	/* ── Examples ── */
 
-	.entry-examples .example-block {
-		margin-bottom: var(--space-lg);
-		padding: var(--space-lg);
-		background: var(--color-bg);
+	.entry-examples {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-left: 4px solid var(--color-primary);
 		border-radius: var(--radius-md);
-		border-left: 3px solid var(--color-primary);
+		padding: var(--space-lg);
+	}
+
+	.entry-examples .example-block + .example-block {
+		margin-top: var(--space-lg);
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--color-border);
 	}
 
 	.entry-examples blockquote {
 		margin: 0 0 var(--space-sm) 0;
 		padding: var(--space-md) var(--space-lg);
-		background: var(--color-surface);
-		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-		border-left: 3px solid var(--color-primary);
+		background: var(--color-bg);
+		border-radius: var(--radius-sm);
 		font-style: italic;
 		line-height: 1.6;
 		font-size: var(--font-sm);
@@ -534,11 +539,8 @@
 		}
 
 		.entry-red-flags,
+		.entry-examples,
 		.entry-action {
-			padding: var(--space-md);
-		}
-
-		.entry-examples .example-block {
 			padding: var(--space-md);
 		}
 
