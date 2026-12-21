@@ -106,6 +106,7 @@
 		color: var(--color-text-muted);
 		margin: 0 0 var(--space-sm) 0;
 		text-align: center;
+		text-wrap: balance;
 	}
 
 	.intro-body {
