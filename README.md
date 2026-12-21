@@ -67,22 +67,19 @@ Deploying needs `s3:ListBucket`, `s3:PutObject` and `s3:DeleteObject` on the buc
 
 ### Security headers
 
-phishfoe.com sends these headers from a CloudFront response headers policy attached to the distribution's default behavior:
+phishfoe.com uses AWS's managed `SecurityHeadersPolicy`, attached to the CloudFront distribution's default behavior. It sends:
 
 | Header | Value |
 |--------|-------|
-| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
+| `Strict-Transport-Security` | `max-age=31536000` |
 | `X-Content-Type-Options` | `nosniff` |
-| `X-Frame-Options` | `DENY` |
+| `X-Frame-Options` | `SAMEORIGIN` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
-| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
-| `Content-Security-Policy` | see below |
+| `X-XSS-Protection` | `1; mode=block` |
 
-```
-default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.usefathom.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.usefathom.com; connect-src 'self' https://cdn.usefathom.com https://formspree.io; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-```
+The Content-Security-Policy is set by a `<meta>` tag in `src/app.html`, so it applies wherever the site is hosted. It allows inline scripts because SvelteKit starts each prerendered page with an inline script, and the post-build steps in `vite.config.ts` edit those scripts, so hashes computed at build time wouldn't match. If you use a different analytics provider or contact form service, change the Fathom and Formspree hosts in that tag and in `src/lib/csp.test.ts`.
 
-The policy allows inline scripts because SvelteKit starts each prerendered page with an inline script, and the post-build steps in `vite.config.ts` edit those scripts, so hashes computed at build time wouldn't match. If you use a different analytics provider or contact form service, change the Fathom and Formspree hosts to match.
+On your own deployment you can use the managed policy too, or a custom response headers policy if your CloudFront plan allows one. A custom policy can also send `Permissions-Policy` and `frame-ancestors`, which a `<meta>` tag can't.
 
 ## Project layout
 
