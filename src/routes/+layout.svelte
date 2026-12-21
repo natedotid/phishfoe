@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Logo from '$lib/ui/Logo.svelte';
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import ChartColumn from '@lucide/svelte/icons/chart-column';
 	import ListChecks from '@lucide/svelte/icons/list-checks';
@@ -41,7 +42,7 @@
 	<!-- Sticky Brand Header -->
 	<header class="brand-header">
 		<a href="/" class="brand-link">
-			<img src="/icons/pf.svg" class="brand-logo" alt="" />
+			<Logo class="brand-logo" />
 			<span class="brand-text"><span class="brand-name">PhishFoe</span></span>
 		</a>
 		<!-- Top navigation: desktop only (hidden below 1024px via CSS).
@@ -142,14 +143,10 @@
 		text-decoration: none;
 	}
 
-	.brand-logo {
+	.brand-link :global(.brand-logo) {
 		width: 52px;
 		height: auto;
 		flex-shrink: 0;
-	}
-
-	:global([data-theme="dark"] .brand-logo) {
-		filter: brightness(1.6);
 	}
 
 	.brand-text {
@@ -222,7 +219,7 @@
 			padding: 0 var(--space-md);
 		}
 
-		.brand-logo {
+		.brand-link :global(.brand-logo) {
 			width: 36px;
 		}
 
@@ -255,7 +252,7 @@
 			font-size: 24px;
 		}
 
-		.brand-logo {
+		.brand-link :global(.brand-logo) {
 			width: 32px;
 		}
 
