@@ -99,6 +99,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word; /* long web addresses wrap instead of widening the page */
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -516,7 +517,6 @@ a:focus-visible {
 }
 
 /* ── Misc helpers ───────────────────────────────────────────────────── */
-
 .text-center { text-align: center; }
 .mt-xs { margin-top: var(--space-xs); }
 .mt-sm { margin-top: var(--space-sm); }
