@@ -3,6 +3,7 @@
 	import { validateContact, sendContact, MAX_MESSAGE_LENGTH, type ContactFields } from '$lib/contact';
 	import { CONTACT_FORM_ENDPOINT } from '$lib/config';
 	import { trackEvent } from '$lib/analytics';
+	import { readSetting, writeSetting } from '$lib/storage';
 
 	let { data } = $props();
 
@@ -41,14 +42,14 @@
 
 	// Load saved preferences
 	$effect(() => {
-		const savedTheme = localStorage.getItem('pflearn_theme');
+		const savedTheme = readSetting('pflearn_theme');
 		if (savedTheme === 'dark') {
 			darkMode = true;
 			document.documentElement.setAttribute('data-theme', 'dark');
 			setThemeColor(true);
 		}
 
-		const savedSize = localStorage.getItem('pflearn_fontSize');
+		const savedSize = readSetting('pflearn_fontSize');
 		if (savedSize && ['normal', 'large', 'xl'].includes(savedSize)) {
 			fontSize = savedSize as 'normal' | 'large' | 'xl';
 		}
@@ -63,11 +64,11 @@
 	function toggleDarkMode() {
 		darkMode = !darkMode;
 		if (darkMode) {
-			localStorage.setItem('pflearn_theme', 'dark');
+			writeSetting('pflearn_theme', 'dark');
 			document.documentElement.setAttribute('data-theme', 'dark');
 			setThemeColor(true);
 		} else {
-			localStorage.setItem('pflearn_theme', 'light');
+			writeSetting('pflearn_theme', 'light');
 			document.documentElement.removeAttribute('data-theme');
 			setThemeColor(false);
 		}
@@ -75,7 +76,7 @@
 
 	function updateFontSize(size: 'normal' | 'large' | 'xl') {
 		fontSize = size;
-		localStorage.setItem('pflearn_fontSize', size);
+		writeSetting('pflearn_fontSize', size);
 		const scale = size === 'normal' ? '18px' : size === 'large' ? '24px' : '32px';
 		document.documentElement.style.setProperty('--font-base', scale);
 	}

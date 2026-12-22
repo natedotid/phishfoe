@@ -12,7 +12,11 @@
 	let accuracy = $derived('—');
 
 	onMount(async () => {
-		progress = await loadProgress();
+		try {
+			progress = await loadProgress();
+		} catch {
+			return; // storage unavailable: leave the progress preview out
+		}
 		if (progress && progress.totalAttempted > 0) {
 			accuracy = Math.round((progress.totalCompleted / progress.totalAttempted) * 100) + '%';
 		}

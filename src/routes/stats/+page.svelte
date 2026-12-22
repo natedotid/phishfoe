@@ -4,9 +4,11 @@
 	import { loadProgress, resetProgress, type UserProgress } from '$lib/db/store';
 	import { categories, type CategoryID } from '$lib/scamopedia/entries';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
+	import { clearSession } from '$lib/quiz-session';
 	import Toast from '$lib/ui/Toast.svelte';
 
 	let progress = $state<UserProgress | null>(null);
+	let storageBlocked = $state(false);
 	let accuracy = $state('—');
 	let categoryBreakdown = $state<CategoryStat[]>([]);
 	let showConfirmReset = $state(false);
@@ -21,7 +23,12 @@
 	}
 
 	async function refresh() {
-		progress = await loadProgress();
+		try {
+			progress = await loadProgress();
+		} catch {
+			storageBlocked = true;
+			return;
+		}
 		if (progress && progress.totalAttempted > 0) {
 			accuracy = Math.round((progress.totalCompleted / progress.totalAttempted) * 100) + '%';
 		} else {
@@ -75,8 +82,13 @@
 
 	async function handleReset() {
 		showConfirmReset = false;
-		progress = await resetProgress();
-		localStorage.removeItem('pflearn_quiz_session');
+		try {
+			progress = await resetProgress();
+		} catch {
+			toast = { message: "Your progress couldn't be cleared. Please try again.", type: 'error' };
+			return;
+		}
+		clearSession();
 		accuracy = '—';
 		categoryBreakdown = [];
 		toast = { message: 'Progress cleared. Starting fresh!', type: 'success' };
@@ -172,6 +184,14 @@
 						Reset All Progress
 					</button>
 				{/if}
+			</div>
+		</section>
+	{:else if storageBlocked}
+		<section class="mt-xl text-center">
+			<div class="empty-state">
+				<h2 class="text-md">Stats Aren't Available</h2>
+				<p class="text-muted">This browser isn't letting PhishFoe save anything on this device, so there's no progress to show. The quiz still works.</p>
+				<a href="/quiz" class="btn-start-quiz">Start Quiz</a>
 			</div>
 		</section>
 	{:else}
