@@ -5,9 +5,9 @@ import type { UserConfig } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 // Rewrite relative asset paths (./_app/…) to absolute (/_app/…) in all prerendered HTML.
-// This is required because CloudFront falls back to index.html for SPA routes, and
-// relative paths resolve incorrectly from deep URLs (e.g. /scamopedia/foo resolves
-// ./_app/ to /scamopedia/_app/ which doesn't exist).
+// A page can be served at a URL with a trailing slash, where relative paths resolve
+// incorrectly (e.g. /scamopedia/foo/ resolves ../_app/ to /scamopedia/_app/, which
+// doesn't exist).
 const BASE_URL_PATTERN = /base: new URL\("\.\.", location\)\.pathname\.slice\(0, -1\)/g;
 
 const absoluteAssetPathsPlugin = {
@@ -89,6 +89,7 @@ const swVersionPlugin = {
 /** Restructure flat HTML files into subdirectory format for CloudFront routing.
  *  Converts: quiz.html → quiz/index.html
  *            scamopedia/irs_threat.html → scamopedia/irs_threat/index.html
+ *  404.html stays where it is: hosts look for the not-found page at that name.
  *  This allows CloudFront to serve route-specific HTML for extensionless URLs
  *  when combined with a CloudFront Function that rewrites requests.
  */
@@ -106,7 +107,7 @@ const restructureForCloudFrontPlugin = {
 
 					if (entry.isDirectory()) {
 						processDir(full);
-					} else if (entry.name.endsWith('.html') && entry.name !== 'index.html') {
+					} else if (entry.name.endsWith('.html') && !['index.html', '404.html'].includes(entry.name)) {
 						// Convert flat.html to flat/index.html
 						const subDir = full.replace(/\.html$/, '');
 						const newIndex = join(subDir, 'index.html');

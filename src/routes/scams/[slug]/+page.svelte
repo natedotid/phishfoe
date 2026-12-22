@@ -62,6 +62,8 @@
 
 		<!-- Structured Data: NewsArticle -->
 		{@html jsonLdScript}
+	{:else}
+		<title>Bulletin Not Found | PhishFoe</title>
 	{/if}
 </svelte:head>
 
@@ -69,6 +71,7 @@
 	<BulletinDetail entry={data.entry} />
 {:else}
 	<div class="no-results">
-		<p>Bulletin not found. <a href="/scams">Back to feed</a></p>
+		<h1>Bulletin not found</h1>
+		<p>This bulletin doesn't exist or may have been moved. <a href="/scams">Browse all bulletins</a></p>
 	</div>
 {/if}

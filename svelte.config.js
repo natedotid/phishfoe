@@ -8,7 +8,7 @@ const config = {
 		files: {
 			assets: 'public'
 		},
-		adapter: adapter({ pretty: false, strict: false }),
+		adapter: adapter({ fallback: '404.html', strict: false }),
 		prerender: {
 			handleHttpError: 'ignore'
 		}
