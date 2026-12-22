@@ -3,7 +3,7 @@
 	import type { PageData } from './$types';
 	import BulletinDetail from '$lib/ui/BulletinDetail.svelte';
 	import { trackEvent } from '$lib/analytics';
-	import { siteUrl, SITE_NAME, OG_IMAGE } from '$lib/site';
+	import { siteUrl, SITE_URL, SITE_NAME, OG_IMAGE } from '$lib/site';
 
 	let { data }: { data: PageData } = $props();
 
@@ -13,6 +13,28 @@
 			trackEvent(`scam_entry_view: ${data.entry.id}`);
 		}
 	});
+
+	// Built as a string because Svelte doesn't fill in values inside a script tag.
+	// The closing tag is split so it doesn't end this script block.
+	const closeScriptTag = `</scr` + `ipt>`;
+	const structuredData = $derived(data.entry ? {
+		"@context": "https://schema.org",
+		"@type": "NewsArticle",
+		"headline": data.entry.title,
+		"description": data.entry.blurb,
+		"datePublished": data.entry.published,
+		"dateModified": data.entry.published,
+		"publisher": {
+			"@type": "Organization",
+			"name": SITE_NAME,
+			"url": SITE_URL
+		},
+		"mainEntityOfPage": {
+			"@type": "WebPage",
+			"@id": siteUrl(`/scams/${data.entry.id}`)
+		}
+	} : null);
+	const jsonLdScript = $derived(structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData)}${closeScriptTag}` : '');
 </script>
 
 <svelte:head>
@@ -39,23 +61,7 @@
 		<link rel="canonical" href={siteUrl(`/scams/${data.entry.id}`)} />
 
 		<!-- Structured Data: NewsArticle -->
-		<script type="application/ld+json">{JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "NewsArticle",
-			"headline": data.entry.title,
-			"description": data.entry.blurb,
-			"datePublished": data.entry.published,
-			"dateModified": data.entry.published,
-			"publisher": {
-				"@type": "Organization",
-				"name": "PhishFoe",
-				"url": "https://phishfoe.com"
-			},
-			"mainEntityOfPage": {
-				"@type": "WebPage",
-				"@id": siteUrl(`/scams/${data.entry.id}`)
-			}
-		})}</script>
+		{@html jsonLdScript}
 	{/if}
 </svelte:head>
 
