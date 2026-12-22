@@ -160,7 +160,7 @@ export const entries: ScamopediaEntry[] = [
 			'The USPS never demands payment by email or text for shipping costs',
 			'Requests payment via gift cards, cryptocurrency, or wire transfers',
 			'Threatens legal action or arrest for non-payment',
-			'USPS does not collect package fees via email'
+			'The text has a link. Real USPS tracking texts never do, and they only come if you signed up for them'
 		],
 		examples: [
 			{
@@ -168,7 +168,7 @@ export const entries: ScamopediaEntry[] = [
 				whyItWorks: 'Uses the USPS name and a specific tracking number to seem legitimate. The small amount makes it feel like it\'s not worth fighting.'
 			}
 		],
-		whatToDo: 'The USPS will never demand payment by email. If you\'re expecting a package, check tracking at usps.com directly. Report suspicious USPS impersonation emails to uspishsc@usps.gov.'
+		whatToDo: 'The USPS will never demand payment by email. If you\'re expecting a package, check tracking at usps.com directly. Report fake USPS emails and texts to the Postal Inspection Service at spam@uspis.gov.'
 	},
 	{
 		id: 'unpaid_toll_text',
@@ -239,7 +239,7 @@ export const entries: ScamopediaEntry[] = [
 		subtitle: 'Your international package is held — pay clearance fees',
 		description: 'Emails or texts claiming your international package is being held at customs and you must pay import duties, taxes, or clearance fees before it can be delivered. Often uses DHL, FedEx, or national postal service branding.',
 		redFlags: [
-			'Customs fees are collected at delivery, not upfront by email',
+			'The payment link doesn\'t go to the carrier\'s own website',
 			'Requires payment via gift cards, cryptocurrency, or wire transfer',
 			'The tracking number doesn\'t work on the carrier\'s real website',
 			'Package description is vague ("electronics" or "documents")'
@@ -250,7 +250,7 @@ export const entries: ScamopediaEntry[] = [
 				whyItWorks: 'The small fee amount ($29.99) seems reasonable for customs. People who order internationally expect to pay duties, so the request feels normal.'
 			}
 		],
-		whatToDo: 'Customs duties are collected at delivery, not by email. Verify any international shipments at the carrier\'s official website. DHL, FedEx, and UPS never demand customs fees through email links.'
+		whatToDo: 'Don\'t pay through the link. Some carriers, including DHL, do send real requests for duties and taxes by email or text, so check it yourself: type the carrier\'s web address into your browser and enter the tracking number, or call the number listed there. If the tracking number doesn\'t work, or you aren\'t expecting a package from another country, delete the message.'
 	},
 
 	// ── Tech Support ────────────────────────────────────────────────────
@@ -560,7 +560,7 @@ export const entries: ScamopediaEntry[] = [
 				whyItWorks: 'Military service inspires respect and trust. The deployment story explains why they can\'t video chat or meet in person. Victims feel they\'re helping a hero.'
 			}
 		],
-		whatToDo: 'Active-duty military members are paid and provided for by the military. They don\'t need money from people they met online. Reverse-image-search any profile photos. The DoD Scam Alert hotline is 1-877-222-8478.',
+		whatToDo: 'Active-duty military members are paid and provided for by the military. They don\'t need money from people they met online. Reverse-image-search any profile photos. Report a fake service member at ic3.gov and ReportFraud.ftc.gov.',
 	},
 
 	// ── Employment Scams ────────────────────────────────────────────────
@@ -880,21 +880,21 @@ export const entries: ScamopediaEntry[] = [
 		categoryId: 'recovery',
 		title: 'Fake FBI / IC3 Recovery Agents',
 		subtitle: 'This is Agent Williams from the FBI — we can trace your stolen funds',
-		description: 'Scammers impersonate FBI agents or Internet Crime Complaint Center (IC3) staff, sometimes using AI-generated video calls with deepfake faces. They reference your real IC3 complaint (complaints contain publicly visible details) to seem credible. They promise to investigate your case and recover funds, then request "secure account deposits" or "investigation fees."',
+		description: 'Scammers impersonate FBI agents or Internet Crime Complaint Center (IC3) staff, sometimes using AI-generated video calls with deepfake faces. They may already know how much you lost or that you filed a complaint, which makes them seem credible. They promise to investigate your case and recover funds, then request "secure account deposits" or "investigation fees."',
 		redFlags: [
-			'The FBI never contacts victims about fund recovery',
+			'IC3 never contacts people by phone, email, or social media',
 			'IC3 does not have a "recovery division" that charges fees',
-			'Caller references details from your public IC3 complaint',
+			'Caller mentions details of your loss to prove the call is real',
 			'AI-generated video calls with fake FBI badges or backgrounds',
 			'Requests payment via cryptocurrency to a "secure government account"'
 		],
 		examples: [
 			{
 				text: '"This is Special Agent Williams with the FBI Internet Crime Complaint Center. I\'m calling about your complaint #IC2025-XXXX. We\'ve traced the funds to an offshore account. To secure them, you need to deposit $3,000 into a secure holding account. I\'ll show you our FBI credentials on video."',
-				whyItWorks: 'The scammer knows your real complaint number and details, making the call feel incredibly legitimate. The video call with a convincing (but AI-generated) FBI badge adds to the deception.'
+				whyItWorks: 'The caller seems to know about your case, sometimes because the same criminals took the money, so the call feels legitimate. The video call with a convincing (but AI-generated) FBI badge adds to the deception.'
 			}
 		],
-		whatToDo: 'The FBI does not recover funds for individual victims and will never ask you to deposit money into any account. If someone claims to be from the FBI and asks for money, it is a scam.',
+		whatToDo: 'Hang up or stop replying. The FBI never charges a fee to recover money. If you just sent money to a scammer, call your bank right away and ask it to reverse the payment, then file a report at ic3.gov, typed in yourself. The FBI can sometimes freeze a transfer when it\'s reported quickly.',
 	},
 
 	{

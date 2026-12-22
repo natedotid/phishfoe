@@ -101,6 +101,14 @@ describe('scenario data integrity', () => {
 		}
 	});
 
+	it('never shows a USPS text with a link as real', () => {
+		// USPS tracking texts don't contain links, so a real one here would teach the wrong lesson
+		for (const s of scenarios) {
+			if (s.isScam || s.type !== 'sms' || !/usps/i.test(s.renderData.senderName)) continue;
+			expect(s.renderData.bodyText, `link in ${s.id}`).not.toMatch(/URL:|https?:|\.com/);
+		}
+	});
+
 	it('keeps a meaningful share of real messages (at least 35%)', () => {
 		const real = scenarios.filter((s) => !s.isScam).length;
 		expect(real / scenarios.length).toBeGreaterThanOrEqual(0.35);
