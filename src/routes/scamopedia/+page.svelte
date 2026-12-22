@@ -1,20 +1,33 @@
 <script lang="ts">
 	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
-	import { goto, replaceState } from '$app/navigation';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
 	import { categories, entries, getEntriesByCategory, searchEntries, type CategoryID } from '$lib/scamopedia/entries';
 	import { trackEvent } from '$lib/analytics';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
+	import type { Snapshot } from './$types';
 
 	// ?category= param: read from URL after hydration for client-side navigations
 	let sel: CategoryID | null = $state(null);
 
-	// Search: the query is kept in the URL (?q=) so Back returns to the same results.
+	// Search: the words typed stay out of the URL, because analytics and server logs
+	// can record URLs. The snapshot (kept in this tab's session storage) brings them
+	// back on Back and on reload.
 	let query = $state('');
 	let searchTracked = false;
 	let trimmedQuery = $derived(query.trim());
 	let results = $derived(searchEntries(query));
+
+	export const snapshot: Snapshot<string> = {
+		capture: () => query,
+		restore: (value) => (query = value)
+	};
+
+	// Following a link here, including the Scamopedia link in the menu, starts a new search.
+	afterNavigate(({ type }) => {
+		if (type === 'link') query = '';
+	});
 
 	const categoryTitle = (id: CategoryID) => categories.find(c => c.id === id)?.title ?? '';
 
@@ -24,17 +37,12 @@
 			searchTracked = true;
 			trackEvent('scamopedia: search');
 		}
-		const url = new URL(window.location.href);
-		if (trimmedQuery) url.searchParams.set('q', trimmedQuery);
-		else url.searchParams.delete('q');
-		replaceState(url, {});
 	}
 
 	onMount(() => {
 		const params = new URLSearchParams(window.location.search);
 		const catParam = params.get('category');
 		sel = catParam && categories.find(c => c.id === catParam) ? catParam as CategoryID : null;
-		query = params.get('q') ?? '';
 	});
 
 	$effect(() => {

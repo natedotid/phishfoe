@@ -24,6 +24,13 @@
       } catch {
         // localStorage unavailable. Keep the defaults
       }
+      // Older links to the Scamopedia can carry search words in ?q=. Drop them
+      // before the analytics script loads, because it records that parameter.
+      const here = new URL(location.href);
+      if (here.searchParams.has('q')) {
+        here.searchParams.delete('q');
+        history.replaceState(history.state, '', here);
+      }
     </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
