@@ -70,12 +70,12 @@
 </script>
 
 {#if isOpen}
-	<div class="modal-backdrop" bind:this={backdrop} onclick={closeModal} onkeydown={handleKeydown} role="dialog" aria-modal="true" tabindex="-1">
+	<div class="modal-backdrop" bind:this={backdrop} onclick={closeModal} onkeydown={handleKeydown} role="dialog" aria-modal="true" aria-labelledby="scamopedia-modal-title" tabindex="-1">
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
-		<div class="modal-content" onclick={(e) => e.stopPropagation()} role="document" aria-label="Scamopedia">
+		<div class="modal-content" onclick={(e) => e.stopPropagation()} role="document">
 			<div class="modal-header">
-				<h2 class="modal-title">
+				<h2 class="modal-title" id="scamopedia-modal-title">
 					{#if category}<CategoryIcon id={category.id} size={28} />{/if}
 					{category?.title}
 				</h2>
@@ -339,14 +339,17 @@
 	}
 
 	.btn-close-modal:hover {
-		background: var(--color-primary-light);
+		background: var(--color-primary-deep);
 	}
 
 	/* Dark mode: --color-primary is a light blue (#38bdf8). White text on it
 	   fails contrast (~2.2:1), so use near-black instead. */
-	:global([data-theme='dark']) .btn-close-modal,
-	:global([data-theme='dark']) .btn-close-modal:hover {
+	:global([data-theme='dark']) .btn-close-modal {
 		color: #111827;
+	}
+
+	:global([data-theme='dark']) .btn-close-modal:hover {
+		background: var(--color-primary-light);
 	}
 
 	/* ── Mobile-Specific Overrides ── */

@@ -2,7 +2,7 @@
 	import QuizFlow from '$lib/ui/QuizFlow.svelte';
 	import SessionSummary from '$lib/ui/SessionSummary.svelte';
 	import type { Scenario } from '$lib/scenarios';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { trackEvent } from '$lib/analytics';
 	import { saveSession, loadSession, clearSession, takeFinishedRound } from '$lib/quiz-session';
 	import { loadProgress } from '$lib/db/store';
@@ -16,6 +16,7 @@
 	let sessionComplete = $state(false);
 	let shownIds = $state<string[]>([]);
 	let currentAnswered = $state(false);
+	let questionHeading = $state<HTMLElement | null>(null);
 
 	// IDs answered in earlier sessions, from progress history. Used to prefer new scenarios.
 	let seenIds: string[] = [];
@@ -60,12 +61,25 @@
 		persist();
 	}
 
+	// The button that led here is gone, so keyboard and screen reader users
+	// continue from the new question instead of the top of the page.
+	async function focusQuestion() {
+		await tick();
+		questionHeading?.focus({ preventScroll: true });
+	}
+
+	async function handleContinue() {
+		await startNewSession();
+		await focusQuestion();
+	}
+
 	async function handleNext() {
 		window.scrollTo(0, 0);
 		currentScenario = await loadScenario(shownIds);
 		questionCount++;
 		currentAnswered = false;
 		persist();
+		await focusQuestion();
 	}
 
 	function handleFinish() {
@@ -130,6 +144,11 @@
 </svelte:head>
 
 <div class="quiz-layout">
+	{#if !sessionComplete}
+		<h1 class="visually-hidden" bind:this={questionHeading} tabindex="-1">
+			{questionCount >= 1 ? `Question ${questionCount} of ${QUESTIONS_PER_SESSION}: real or scam?` : 'Quiz'}
+		</h1>
+	{/if}
 	{#if !sessionComplete && questionCount >= 1}
 		<div
 			class="progress-bar"
@@ -149,7 +168,7 @@
 		<SessionSummary
 			correctInSession={correctInSession}
 			totalInSession={QUESTIONS_PER_SESSION}
-			onContinue={startNewSession}
+			onContinue={handleContinue}
 		/>
 	{:else if currentScenario}
 		<QuizFlow

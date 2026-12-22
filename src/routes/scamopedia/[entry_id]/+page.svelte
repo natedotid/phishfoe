@@ -465,14 +465,17 @@
 	}
 
 	.btn-primary:hover {
-		background: var(--color-primary-light);
+		background: var(--color-primary-deep);
 	}
 
 	/* Dark mode: --color-primary is a light blue (#38bdf8). White text on it
 	   fails contrast (~2.2:1), so use near-black instead. */
-	:global([data-theme='dark']) .btn-primary,
-	:global([data-theme='dark']) .btn-primary:hover {
+	:global([data-theme='dark']) .btn-primary {
 		color: #111827;
+	}
+
+	:global([data-theme='dark']) .btn-primary:hover {
+		background: var(--color-primary-light);
 	}
 
 	/* ── Missing entry ── */

@@ -498,6 +498,11 @@
 		margin-bottom: var(--space-md);
 	}
 
+	/* Passes contrast on the tinted background in both themes */
+	.help-callout .inline-link {
+		color: var(--color-info);
+	}
+
 	.privacy-note {
 		font-size: var(--font-sm);
 		color: var(--color-text-muted);

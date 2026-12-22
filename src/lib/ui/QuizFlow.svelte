@@ -1,5 +1,6 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-exclamation-point';
+	import { tick } from 'svelte';
 	import type { Scenario } from '$lib/scenarios';
 	import { recordAnswerSafely } from '$lib/db/store';
 	import ScenarioCard from './ScenarioCard.svelte';
@@ -22,6 +23,7 @@
 	let isCorrect: boolean | null = $state(null);
 	let showModal = $state(false);
 	let saveFailed = $state(false);
+	let feedbackHeading = $state<HTMLElement | null>(null);
 
 	async function handleAnswer(choice: 'real' | 'scam') {
 		if (userAnswer !== null) return; // guard against double taps
@@ -43,6 +45,11 @@
 		// Transition to feedback phase
 		phase = 'feedback';
 		window.scrollTo(0, 0);
+
+		// The answer buttons are gone, so move focus to the result. Keyboard and
+		// screen reader users continue from there instead of the top of the page.
+		await tick();
+		feedbackHeading?.focus({ preventScroll: true });
 	}
 
 	function handleNext() {
@@ -84,8 +91,8 @@
 	{/if}
 
 	{#if phase === 'feedback'}
-		<div class={['feedback-container', { correct: isCorrect, wrong: !isCorrect }]} role="status" aria-live="polite">
-			<h2 class="feedback-result">
+		<div class={['feedback-container', { correct: isCorrect, wrong: !isCorrect }]}>
+			<h2 class="feedback-result" bind:this={feedbackHeading} tabindex="-1">
 				{isCorrect ? 'Great catch!' : 'Not quite...'}
 			</h2>
 
@@ -184,7 +191,7 @@
 
 	.feedback-container.wrong {
 		background: var(--color-danger-bg);
-		color: var(--color-danger);
+		color: var(--color-danger-text);
 	}
 
 	.feedback-result {
@@ -192,9 +199,13 @@
 		font-size: var(--font-xl);
 	}
 
+	/* Focused by script so reading continues here; it isn't a control */
+	.feedback-result:focus {
+		outline: none;
+	}
+
 	.save-warning {
 		font-size: var(--font-sm);
-		color: var(--color-text-muted);
 		margin: 0 0 var(--space-md);
 		line-height: 1.5;
 	}
@@ -226,7 +237,6 @@
 		margin-top: var(--space-lg);
 		padding-top: var(--space-md);
 		border-top: 1px solid currentColor;
-		opacity: 0.85;
 		text-align: center;
 	}
 

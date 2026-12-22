@@ -41,7 +41,7 @@
 
 <div class="landing">
 	<section class="intro">
-		<p class="intro-tagline">Practice spotting scams before a real one reaches you.</p>
+		<h1 class="intro-tagline">Practice spotting scams before a real one reaches you.</h1>
 		<p class="intro-body">
 			Scammers count on pressure and surprise. The quiz shows realistic emails, texts, calls, social
 			media messages, and web pages, some real and some scams, and explains what gives each one away.
@@ -106,6 +106,7 @@
 
 	.intro-tagline {
 		font-size: var(--font-xl);
+		font-weight: 400;
 		line-height: 1.3;
 		color: var(--color-text-muted);
 		margin: 0 0 var(--space-sm) 0;

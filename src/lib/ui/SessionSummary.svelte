@@ -10,8 +10,12 @@
 
 	let { correctInSession, totalInSession, onContinue }: Props = $props();
 
+	let heading = $state<HTMLElement | null>(null);
+
 	// Track session completion when this component mounts
 	onMount(() => {
+		// The Finish Quiz button is gone, so continue from the result
+		heading?.focus({ preventScroll: true });
 		const acc = Math.round((correctInSession / totalInSession) * 100);
 		const bucket = acc === 100 ? 'perfect' : acc >= 80 ? 'great' : acc >= 60 ? 'good' : 'practice';
 		trackEvent(`quiz_session_complete: ${bucket}`);
@@ -30,7 +34,7 @@
 </script>
 
 <div class="session-summary">
-	<h2 class="summary-title">Round complete</h2>
+	<h1 class="summary-title" bind:this={heading} tabindex="-1">Round complete</h1>
 	<p class="summary-motivation">{motivation}</p>
 
 	<div class="summary-stats">
@@ -78,6 +82,10 @@
 		font-size: var(--font-xl);
 		margin: 0 0 var(--space-xs) 0;
 		color: var(--color-primary);
+	}
+
+	.summary-title:focus {
+		outline: none;
 	}
 
 	.summary-motivation {

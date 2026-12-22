@@ -235,6 +235,11 @@
 		flex-shrink: 0;
 	}
 
+	/* Dark mode: the sky-blue fill needs near-black text (white fails at 2.1:1). */
+	:global([data-theme='dark']) .email-avatar {
+		color: #111827;
+	}
+
 	.email-sender-details {
 		display: flex;
 		flex-direction: column;
@@ -261,6 +266,7 @@
 		padding: var(--space-xs) 0;
 		gap: var(--space-sm);
 		font-size: var(--font-sm);
+		color: #111827;
 	}
 
 	.email-field-label {
