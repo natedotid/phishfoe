@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { applyAnswer, todayStr, recordAnswerSafely, type UserProgress, type ScenarioLog } from './store';
 
 // ── Helper: create a minimal progress object for testing ───────────
@@ -141,5 +141,113 @@ describe('recordAnswerSafely', () => {
 		// Vitest runs in Node where indexedDB does not exist, so opening the
 		// DB fails. recordAnswerSafely must swallow that and return null.
 		await expect(recordAnswerSafely('bank_001', 'scam', true)).resolves.toBeNull();
+	});
+});
+
+// ── Dropped connections ─────────────────────────────────────────────
+
+// Just enough of IndexedDB for the store: one object store, and connections the
+// test can drop the way a phone browser does to an app in the background.
+function makeIndexedDB() {
+	const data = new Map<string, unknown>();
+	let current: { dropped: boolean; onclose: (() => void) | null } | null = null;
+	let opens = 0;
+	let abortWrites = false;
+
+	function connect() {
+		const connection = {
+			dropped: false,
+			onclose: null as (() => void) | null,
+			objectStoreNames: { contains: () => true },
+			transaction() {
+				if (connection.dropped) throw new Error('The database connection is closing.');
+				const tx: Record<string, unknown> = { error: null };
+				const later = (name: string, target = tx) =>
+					queueMicrotask(() => (target[name] as (() => void) | undefined)?.());
+				tx.objectStore = () => ({
+					get(key: string) {
+						const req: Record<string, unknown> = { result: data.get(key) };
+						later('onsuccess', req);
+						return req;
+					},
+					put(value: unknown, key: string) {
+						if (abortWrites) {
+							tx.error = new Error('QuotaExceededError');
+							later('onabort');
+							return;
+						}
+						data.set(key, structuredClone(value));
+						later('oncomplete');
+					}
+				});
+				return tx;
+			}
+		};
+		return connection;
+	}
+
+	return {
+		factory: {
+			open() {
+				opens++;
+				const connection = connect();
+				current = connection;
+				const request: Record<string, unknown> = { result: connection };
+				queueMicrotask(() => (request.onsuccess as () => void)());
+				return request;
+			}
+		},
+		drop({ announced }: { announced: boolean }) {
+			if (!current) return;
+			current.dropped = true;
+			if (announced) current.onclose?.();
+		},
+		failWrites() {
+			abortWrites = true;
+		},
+		get opens() {
+			return opens;
+		}
+	};
+}
+
+describe('dropped database connections', () => {
+	let fake: ReturnType<typeof makeIndexedDB>;
+	let store: typeof import('./store');
+
+	beforeEach(async () => {
+		fake = makeIndexedDB();
+		vi.stubGlobal('indexedDB', fake.factory);
+		vi.resetModules(); // each test starts without a cached connection
+		store = await import('./store');
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+	});
+
+	it('reuses one connection while it is healthy', async () => {
+		await store.recordAnswer('bank_001', 'scam', true);
+		await store.recordAnswer('bank_002', 'real', true);
+		expect(fake.opens).toBe(1);
+	});
+
+	// Regression: once the connection dropped, no later answer was saved until a reload.
+	it.each([{ announced: true }, { announced: false }])(
+		'keeps saving answers after a drop (announced: $announced)',
+		async (how) => {
+			expect((await store.recordAnswerSafely('bank_001', 'scam', true))?.totalAttempted).toBe(1);
+			fake.drop(how);
+			expect((await store.recordAnswerSafely('bank_002', 'real', true))?.totalAttempted).toBe(2);
+			expect((await store.recordAnswerSafely('bank_003', 'scam', true))?.totalAttempted).toBe(3);
+			expect(fake.opens).toBe(2);
+		}
+	);
+
+	it('reports a write that the browser aborts, instead of waiting forever', async () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+		fake.failWrites();
+		await expect(store.recordAnswerSafely('bank_001', 'scam', true)).resolves.toBeNull();
 	});
 });

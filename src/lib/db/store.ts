@@ -16,7 +16,13 @@ function openDB(): Promise<IDBDatabase> {
 			// falls back to fresh progress. Never call db.transaction() inside this
 			// handler: use request.transaction if a future migration needs data access.
 		};
-		request.onsuccess = () => resolve(request.result);
+		request.onsuccess = () => {
+			const db = request.result;
+			// The browser can close the connection on its own, for example while the
+			// app is in the background. Forget it, so the next operation reopens it.
+			db.onclose = () => { dbPromise = null; };
+			resolve(db);
+		};
 		request.onerror = () => reject(request.error);
 	});
 }
@@ -31,26 +37,39 @@ function getDB(): Promise<IDBDatabase> {
 	return dbPromise;
 }
 
-async function get<T>(key: string): Promise<T | null> {
-	const db = await getDB();
-	return new Promise((resolve, reject) => {
+// A dropped connection isn't always announced: sometimes the first sign is an
+// operation that fails. Retry once on a new connection before giving up. Both
+// operations below are safe to repeat, since a write stores the whole value.
+async function withDB<T>(operation: (db: IDBDatabase) => Promise<T>): Promise<T> {
+	try {
+		return await operation(await getDB());
+	} catch {
+		dbPromise = null;
+		return operation(await getDB());
+	}
+}
+
+function get<T>(key: string): Promise<T | null> {
+	return withDB((db) => new Promise((resolve, reject) => {
 		const tx = db.transaction(STORE_NAME, 'readonly');
 		const store = tx.objectStore(STORE_NAME);
 		const req = store.get(key);
 		req.onsuccess = () => resolve(req.result || null);
 		req.onerror = () => reject(req.error);
-	});
+		tx.onabort = () => reject(tx.error);
+	}));
 }
 
-async function set<T>(key: string, value: T): Promise<void> {
-	const db = await getDB();
-	return new Promise((resolve, reject) => {
+function set<T>(key: string, value: T): Promise<void> {
+	return withDB((db) => new Promise((resolve, reject) => {
 		const tx = db.transaction(STORE_NAME, 'readwrite');
 		const store = tx.objectStore(STORE_NAME);
 		store.put(value, key);
 		tx.oncomplete = () => resolve();
 		tx.onerror = () => reject(tx.error);
-	});
+		// Running out of space aborts the write without an error event
+		tx.onabort = () => reject(tx.error);
+	}));
 }
 
 // Date helper: YYYY-MM-DD in local timezone
