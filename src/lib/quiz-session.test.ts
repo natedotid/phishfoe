@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { saveSession, loadSession, clearSession, type QuizSession } from './quiz-session';
+import { saveSession, loadSession, clearSession, takeFinishedRound, type QuizSession } from './quiz-session';
 
 const STORAGE_KEY = 'pflearn_quiz_session';
 
@@ -80,6 +80,27 @@ describe('quiz-session', () => {
 		saveSession(makeSession());
 		clearSession();
 		expect(loadSession()).toBeNull();
+	});
+
+	// Regression: a round left on its last answer showed the same summary on every
+	// later visit to the quiz.
+	it('hands back a finished round once, then starts fresh', () => {
+		saveSession(makeSession({ questionCount: 10, correctInSession: 8, currentAnswered: true }));
+		expect(takeFinishedRound(10)).toBe(8);
+		expect(takeFinishedRound(10)).toBeNull();
+		expect(loadSession()).toBeNull();
+	});
+
+	it('leaves a round that is still going alone', () => {
+		const midRound = makeSession({ questionCount: 4, currentAnswered: true });
+		saveSession(midRound);
+		expect(takeFinishedRound(10)).toBeNull();
+		expect(loadSession()).toEqual(midRound);
+
+		const lastUnanswered = makeSession({ questionCount: 10, currentAnswered: false });
+		saveSession(lastUnanswered);
+		expect(takeFinishedRound(10)).toBeNull();
+		expect(loadSession()).toEqual(lastUnanswered);
 	});
 
 	it('keeps working when storage is unavailable', () => {

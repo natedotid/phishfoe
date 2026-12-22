@@ -49,6 +49,18 @@ export function clearSession(): void {
 	}
 }
 
+/**
+ * The score of a round whose last question was answered but never closed with
+ * "Finish Quiz", or null if there isn't one. The session is cleared as it's read:
+ * the summary shows once, and the next visit starts a new round.
+ */
+export function takeFinishedRound(questionsPerRound: number): number | null {
+	const session = loadSession();
+	if (!session || !session.currentAnswered || session.questionCount !== questionsPerRound) return null;
+	clearSession();
+	return session.correctInSession;
+}
+
 // Sessions saved by older app versions (or a corrupted write) are treated
 // as absent. The user starts a fresh quiz rather than hitting a runtime error.
 function isQuizSession(value: unknown): value is QuizSession {

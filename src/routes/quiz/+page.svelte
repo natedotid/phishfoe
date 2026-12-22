@@ -4,7 +4,7 @@
 	import type { Scenario } from '$lib/scenarios';
 	import { onMount } from 'svelte';
 	import { trackEvent } from '$lib/analytics';
-	import { saveSession, loadSession, clearSession } from '$lib/quiz-session';
+	import { saveSession, loadSession, clearSession, takeFinishedRound } from '$lib/quiz-session';
 	import { loadProgress } from '$lib/db/store';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
@@ -84,17 +84,18 @@
 
 	onMount(async () => {
 		await loadSeenIds();
+		const finishedScore = takeFinishedRound(QUESTIONS_PER_SESSION);
+		if (finishedScore !== null) {
+			correctInSession = finishedScore;
+			sessionComplete = true;
+			return;
+		}
 		const saved = loadSession();
 		if (saved && saved.questionCount <= QUESTIONS_PER_SESSION) {
 			correctInSession = saved.correctInSession;
 			shownIds = [...saved.shownIds];
 			if (saved.currentAnswered) {
-				// Reloaded while viewing feedback: move on to the next
-				// question, or straight to the summary if that was the last one.
-				if (saved.questionCount >= QUESTIONS_PER_SESSION) {
-					sessionComplete = true;
-					return;
-				}
+				// Reloaded while viewing feedback: move on to the next question.
 				questionCount = saved.questionCount + 1;
 				currentScenario = await loadScenario(shownIds);
 			} else {
