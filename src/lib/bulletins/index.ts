@@ -81,6 +81,42 @@ export interface BulletinEntry {
 // Newest first. Each id is YYYY-MM-DD-slug, where the date is the published date; the id is also the page URL, so never change one.
 export const bulletins: BulletinEntry[] = [
   {
+    id: '2026-12-22-lookalike-passport-websites',
+    published: '2026-12-22',
+    title: 'Lookalike Passport Websites in Search Results Can Charge Extra Fees and Take Your Information',
+    blurb: 'Online searches for passport services can lead to lookalike websites that only pretend to be affiliated with the Department of State. The FTC says these sites might charge extra fees and take your information, but give you nothing at all. The official website is Travel.State.gov.',
+    body: 'Whether you\'re renewing a passport or applying for the first time, a quick online search is a common place to start. The FTC warns that clicking the top search results could lead to scammers, on sites that only pretend to be affiliated with the Department of State\'s passport services. A lookalike site might charge you extra fees and take your information, but give you nothing at all.\n\nTravel.State.gov is the official government website for passport services. There is a cost to get a passport, but you don\'t have to pay for forms or to set up appointments with the Department of State\'s passport agencies and centers. The State Department lists only two websites for applying for or renewing a passport online: opr.travel.state.gov and America.gov. Many of the search results that say you can renew online aren\'t official.\n\nSome private firms are registered as "passport couriers". They are not part of the Department of State. They can submit a paper application and pick up the passport when it\'s ready, if you can\'t do it yourself. But they charge additional fees, and they won\'t get your passport processed faster than if you submitted the application yourself. You can\'t submit a passport application online through a courier company.',
+    vector: 'web',
+    targets: ['everyone'],
+    scamopediaCategory: 'government',
+    sourceUrl: 'https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites',
+    sourceName: 'FTC Consumer Alert',
+    whatToLookFor: [
+      'Paid ads for passport services in your search results',
+      'Any site other than opr.travel.state.gov or America.gov that says you can apply for or renew your passport online',
+      'A charge for passport forms, or for setting up an appointment with a passport agency or center',
+      'A courier company that says it can take your passport application online',
+    ],
+    whatToDo: 'Type Travel.State.gov directly into your browser, and check there for options if you need a passport quickly. If you may have shared personal information with a scam passport site, get help at IdentityTheft.gov/DataBreach, and report the site at ReportFraud.ftc.gov.',
+  },
+  {
+    id: '2026-12-21-fake-lastpass-security-alerts',
+    published: '2026-12-21',
+    title: 'Fake LastPass Security Alerts Try to Steal Master Passwords and One-Time Codes',
+    blurb: 'Emails made to look like LastPass security alerts lead to a convincing but fake login page. The goal is to steal the master password and one-time codes that protect a person\'s saved passwords. The campaign started on December 16, 2026, and LastPass is warning its users.',
+    body: 'LastPass is a password manager. It keeps saved logins in a vault that is unlocked with one master password. On December 21, 2026, BleepingComputer reported that LastPass was warning users about emails made to look like its security alerts. The campaign started on December 16, 2026. The fake alerts imitate password change and account recovery requests, notices that multi-factor authentication was disabled, Emergency Access requests and warnings of unauthorized vault access.\n\nThe emails are sent from compromised email accounts, which makes them more likely to pass security filters and reach an inbox. The links go through a fake verification screen to a convincing LastPass login page at my[.]lastpass[.]co[.]com, with the person\'s email address already filled in. (The brackets are there so the address can\'t be clicked.) Master passwords and one-time codes entered there are passed to the real LastPass service in real time.\n\nSomeone who steals a master password and can log in to the account can open the vault, and even lock the owner out. As of the December 21 report, LastPass had not confirmed whether the campaign had successfully compromised any accounts.',
+    vector: 'email',
+    targets: ['everyone'],
+    sourceUrl: 'https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/',
+    sourceName: 'BleepingComputer',
+    whatToLookFor: [
+      'An unexpected email about a LastPass password change, account recovery, disabled multi-factor authentication, Emergency Access or unauthorized vault access',
+      'A link in the email that leads to a login page with your email address already filled in',
+      'A login page at my[.]lastpass[.]co[.]com',
+    ],
+    whatToDo: 'Don\'t click links in security alerts you didn\'t expect. Go to your account directly and check for alerts there. If you entered your master password or a code on a suspicious page, change the master password from a different device, end all active sessions and review your multi-factor authentication settings.',
+  },
+  {
     id: '2026-12-17-ftc-chairman-shoebox-money-scam',
     published: '2026-12-17',
     title: 'Scammers Posing as the FTC Chairman Tell People to Put Their Money in a Shoebox and Send It',
