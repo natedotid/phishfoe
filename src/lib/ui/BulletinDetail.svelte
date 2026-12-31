@@ -56,7 +56,7 @@
 		<ShareButton
 			place="bulletin"
 			title={entry.title}
-			text="Scam alert: {entry.title}"
+			text={entry.title}
 			path="/scams/{entry.id}"
 		/>
 	</div>
@@ -68,14 +68,14 @@
 				class="btn-secondary scamopedia-link"
 				onclick={() => trackEvent(`bulletin_scamopedia: ${category.id}`)}
 			>
-				<CategoryIcon id={category.id} size={20} /> Learn more about {category.title} in the Scamopedia →
+				<CategoryIcon id={category.id} size={20} /> Learn more about {category.title} in the Scamopedia
 			</a>
 		</div>
 	{/if}
 
 	<div class="bulletin-detail-section">
 		<a href={entry.sourceUrl} target="_blank" rel="noopener" class="bulletin-source">
-			Source: {entry.sourceName} →
+			Source: {entry.sourceName}
 		</a>
 	</div>
 </article>

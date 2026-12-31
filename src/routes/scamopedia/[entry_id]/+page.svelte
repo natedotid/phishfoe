@@ -149,10 +149,10 @@
 				{#key entry.id}
 					<PracticeQuestion
 						place="article"
-						heading="Your turn. Real or a scam?"
+						heading="Is this one real or a scam?"
 						pick={pickMessage}
 						moreHref="/quiz?topic={category.id}"
-						moreLabel="Practice 5 on {category.title}"
+						moreLabel="Practice 5 More Like This"
 					/>
 				{/key}
 			</div>
@@ -189,12 +189,12 @@
 
 	<div class="entry-footer">
 		{#if category}
-			<a href="/quiz?topic={category.id}" class="btn-primary" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice {category.title}</a>
+			<a href="/quiz?topic={category.id}" class="btn-primary" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice This Topic</a>
 		{/if}
 		<ShareButton
 			place="article"
 			title={entry.title}
-			text="{entry.title}: the warning signs and what to do."
+			text={entry.title}
 			path="/scamopedia/{entry.id}"
 		/>
 		<a href="/scamopedia" class="btn-secondary">← Browse all Scamopedia</a>
@@ -283,16 +283,8 @@
 
 	/* ── Red Flags ── */
 
-	.entry-red-flags {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-left: 4px solid var(--color-danger);
-		border-radius: var(--radius-md);
-		padding: var(--space-lg);
-	}
-
 	.entry-red-flags ul {
-		padding-left: var(--space-xl);
+		padding-left: 1.3em;
 		margin: 0;
 	}
 
@@ -305,14 +297,6 @@
 
 	/* ── Examples ── */
 
-	.entry-examples {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-left: 4px solid var(--color-primary);
-		border-radius: var(--radius-md);
-		padding: var(--space-lg);
-	}
-
 	.entry-examples .example-block + .example-block {
 		margin-top: var(--space-lg);
 		padding-top: var(--space-lg);
@@ -321,9 +305,7 @@
 
 	.entry-examples blockquote {
 		margin: 0 0 var(--space-sm) 0;
-		padding: var(--space-md) var(--space-lg);
-		background: var(--color-bg);
-		border-radius: var(--radius-sm);
+		padding: 0;
 		font-style: italic;
 		line-height: 1.6;
 		font-size: var(--font-sm);
@@ -336,14 +318,6 @@
 	}
 
 	/* ── Action (What to Do) ── */
-
-	.entry-action {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-left: 4px solid var(--color-success);
-		border-radius: var(--radius-md);
-		padding: var(--space-lg);
-	}
 
 	.entry-action p {
 		margin: 0;
@@ -487,12 +461,6 @@
 
 		.entry-subtitle {
 			font-size: var(--font-base);
-		}
-
-		.entry-red-flags,
-		.entry-examples,
-		.entry-action {
-			padding: var(--space-md);
 		}
 
 		.entry-footer {

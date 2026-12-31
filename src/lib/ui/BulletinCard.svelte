@@ -26,6 +26,6 @@
 				{/each}
 			</div>
 		</div>
-		<a href="/scams/{entry.id}" class="bulletin-card-link">Read more →</a>
+		<a href="/scams/{entry.id}" class="bulletin-card-link">Read more</a>
 	</div>
 </article>

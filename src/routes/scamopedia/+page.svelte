@@ -142,7 +142,7 @@
 					{/each}
 				</div>
 				{#if sel}
-					<a href="/quiz?topic={category.id}" class="practice-link" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice 5 on {category.title}</a>
+					<a href="/quiz?topic={category.id}" class="practice-link" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice 5 Messages on This Topic</a>
 				{/if}
 			</section>
 		{/each}

@@ -276,6 +276,10 @@
 				There are no timers and nothing to sign up for.
 			</p>
 			<p class="info-text">
+				Spam filters and antivirus software stop a lot of scams. They can't do much about a phone
+				call, or a message that talks someone into sending money.
+			</p>
+			<p class="info-text">
 				<a href="/scamopedia" class="inline-link">The Scamopedia</a> has {data.articleCount} articles on
 				how common scams work and what to do about them.
 				<a href="/scams" class="inline-link">The Bulletins</a> cover scams going around right now,

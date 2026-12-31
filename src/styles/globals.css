@@ -570,7 +570,6 @@ a:focus-visible {
   padding: var(--space-lg);
   margin-bottom: var(--space-md);
   transition: box-shadow 0.2s, background-color 0.2s;
-  border-left: 4px solid var(--color-primary);
 }
 
 .bulletin-card:hover {

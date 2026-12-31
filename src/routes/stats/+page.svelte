@@ -145,8 +145,8 @@
 								</div>
 							</div>
 							<div class="category-review-links">
-								<a href="/quiz?topic={cat.categoryId}" class="category-review-link" aria-label="Practice 5 on {cat.categoryName}">Practice 5 →</a>
-								<a href="/scamopedia?category={cat.categoryId}" class="category-review-link" aria-label="Read about {cat.categoryName} in the Scamopedia">Read about it →</a>
+								<a href="/quiz?topic={cat.categoryId}" class="category-review-link" aria-label="Practice {cat.categoryName}">Practice</a>
+								<a href="/scamopedia?category={cat.categoryId}" class="category-review-link" aria-label="Read about {cat.categoryName} in the Scamopedia">Read about it</a>
 							</div>
 						</div>
 					{/each}
