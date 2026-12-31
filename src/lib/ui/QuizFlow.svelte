@@ -6,6 +6,7 @@
 	import ScenarioCard from './ScenarioCard.svelte';
 	import ScamopediaModal from './ScamopediaModal.svelte';
 	import { trackEvent } from '$lib/analytics';
+	import { resultHeading } from '$lib/result-heading';
 
 	interface Props {
 		scenario: Scenario;
@@ -92,7 +93,7 @@
 	{#if phase === 'feedback'}
 		<div class={['feedback-container', { correct: isCorrect, wrong: !isCorrect }]}>
 			<h2 class="feedback-result" bind:this={feedbackHeading} tabindex="-1">
-				{isCorrect ? 'Great catch!' : 'Not quite...'}
+				{resultHeading(scenario.isScam, isCorrect === true)}
 			</h2>
 
 			{#if saveFailed}
