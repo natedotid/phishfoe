@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BEFORE_YOU_ACT, HELPLINE, IF_IT_HAPPENED, WARNING_SIGNS } from './checklist';
 
-const text = [...WARNING_SIGNS, ...BEFORE_YOU_ACT.flatMap((s) => [s.title, s.text]), ...IF_IT_HAPPENED].join(' ');
+const text = [...WARNING_SIGNS, ...BEFORE_YOU_ACT, ...IF_IT_HAPPENED].join(' ');
 
 describe('printable checklist', () => {
 	it('uses the helpline from the help page', () => {

@@ -6,7 +6,7 @@
 	import ShareButton from '$lib/ui/ShareButton.svelte';
 
 	const title = 'Scam Checklist to Print | PhishFoe';
-	const description = 'A free one-page checklist for the fridge or next to the phone: the warning signs of a scam, what to do first, and who to call.';
+	const description = 'A one-page checklist to print: the warning signs of a scam, what to do first, and who to call.';
 
 	function handlePrint() {
 		trackEvent('checklist_print');
@@ -30,19 +30,6 @@
 	<meta name="twitter:image" content={OG_IMAGE} />
 </svelte:head>
 
-<div class="checklist-actions no-print">
-	<p>One page for the fridge, next to the phone, or to hand to someone.</p>
-	<div class="action-row">
-		<button type="button" class="btn-print" onclick={handlePrint}><Printer size={20} /> Print This Page</button>
-		<ShareButton
-			place="checklist"
-			title="Scam checklist"
-			text="A one-page scam checklist to print or keep on your phone."
-			path="/checklist"
-		/>
-	</div>
-</div>
-
 <article class="sheet">
 	<h1>Is it a scam?</h1>
 
@@ -53,20 +40,20 @@
 				<li>{sign}</li>
 			{/each}
 		</ul>
-		<p class="rule">Even one of these is a good reason to stop and check.</p>
+		<p class="rule">If even one of these fits, stop and check.</p>
 	</section>
 
 	<section>
 		<h2>Before you do anything</h2>
 		<ol>
 			{#each BEFORE_YOU_ACT as step}
-				<li><strong>{step.title}</strong> {step.text}</li>
+				<li>{step}</li>
 			{/each}
 		</ol>
 	</section>
 
 	<section>
-		<h2>Already paid or shared something?</h2>
+		<h2>If you already paid or shared something</h2>
 		<ul>
 			{#each IF_IT_HAPPENED as item}
 				<li>{item}</li>
@@ -83,17 +70,38 @@
 		<p><span>Someone to call first:</span><span class="line"></span></p>
 	</section>
 
-	<p class="source">Free from PhishFoe. Practice spotting scams at <strong>phishfoe.com</strong></p>
+	<p class="source">Made by PhishFoe. Practice spotting scams at <strong>phishfoe.com</strong></p>
 </article>
+
+<div class="checklist-actions no-print">
+	<p>
+		The <a href="/scamopedia">Scamopedia</a> explains common scams one by one. If you've already lost
+		money, <a href="/help">start here</a>.
+	</p>
+	<p>This prints on one page.</p>
+	<div class="action-row">
+		<button type="button" class="btn-print" onclick={handlePrint}><Printer size={20} /> Print This Page</button>
+		<ShareButton
+			place="checklist"
+			title="Scam checklist"
+			text="A one-page scam checklist"
+			path="/checklist"
+		/>
+	</div>
+</div>
 
 <style>
 	.checklist-actions {
-		margin-bottom: var(--space-lg);
+		margin-top: var(--space-lg);
 		text-align: center;
 	}
 
 	.checklist-actions p {
 		margin: 0 0 var(--space-md);
+	}
+
+	.checklist-actions a {
+		color: var(--color-primary);
 	}
 
 	.action-row {

@@ -76,8 +76,8 @@
 	</ol>
 
 	<p class="help-contact">
-		Want something for the fridge or next to the phone?
-		<a href="/checklist" class="help-inline-link">Print the one-page scam checklist</a>.
+		There's also a <a href="/checklist" class="help-inline-link">one-page checklist</a> to print and
+		keep by the phone.
 	</p>
 
 	<p class="help-contact">
