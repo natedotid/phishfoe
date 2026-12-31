@@ -77,8 +77,10 @@
 	function updateFontSize(size: 'normal' | 'large' | 'xl') {
 		fontSize = size;
 		writeSetting('pflearn_fontSize', size);
-		const scale = size === 'normal' ? '18px' : size === 'large' ? '24px' : '32px';
-		document.documentElement.style.setProperty('--font-base', scale);
+		const root = document.documentElement;
+		// Normal is the stylesheet's own size, which is slightly smaller on phones
+		if (size === 'normal') root.style.removeProperty('--font-base');
+		else root.style.setProperty('--font-base', size === 'large' ? '24px' : '32px');
 	}
 </script>
 
