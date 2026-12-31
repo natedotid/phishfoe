@@ -21,11 +21,6 @@ export function getTargetLabel(value: string): string {
   return TARGET_CATEGORIES.find(c => c.value === value)?.label ?? value;
 }
 
-/** Get all target values (for filter validation) */
-export function getTargetValues(): string[] {
-  return TARGET_CATEGORIES.map(c => c.value);
-}
-
 /** Display labels for vector values: "SMS" stays an acronym */
 const VECTOR_LABELS: Record<Vector, string> = {
   email: 'Email',
@@ -915,13 +910,6 @@ export function getAllBulletins(): BulletinEntry[] {
   return [...bulletins].sort((a, b) => b.published.localeCompare(a.published));
 }
 
-/** Get all unique vectors present in data. */
-export function getVectors(): Vector[] {
-  const found = new Set(bulletins.map(a => a.vector));
-  const all: Vector[] = ['email', 'sms', 'call', 'social', 'mail', 'web'];
-  return all.filter(v => found.has(v));
-}
-
 /** Get entry by slug (the `id` field). */
 export function getBulletinBySlug(slug: string): BulletinEntry | undefined {
   return bulletins.find(a => a.id === slug);
@@ -930,15 +918,4 @@ export function getBulletinBySlug(slug: string): BulletinEntry | undefined {
 /** Get all slugs (for prerendering). */
 export function getBulletinSlugs(): string[] {
   return bulletins.map(a => a.id);
-}
-
-/** Filter bulletins by active vectors and targets. */
-export function filterBulletins(
-  all: BulletinEntry[],
-  vectors: Set<Vector>,
-  targets: Set<string>
-): BulletinEntry[] {
-  return all.filter(a =>
-    vectors.has(a.vector) && a.targets.some(t => targets.has(t))
-  );
 }

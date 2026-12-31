@@ -45,7 +45,7 @@ CI runs the same four commands on every push and pull request.
 
 `vite.config.ts` runs three post-build steps after the static site is generated:
 
-1. Service worker versioning: the cache name in `build/sw.js` is replaced with a timestamped value, and `build/version.js` is written. Every deploy produces a new service worker, so users rebuild their cache instead of serving stale pages.
+1. Service worker versioning: the cache name in `build/sw.js` is replaced with a timestamped value. Every deploy produces a new service worker, so users rebuild their cache instead of serving stale pages.
 2. Absolute asset paths: relative `_app/` paths in the prerendered HTML are rewritten to absolute paths, and the dehydrated `base` on nested pages (for example `/scamopedia/<entry>`) is pinned to an empty string. SvelteKit emits a location-dependent expression there, which breaks client-side route matching on trailing-slash URLs.
 3. Directory restructure: each flat `page.html` becomes `page/index.html`, so hosts that map one directory per URL can serve route-specific HTML when a visitor opens the URL directly.
 

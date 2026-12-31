@@ -78,8 +78,6 @@ const swVersionPlugin = {
 				`const CACHE_NAME = 'pflearn-v${version}'; /* built ${new Date().toISOString()} */`
 			);
 			writeFileSync(swPath, sw);
-			// Also update version.js so the page can read it if needed
-			writeFileSync('build/version.js', `self.__PF_VERSION = '${version}';\n`);
 		} catch {
 			// Silently skip during dev mode (no build/ dir yet)
 		}

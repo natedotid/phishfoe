@@ -64,7 +64,6 @@
 	{#if phase === 'answer'}
 		<ScenarioCard
 			{scenario}
-			highlighted={false}
 			answerRevealed={userAnswer}
 		/>
 	{/if}
@@ -130,7 +129,7 @@
 		<!-- The message stays on screen so the feedback can be checked against it. -->
 		<section class="message-again" aria-labelledby="message-again-heading">
 			<h3 id="message-again-heading" class="message-again-heading">The message</h3>
-			<ScenarioCard {scenario} highlighted={false} answerRevealed={null} />
+			<ScenarioCard {scenario} answerRevealed={null} />
 		</section>
 	{/if}
 

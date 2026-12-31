@@ -4,13 +4,11 @@
 
 	interface Props {
 		scenario: Scenario;
-		highlighted?: boolean;
 		answerRevealed?: 'real' | 'scam' | null;
 	}
 
 	let {
 		scenario,
-		highlighted = false,
 		answerRevealed = null
 	}: Props = $props();
 
@@ -37,7 +35,7 @@
 	);
 </script>
 
-<div class={['card scenario-card', { highlighted }]}>
+<div class="card scenario-card">
 	{#if scenario.type === 'email'}
 		<!-- ── Email Mockup ── -->
 		<div class="email-card">
@@ -170,10 +168,6 @@
 		position: relative;
 		overflow: hidden;
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
-	}
-
-	.scenario-card.highlighted {
-		border: 3px solid var(--color-warning);
 	}
 
 	/* ── Email Mockup ── */

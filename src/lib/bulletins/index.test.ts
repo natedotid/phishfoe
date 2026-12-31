@@ -1,15 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
   getAllBulletins,
-  getVectors,
   getBulletinBySlug,
   getBulletinSlugs,
-  filterBulletins,
   isCurrent,
   formatDate,
   getVectorLabel,
   getTargetLabel,
-  getTargetValues,
   TARGET_CATEGORIES,
   type Vector
 } from './index.js';
@@ -118,31 +115,6 @@ describe('getAllBulletins', () => {
   });
 });
 
-// ── getVectors ──────────────────────────────────────────────────────
-
-describe('getVectors', () => {
-  it('returns only vectors that actually appear in the data', () => {
-    const vectors = getVectors();
-    const present = new Set(all.map(e => e.vector));
-    for (const v of vectors) {
-      expect(present.has(v)).toBe(true);
-    }
-  });
-
-  it('returns a subset of the known vectors, in canonical order', () => {
-    const vectors = getVectors();
-    for (const v of vectors) {
-      expect(VECTORS).toContain(v);
-    }
-    // Canonical order: the returned array is a filtered copy of VECTORS,
-    // so its indices must be strictly increasing relative to VECTORS.
-    const idx = vectors.map(v => VECTORS.indexOf(v));
-    for (let i = 1; i < idx.length; i++) {
-      expect(idx[i]).toBeGreaterThan(idx[i - 1]);
-    }
-  });
-});
-
 // ── getBulletinBySlug ───────────────────────────────────────────────
 
 describe('getBulletinBySlug', () => {
@@ -168,37 +140,6 @@ describe('getBulletinSlugs', () => {
       expect(typeof s).toBe('string');
       expect(getBulletinBySlug(s)).toBeDefined();
     }
-  });
-});
-
-// ── filterBulletins ─────────────────────────────────────────────────
-
-describe('filterBulletins', () => {
-  it('returns every entry when all vectors and targets are active', () => {
-    const result = filterBulletins(all, new Set(VECTORS), new Set(VALID_TARGETS));
-    expect(result.length).toBe(all.length);
-  });
-
-  it('returns only entries matching a single vector', () => {
-    const v = all[0].vector;
-    const result = filterBulletins(all, new Set([v]), new Set(VALID_TARGETS));
-    expect(result.length).toBeGreaterThan(0);
-    for (const e of result) {
-      expect(e.vector).toBe(v);
-    }
-  });
-
-  it('matches an entry if ANY of its targets is active', () => {
-    // Build a target set containing only the first target of each entry;
-    // every entry must survive because .some() matches on one hit.
-    const oneTargetPerEntry = new Set(all.map(e => e.targets[0]));
-    const result = filterBulletins(all, new Set(VECTORS), oneTargetPerEntry);
-    expect(result.length).toBe(all.length);
-  });
-
-  it('returns nothing when the vector set is empty', () => {
-    const result = filterBulletins(all, new Set<Vector>([]), new Set(VALID_TARGETS));
-    expect(result.length).toBe(0);
   });
 });
 
@@ -247,9 +188,9 @@ describe('getVectorLabel', () => {
   });
 });
 
-// ── getTargetLabel / getTargetValues ────────────────────────────────
+// ── getTargetLabel ──────────────────────────────────────────────────
 
-describe('getTargetLabel / getTargetValues', () => {
+describe('getTargetLabel', () => {
   it('maps a known target value to its display label', () => {
     expect(getTargetLabel('seniors')).toBe('Seniors');
     expect(getTargetLabel('military')).toBe('Military & Veterans');
@@ -257,9 +198,5 @@ describe('getTargetLabel / getTargetValues', () => {
 
   it('falls back to the raw value for an unknown target', () => {
     expect(getTargetLabel('not-a-real-target')).toBe('not-a-real-target');
-  });
-
-  it('getTargetValues returns every value in the static set', () => {
-    expect(getTargetValues()).toEqual(VALID_TARGETS);
   });
 });
