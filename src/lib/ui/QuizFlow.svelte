@@ -116,7 +116,7 @@
 			</div>
 
 			<div class="scamopedia-link">
-				<p class="link-text">{scenario.isScam ? 'Want to learn more about this type of scam?' : 'Want to see what makes this one legitimate?'}</p>
+				<p class="link-text">{scenario.isScam ? 'Want to learn more about this type of scam?' : 'Want to learn about scams that copy messages like this one?'}</p>
 				<button class="link-btn" onclick={() => { trackEvent('scamopedia_opened_from_quiz'); showModal = true; }}>
 					Read more in the Scamopedia
 				</button>
