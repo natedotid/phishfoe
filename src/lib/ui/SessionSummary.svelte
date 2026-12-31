@@ -62,8 +62,8 @@
 		<ShareButton
 			place="round"
 			label="Send the Quiz"
-			title="Real or a scam?"
-			text="Can you tell a real message from a scam? This quiz is free, with no sign-up."
+			title="PhishFoe quiz"
+			text="A quiz on telling real messages from scams"
 			path="/quiz"
 		/>
 		<a href="/stats" class="btn-stats" onclick={() => trackEvent('nav: stats from summary')}>View Stats</a>

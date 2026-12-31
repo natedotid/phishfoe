@@ -1,7 +1,4 @@
 <script lang="ts">
-	import BookOpen from '@lucide/svelte/icons/book-open';
-	import ListChecks from '@lucide/svelte/icons/list-checks';
-	import Newspaper from '@lucide/svelte/icons/newspaper';
 	import { onMount } from 'svelte';
 	import { loadProgress } from '$lib/db/store';
 	import type { UserProgress } from '$lib/db/store';
@@ -10,6 +7,9 @@
 	import type { Scenario } from '$lib/scenarios';
 	import PracticeQuestion from '$lib/ui/PracticeQuestion.svelte';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
 
 	let progress = $state<UserProgress | null>(null);
 	let accuracy = $derived('—');
@@ -56,7 +56,7 @@
 <div class="landing">
 	<section class="intro">
 		<h1 class="intro-tagline">Practice spotting scams before a real one reaches you.</h1>
-		<p class="intro-body">Free, with no sign-up. Try one now.</p>
+		<p class="intro-body">It's free, and there's nothing to sign up for.</p>
 	</section>
 
 	<PracticeQuestion
@@ -68,51 +68,36 @@
 		moreLabel="Keep Going in the Quiz"
 	/>
 
-	<nav class="actions">
-		<a href="/quiz" class="action-card action-quiz" onclick={() => trackEvent('nav: quiz')}>
-			<span class="action-icon"><ListChecks size={36} strokeWidth={1.75} /></span>
-			<div class="action-content">
-				<h2>Quiz</h2>
-				<p>Ten emails, texts, calls, and web pages. Some are real, some are scams.</p>
-			</div>
+	<ul class="help-links">
+		<li><a href="/checklist" onclick={() => trackEvent('nav: checklist')}>Check a message you're not sure about</a></li>
+		<li><a href="/help" onclick={() => trackEvent('nav: help')}>What to do if you've been scammed</a></li>
+	</ul>
+
+	<nav class="sections" aria-label="Sections">
+		<a href="/quiz" class="action-quiz" onclick={() => trackEvent('nav: quiz')}>
+			<h2>Quiz</h2>
+			<p>Ten messages a round: emails, texts, calls, posts, and web pages.</p>
 		</a>
-
-		{#if progress && progress.totalAttempted > 0}
-			<section class="stats-preview text-center">
-				<p class="stats-label">Your Progress</p>
-				<div class="stats-row">
-					<span>{progress.totalAttempted} questions answered</span>
-					<span>·</span>
-					<span>{accuracy} accuracy</span>
-				</div>
-				<a href="/stats" class="view-stats">View full stats →</a>
-			</section>
-		{/if}
-
-		<a href="/scamopedia" class="action-card action-scamopedia" onclick={() => trackEvent('nav: scamopedia')}>
-			<span class="action-icon"><BookOpen size={36} strokeWidth={1.75} /></span>
-			<div class="action-content">
-				<h2>Scamopedia</h2>
-				<p>How common scams work, the warning signs, and what to do if one reaches you.</p>
-			</div>
+		<a href="/scamopedia" class="action-scamopedia" onclick={() => trackEvent('nav: scamopedia')}>
+			<h2>Scamopedia</h2>
+			<p>Look up a scam to see how it works, the warning signs, and what to do.</p>
 		</a>
-
-		<a href="/scams" class="action-card action-scams" onclick={() => trackEvent('nav: current-scams')}>
-			<span class="action-icon"><Newspaper size={36} strokeWidth={1.75} /></span>
-			<div class="action-content">
-				<h2>Bulletins</h2>
-				<p>Scams going around right now, summarized from public alerts.</p>
-			</div>
-		</a>
-
-		<a href="/help" class="help-link" onclick={() => trackEvent('nav: help')}>
-			Think you've been scammed? <strong>Here's what to do right now →</strong>
-		</a>
-
-		<a href="/checklist" class="help-link" onclick={() => trackEvent('nav: checklist')}>
-			For the fridge or a friend: <strong>a one-page scam checklist to print →</strong>
+		<a href="/scams" class="action-scams" onclick={() => trackEvent('nav: current-scams')}>
+			<h2>Bulletins</h2>
+			{#if data.latestBulletin}
+				<p>Latest: {data.latestBulletin}</p>
+			{:else}
+				<p>Scams going around now, summarized from public alerts.</p>
+			{/if}
 		</a>
 	</nav>
+
+	{#if progress && progress.totalAttempted > 0}
+		<p class="progress-line">
+			{progress.totalAttempted} {progress.totalAttempted === 1 ? 'question' : 'questions'} answered so far, {accuracy} right.
+			<a href="/stats">See your stats</a>
+		</p>
+	{/if}
 </div>
 
 <style>
@@ -147,164 +132,74 @@
 		margin: 0 auto var(--space-sm);
 	}
 
-	/* ── Feature Cards ── */
+	/* ── For someone with a message in hand ── */
 
-	.actions {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-	}
-
-	.action-card {
-		display: flex;
-		align-items: center;
-		gap: var(--space-lg);
-		padding: var(--space-lg);
-		background: var(--color-surface);
-		border: 2px solid var(--color-border);
-		border-radius: var(--radius-xl);
-		text-decoration: none;
-		color: var(--color-text);
-		transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-		box-shadow: var(--shadow-sm);
-	}
-
-	.action-card:hover {
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-md);
-	}
-
-	.action-quiz:hover {
-		border-color: var(--color-primary);
-	}
-
-	.action-scamopedia:hover {
-		border-color: var(--color-primary);
-	}
-
-	.action-scams:hover {
-		border-color: var(--color-primary);
-	}
-
-	.action-icon {
-		display: flex;
-		justify-content: center;
-		color: var(--color-primary);
-		min-width: 56px;
-		text-align: center;
-	}
-
-	.action-content h2 {
+	.help-links {
 		margin: 0;
-		font-size: var(--font-lg);
-	}
-
-	.action-content p {
-		margin: var(--space-xs) 0 0 0;
-		font-size: var(--font-sm);
-		color: var(--color-text-muted);
-		line-height: 1.4;
-	}
-
-	/* ── Help Link (quieter than the feature cards) ── */
-
-	.help-link {
-		display: block;
+		padding: 0;
+		list-style: none;
 		text-align: center;
-		padding: var(--space-md);
+	}
+
+	.help-links a {
+		display: inline-flex;
+		align-items: center;
 		min-height: 48px;
 		color: var(--color-primary);
-		font-size: var(--font-base);
-		line-height: 1.4;
+		font-weight: 600;
+	}
+
+	/* ── Sections ── */
+
+	.sections {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.sections a {
+		display: block;
+		padding: var(--space-md) 0;
+		border-bottom: 1px solid var(--color-border);
+		color: var(--color-text);
 		text-decoration: none;
 	}
 
-	.help-link:hover {
+	.sections h2 {
+		margin: 0;
+		font-size: var(--font-lg);
+		color: var(--color-primary);
+	}
+
+	.sections a:hover h2 {
 		text-decoration: underline;
 	}
 
-	/* ── Stats Preview ── */
-
-	.stats-preview {
-		padding: var(--space-md);
-		background: var(--color-surface);
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--color-border);
+	.sections p {
+		margin: 4px 0 0;
+		line-height: 1.5;
 	}
 
-	.stats-label {
-		font-size: var(--font-sm);
-		color: var(--color-text-muted);
-		margin: 0 0 var(--space-xs) 0;
+	.progress-line {
+		margin: 0;
+		line-height: 1.5;
 	}
 
-	.stats-row {
-		display: flex;
-		align-items: center;
-		gap: var(--space-sm);
-		font-size: var(--font-base);
-		font-weight: 600;
-	}
-
-	.view-stats {
-		display: inline-block;
-		margin-top: var(--space-sm);
+	.progress-line a {
 		color: var(--color-primary);
-		font-size: var(--font-sm);
-		font-weight: 600;
 	}
-
-	.text-center { text-align: center; }
-
-	/* ── Mobile-Specific Overrides ── */
 
 	@media (max-width: 480px) {
 		.landing {
 			gap: var(--space-sm);
-		}
-
-		.action-icon {
-			min-width: 44px;
-		}
-
-		.action-icon :global(svg) {
-			width: 30px;
-			height: 30px;
-		}
-
-		.action-card {
-			padding: var(--space-md);
-			gap: var(--space-md);
-		}
-
-		.stats-preview {
-			padding: var(--space-sm) var(--space-md);
 		}
 	}
 
 	/* ── Desktop (≥1024px) ── */
 
 	@media (min-width: 1024px) {
-		.actions {
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-		}
-
-		.action-card {
-			flex-direction: column;
-			text-align: center;
-		}
-
-		/* Progress preview spans the full row below all three cards */
-		.stats-preview {
-			grid-column: 1 / -1;
-			order: 1;
-		}
-
-		/* Help link spans the full row below the three cards */
-		.help-link {
-			grid-column: 1 / -1;
-			order: 2;
+		.landing {
+			width: 100%;
+			max-width: 640px;
+			margin: 0 auto;
 		}
 	}
 </style>

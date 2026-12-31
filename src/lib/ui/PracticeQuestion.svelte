@@ -107,8 +107,9 @@
 	.practice {
 		padding: var(--space-lg);
 		background: var(--color-surface);
-		border: 2px solid var(--color-primary);
-		border-radius: var(--radius-xl);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-sm);
 	}
 
 	.practice-heading {
@@ -129,8 +130,10 @@
 	.practice :global(.scenario-card) {
 		max-height: none;
 		overflow: visible;
+		padding: 0;
+		border: none;
+		border-radius: 0;
 		box-shadow: none;
-		border: 1px solid var(--color-border);
 	}
 
 	.practice-loading {
