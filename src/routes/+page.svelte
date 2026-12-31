@@ -6,10 +6,24 @@
 	import { loadProgress } from '$lib/db/store';
 	import type { UserProgress } from '$lib/db/store';
 	import { trackEvent } from '$lib/analytics';
+	import { starters } from '$lib/scenarios/starters';
+	import type { Scenario } from '$lib/scenarios';
+	import PracticeQuestion from '$lib/ui/PracticeQuestion.svelte';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
 	let progress = $state<UserProgress | null>(null);
 	let accuracy = $derived('—');
+
+	// Text messages only, so the buttons stay on the first screen of a phone
+	async function pickText(shown: string[], seen: string[]): Promise<Scenario | null> {
+		const starter = starters.find((s) => !shown.includes(s.id) && !seen.includes(s.id));
+		if (starter) return starter;
+		const { scenarios } = await import('$lib/scenarios');
+		const texts = scenarios.filter((s) => s.type === 'sms' && !shown.includes(s.id));
+		const unseen = texts.filter((s) => !seen.includes(s.id));
+		const pool = unseen.length > 0 ? unseen : texts;
+		return pool[Math.floor(Math.random() * pool.length)] ?? null;
+	}
 
 	onMount(async () => {
 		try {
@@ -42,18 +56,24 @@
 <div class="landing">
 	<section class="intro">
 		<h1 class="intro-tagline">Practice spotting scams before a real one reaches you.</h1>
-		<p class="intro-body">
-			Scammers count on pressure and surprise. The quiz shows realistic emails, texts, calls, social
-			media messages, and web pages, some real and some scams, and explains what gives each one away.
-		</p>
+		<p class="intro-body">Free, with no sign-up. Try one now.</p>
 	</section>
+
+	<PracticeQuestion
+		place="home"
+		heading="You get this text. Real or a scam?"
+		first={starters[0]}
+		pick={pickText}
+		moreHref="/quiz"
+		moreLabel="Keep Going in the Quiz"
+	/>
 
 	<nav class="actions">
 		<a href="/quiz" class="action-card action-quiz" onclick={() => trackEvent('nav: quiz')}>
 			<span class="action-icon"><ListChecks size={36} strokeWidth={1.75} /></span>
 			<div class="action-content">
 				<h2>Quiz</h2>
-				<p>Decide whether each message is real or a scam, then see what gave it away.</p>
+				<p>Ten emails, texts, calls, and web pages. Some are real, some are scams.</p>
 			</div>
 		</a>
 
@@ -87,6 +107,10 @@
 
 		<a href="/help" class="help-link" onclick={() => trackEvent('nav: help')}>
 			Think you've been scammed? <strong>Here's what to do right now →</strong>
+		</a>
+
+		<a href="/checklist" class="help-link" onclick={() => trackEvent('nav: checklist')}>
+			For the fridge or a friend: <strong>a one-page scam checklist to print →</strong>
 		</a>
 	</nav>
 </div>

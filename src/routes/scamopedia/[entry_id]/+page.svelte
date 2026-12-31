@@ -1,10 +1,9 @@
 <script lang="ts">
-	import Link from '@lucide/svelte/icons/link';
-	import CategoryIcon from '$lib/ui/CategoryIcon.svelte';
 	import { goto } from '$app/navigation';
 	import { trackEvent } from '$lib/analytics';
 	import { siteUrl, SITE_URL, SITE_NAME, OG_IMAGE } from '$lib/site';
-	import Toast from '$lib/ui/Toast.svelte';
+	import PracticeQuestion from '$lib/ui/PracticeQuestion.svelte';
+	import ShareButton from '$lib/ui/ShareButton.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -12,7 +11,6 @@
 	const entry = $derived(data.entry ?? null);
 	const category = $derived(data.category ?? null);
 	const related = $derived(data.related ?? []);
-	let toast = $state<{ message: string; type: 'success' | 'error' } | null>(null);
 
 	// Fires on initial load and again on client-side navigation between entries.
 	$effect(() => {
@@ -28,20 +26,10 @@
 		goto(`/scamopedia?category=${id}`);
 	}
 
-	async function copyLink() {
-		try {
-			await navigator.clipboard.writeText(canonicalUrl);
-			toast = { message: 'Link copied to clipboard', type: 'success' };
-			trackEvent('scamopedia_share: copy_link');
-		} catch {
-			// Clipboard API can fail (permission denied, insecure context,
-			// mobile browsers). Tell the user instead of failing silently.
-			toast = { message: "Couldn't copy the link. Please copy it from the address bar.", type: 'error' };
-		}
-	}
-
-	function dismissToast() {
-		toast = null;
+	async function pickMessage(shown: string[], seen: string[]) {
+		if (!entry) return null;
+		const { getArticleScenario } = await import('$lib/scenarios');
+		return getArticleScenario(entry.id, entry.categoryId, shown, seen);
 	}
 
 	// Build canonical URL
@@ -134,12 +122,6 @@
 
 	<article class="entry-article">
 		<header class="entry-header">
-			{#if category}
-				<span class="entry-category-badge">
-					<span class="category-icon"><CategoryIcon id={category.id} size={20} /></span>
-					<a href="/scamopedia?category={category.id}" class="category-link" onclick={(e) => { e.preventDefault(); navigateToCategory(category.id); }}>{category.title}</a>
-				</span>
-			{/if}
 			<h1>{entry.title}</h1>
 			<p class="entry-subtitle">{entry.subtitle}</p>
 		</header>
@@ -157,6 +139,25 @@
 			</ul>
 		</section>
 
+		<section class="entry-section entry-action">
+			<h2>What to Do</h2>
+			<p>{entry.whatToDo}</p>
+		</section>
+
+		{#if category}
+			<div class="entry-section">
+				{#key entry.id}
+					<PracticeQuestion
+						place="article"
+						heading="Your turn. Real or a scam?"
+						pick={pickMessage}
+						moreHref="/quiz?topic={category.id}"
+						moreLabel="Practice 5 on {category.title}"
+					/>
+				{/key}
+			</div>
+		{/if}
+
 		{#if entry.examples.length > 0}
 			<section class="entry-section entry-examples">
 				<h2>Examples</h2>
@@ -168,11 +169,6 @@
 				{/each}
 			</section>
 		{/if}
-
-		<section class="entry-section entry-action">
-			<h2>What to Do</h2>
-			<p>{entry.whatToDo}</p>
-		</section>
 	</article>
 
 	{#if related.length > 0}
@@ -192,17 +188,17 @@
 	{/if}
 
 	<div class="entry-footer">
-		<button type="button" class="btn-share" onclick={copyLink} aria-label="Copy link to this entry">
-			<span class="share-icon"><Link size={18} /></span>
-			Copy Link
-		</button>
+		{#if category}
+			<a href="/quiz?topic={category.id}" class="btn-primary" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice {category.title}</a>
+		{/if}
+		<ShareButton
+			place="article"
+			title={entry.title}
+			text="{entry.title}: the warning signs and what to do."
+			path="/scamopedia/{entry.id}"
+		/>
 		<a href="/scamopedia" class="btn-secondary">← Browse all Scamopedia</a>
-		<a href="/quiz" class="btn-primary" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice in the Quiz</a>
 	</div>
-
-	{#if toast}
-		<Toast message={toast.message} type={toast.type} duration={2500} onclose={dismissToast} />
-	{/if}
 {:else}
 	<div class="entry-missing">
 		<h1>Entry not found</h1>
@@ -247,28 +243,6 @@
 
 	.entry-header {
 		margin-bottom: var(--space-xl);
-	}
-
-	.entry-category-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-xs);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
-		padding: var(--space-xs) var(--space-md);
-		font-size: var(--font-sm);
-		margin-bottom: var(--space-md);
-	}
-
-	.category-link {
-		color: var(--color-primary);
-		text-decoration: none;
-		font-weight: 600;
-	}
-
-	.category-link:hover {
-		text-decoration: underline;
 	}
 
 	.entry-article h1 {
@@ -448,8 +422,7 @@
 	}
 
 	.btn-primary,
-	.btn-secondary,
-	.btn-share {
+	.btn-secondary {
 		padding: var(--space-md) var(--space-xl);
 		border-radius: var(--radius-md);
 		font-size: var(--font-lg);
@@ -505,31 +478,6 @@
 		background: var(--color-info-bg);
 	}
 
-	.btn-share {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-xs);
-		background: var(--color-surface);
-		color: var(--color-text-muted);
-		border: 1px solid var(--color-border);
-		padding: var(--space-sm) var(--space-md);
-		font-size: var(--font-base);
-		text-decoration: none;
-	}
-
-	.btn-share:hover {
-		border-color: var(--color-primary);
-		color: var(--color-primary);
-	}
-
-	.btn-share:active {
-		transform: scale(0.97);
-	}
-
-	.share-icon {
-		font-size: 18px;
-	}
-
 	/* ── Mobile Overrides ── */
 
 	@media (max-width: 480px) {
@@ -552,8 +500,7 @@
 		}
 
 		.btn-primary,
-		.btn-secondary,
-		.btn-share {
+		.btn-secondary {
 			text-align: center;
 			width: 100%;
 			justify-content: center;
@@ -564,7 +511,18 @@
 		}
 
 		.breadcrumbs {
-			margin-bottom: var(--space-md);
+			margin-bottom: var(--space-sm);
+		}
+
+		/* The title right below says the same thing */
+		.breadcrumb-current,
+		.breadcrumb-sep:has(+ .breadcrumb-current) {
+			display: none;
+		}
+
+		.entry-header,
+		.entry-section {
+			margin-bottom: var(--space-lg);
 		}
 	}
 
