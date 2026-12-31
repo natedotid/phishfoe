@@ -76,6 +76,11 @@
 	</ol>
 
 	<p class="help-contact">
+		Want something for the fridge or next to the phone?
+		<a href="/checklist" class="help-inline-link">Print the one-page scam checklist</a>.
+	</p>
+
+	<p class="help-contact">
 		Want to reach out? <a href="/settings#contact" class="help-inline-link">Send a message</a>. For
 		anything urgent, call your bank or one of the helplines above first.
 	</p>

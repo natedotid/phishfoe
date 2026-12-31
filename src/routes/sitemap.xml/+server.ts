@@ -16,6 +16,7 @@ function buildEntries(): SitemapEntry[] {
 		{ path: '/scamopedia', changefreq: 'weekly', priority: 0.8 },
 		{ path: '/scams', changefreq: 'weekly', priority: 0.8 },
 		{ path: '/help', changefreq: 'monthly', priority: 0.8 },
+		{ path: '/checklist', changefreq: 'monthly', priority: 0.8 },
 		{ path: '/stats', changefreq: 'monthly', priority: 0.5 },
 		{ path: '/settings', changefreq: 'monthly', priority: 0.3 }
 	];

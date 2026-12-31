@@ -934,3 +934,31 @@ a:focus-visible {
     margin-right: auto;
   }
 }
+
+/* ── Printing ───────────────────────────────────────────────────────── */
+
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+
+  body,
+  .app-container,
+  .page {
+    background: #fff;
+    min-height: 0;
+    max-width: none;
+    padding: 0 !important; /* the layout keeps room for the menu below the page */
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  .brand-header,
+  .top-nav,
+  .bottom-nav,
+  .safe-area-bar,
+  .no-print {
+    display: none !important;
+  }
+}
