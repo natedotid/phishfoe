@@ -14,7 +14,7 @@ PhishFoe is a free way to practice spotting phishing and scam messages, at [phis
 
 - It's a static site. There are no accounts and no server-side code.
 - Quiz progress is stored in the browser's IndexedDB, and settings in localStorage. Neither leaves the device. Resetting progress on the Stats page deletes it.
-- Analytics: Fathom (cookieless page views, no personal data) is included only when `VITE_FATHOM_SITE_ID` is set at build time.
+- Analytics: Fathom (cookieless page views and named actions, no personal data) is included only when `VITE_FATHOM_SITE_ID` is set at build time.
 - The contact form sends the name, email and message to Formspree, only when someone sends it, and only appears when `VITE_CONTACT_FORM_ENDPOINT` is set at build time.
 
 ## Running locally
