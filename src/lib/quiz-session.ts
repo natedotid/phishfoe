@@ -3,7 +3,22 @@
 // exactly where the user was (same question, unanswered), not one question
 // ahead.
 
+import { allCategoryIds, type CategoryID } from './scamopedia/categories';
+
+/** Questions in a round: ten for the full quiz, five when practicing one topic */
+export function roundLength(topic: CategoryID | null): number {
+	return topic ? 5 : 10;
+}
+
+/** The topic in the quiz's address (?topic=romance), or null for the full quiz */
+export function topicFromUrl(url: URL): CategoryID | null {
+	const topic = url.searchParams.get('topic');
+	return allCategoryIds.find((id) => id === topic) ?? null;
+}
+
 export interface QuizSession {
+	/** The one topic being practiced. Missing for the full quiz. */
+	topic?: CategoryID;
 	/** Number of the question currently on screen (1-based) */
 	questionCount: number;
 	correctInSession: number;
@@ -23,6 +38,12 @@ export function saveSession(session: QuizSession): void {
 	} catch {
 		// Storage unavailable/full: the quiz keeps working, it just won't survive a reload
 	}
+}
+
+/** The saved round, if there is one for this topic (null means the full quiz) */
+export function loadSessionFor(topic: CategoryID | null): QuizSession | null {
+	const session = loadSession();
+	return session && (session.topic ?? null) === topic ? session : null;
 }
 
 export function loadSession(): QuizSession | null {
@@ -54,9 +75,9 @@ export function clearSession(): void {
  * "Finish Quiz", or null if there isn't one. The session is cleared as it's read:
  * the summary shows once, and the next visit starts a new round.
  */
-export function takeFinishedRound(questionsPerRound: number): number | null {
-	const session = loadSession();
-	if (!session || !session.currentAnswered || session.questionCount !== questionsPerRound) return null;
+export function takeFinishedRound(topic: CategoryID | null): number | null {
+	const session = loadSessionFor(topic);
+	if (!session || !session.currentAnswered || session.questionCount !== roundLength(topic)) return null;
 	clearSession();
 	return session.correctInSession;
 }
@@ -67,6 +88,7 @@ function isQuizSession(value: unknown): value is QuizSession {
 	if (typeof value !== 'object' || value === null) return false;
 	const v = value as Record<string, unknown>;
 	return (
+		(v.topic === undefined || allCategoryIds.some((id) => id === v.topic)) &&
 		typeof v.questionCount === 'number' &&
 		Number.isInteger(v.questionCount) &&
 		v.questionCount >= 1 &&

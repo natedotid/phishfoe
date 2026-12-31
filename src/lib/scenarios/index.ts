@@ -1,4 +1,5 @@
 import type { CategoryID } from '../scamopedia/entries';
+import { starters } from './starters';
 
 export type ScenarioType = 'email' | 'sms' | 'call' | 'social' | 'web';
 export type Difficulty = 1 | 2 | 3;
@@ -45,7 +46,6 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   bank_004: 'credit_card_phishing',
   bank_005: 'credit_card_phishing',
   bank_006: 'fake_bank_login',
-  bank_007: 'payment_app_scam',
   bank_008: 'credit_card_phishing',
   bank_009: 'fake_bank_login',
   bank_010: 'fake_bank_login',
@@ -54,7 +54,6 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   bank_013: 'fake_bank_login',
   bank_014: 'fake_bank_login',
   bank_015: 'unauthorized_transfer',
-  bank_016: 'credit_card_phishing',
   bank_017: 'fake_bank_login',
   bank_018: 'credit_card_phishing',
   bank_019: 'payment_app_scam',
@@ -75,7 +74,6 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   gov_014: 'irs_threat',
   gov_015: 'ssa_suspended',
   gov_016: 'ssa_suspended',
-  gov_017: 'unpaid_toll_text',
   gov_018: 'usps_imposter',
   gov_019: 'ssa_suspended',
   gov_020: 'irs_threat',
@@ -98,7 +96,6 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   tech_015: 'spoofed_call',
   tech_016: 'spoofed_call',
   // Romance & Friendship
-  rom_001: 'pig_butchering',
   rom_002: 'pig_butchering',
   rom_003: 'pig_butchering',
   rom_004: 'romance_scam',
@@ -147,6 +144,8 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   shop_003: 'social_media_shopping',
   shop_004: 'fake_online_store',
   shop_005: 'fake_online_store',
+  shop_006: 'social_media_shopping',
+  shop_007: 'fake_online_store',
   // Employment
   emp_001: 'fake_job',
   emp_002: 'data_entry_scam',
@@ -175,7 +174,6 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   fam_009: 'grandparent_scam',
   fam_011: 'hospital_scam',
   fam_012: 'grandparent_scam',
-  fam_013: 'grandparent_scam',
   fam_014: 'hospital_scam',
   // Investment & Crypto
   inv_001: 'crypto_scam',
@@ -232,6 +230,10 @@ const SCAMOPEDIA_MAP: Record<string, string> = {
   char_002: 'fake_charity',
   char_003: 'fake_charity',
   char_004: 'fake_charity',
+  char_005: 'fake_charity',
+  char_006: 'fake_charity',
+  char_007: 'fake_charity',
+  char_008: 'fake_charity',
 };
 
 function s(id: string, type: ScenarioType, diff: Difficulty, cat: CategoryID, scam: boolean, renderData: Scenario['renderData'], feedback: Scenario['feedback'], scamopediaEntryId?: string): Scenario {
@@ -249,7 +251,7 @@ function s(id: string, type: ScenarioType, diff: Difficulty, cat: CategoryID, sc
 }
 
 // ─────────────────────────────────────────────────────────────────────
-// SCENARIOS: 180 total across 14 categories (110 scam, 70 real)
+// SCENARIOS: 186 total across 14 categories (113 scam, 73 real)
 // Feedback is PhishFoe's own voice: no em dashes, no "we/us". Scam and
 // real message text (renderData) is a mockup and keeps its own style.
 // Every "never" claim about a real organization must match that
@@ -257,6 +259,7 @@ function s(id: string, type: ScenarioType, diff: Difficulty, cat: CategoryID, sc
 // ─────────────────────────────────────────────────────────────────────
 
 export const scenarios: Scenario[] = [
+...starters,
 
 // ═══════════════════════════════════════════════════════════════════
 // BANKING & FINANCE
@@ -284,10 +287,6 @@ s('bank_005', 'sms', 2, 'banking', true,
 s('bank_006', 'email', 2, 'banking', true,
   { senderName: 'Citibank Security', senderAddress: 'no-reply@citi-security-alert.com', subject: 'Unusual sign-in on your account', toAddress: 'you', date: 'Today, 9:15 AM', bodyText: 'We noticed a sign-in to your Citibank account from a new device (Chrome on Windows).\n\nIf this was not you, secure your account here: {{URL:https://citi-secure-account.net/verify}}\n\nCitibank Security Team' },
   { explanation: 'The email uses Citibank\'s name, but it comes from citi-security-alert.com and links to citi-secure-account.net. A "secure your account here" link is how fake login pages collect passwords.', redFlags: ['Sender address isn\'t Citi\'s website', '"Secure your account" link', 'Unexpected sign-in warning'], takeaway: 'To check a sign-in alert, open the bank\'s app or type its web address yourself. Never sign in through an emailed link.' }
-),
-s('bank_007', 'sms', 2, 'banking', true,
-  { senderName: 'Sarah M.', senderAddress: '+19876540987', subject: '', bodyText: 'Hi, I just realized I sent you $450 by mistake — I only meant to send $250. Could you please Zelle back the extra $200? So sorry about this!' },
-  { explanation: 'This is an "accidental payment" scam. The money you received may come from a stolen account or a payment that gets reversed later. If you send money back, you can lose your own money.', redFlags: ['Payment from a stranger', 'Request to send money back', 'Friendly apology that pushes you to act'], takeaway: 'Don\'t send money back to a stranger. Contact your bank or payment app through the app itself and let them handle the transaction.' }
 ),
 s('bank_008', 'sms', 3, 'banking', true,
   { senderName: 'Chase Alert', senderAddress: '+18889990011', subject: '', bodyText: 'CHASE: Your card ending in 4821 was declined for $89.99 at Amazon. Update your billing info: {{URL:https://chase-card-update.com}}' },
@@ -320,10 +319,6 @@ s('bank_014', 'email', 2, 'banking', false,
 s('bank_015', 'call', 3, 'banking', true,
   { senderName: 'Maple Hollow Bank Fraud Dept', senderAddress: '+18005550134', subject: '', bodyText: '', callMessage: 'Transcript: "Hi, this is Mark from Maple Hollow Bank\'s fraud department. We just stopped a $2,300 wire transfer from your checking account. To cancel it, I\'m sending a one-time code to your phone right now. Please read it back to me so I can confirm you\'re the account holder."' },
   { explanation: 'Caller ID can be faked to show your bank\'s name or number. One-time codes are for you to type in yourself, and a caller who asks you to read one back is usually using it to get into your account or approve a payment.', redFlags: ['Asks you to read back a one-time code', 'Alarming story about a large transfer', 'Caller ID can be faked'], takeaway: 'Never read a code to anyone who calls you. Hang up and call the number on the back of your card.' }
-),
-s('bank_016', 'sms', 2, 'banking', false,
-  { senderName: 'Maple Hollow Bank', senderAddress: '72166', subject: '', bodyText: 'Maple Hollow Bank: Your debit card ending 4410 was used for $86.12 at SHELL OIL. If you don\'t recognize this, open the Maple Hollow app or call the number on the back of your card.' },
-  { explanation: 'This alert reports a purchase and sends you to channels you already trust: the bank\'s app or the number on your card. It has no link, no number to call, and asks for nothing.', redFlags: [], takeaway: 'Real alerts can be acted on safely when they point you to your app or your card. Never use a number or link inside the alert itself.' }
 ),
 s('bank_017', 'email', 3, 'banking', false,
   { senderName: 'Maple Hollow Bank', senderAddress: 'alerts@maplehollowbank.com', subject: 'We blocked a sign-in attempt', toAddress: 'you', date: 'Today, 6:42 AM', bodyText: 'Someone tried to sign in to your online banking from a new device near Phoenix, AZ. We blocked the attempt.\n\nIf this was you, you can ignore this message. If it wasn\'t, open the Maple Hollow app or type maplehollowbank.com into your browser and change your password.\n\nMaple Hollow Bank will never ask for your password, PIN, or one-time codes by email.' },
@@ -404,10 +399,6 @@ s('gov_015', 'call', 3, 'government', true,
 s('gov_016', 'call', 3, 'government', true,
   { senderName: 'Federal Judge (FaceTime)', senderAddress: '+12025550188', subject: '', bodyText: '', callMessage: 'Transcript (FaceTime shows person in judge\'s robes with gavel): "This is Judge Williams of the Federal District Court. You have an outstanding warrant for failure to appear. To avoid imprisonment, you must deposit $3,000 into a secure court account within the hour. Keep your camera on and follow my instructions."' },
   { explanation: 'Judges don\'t contact people on FaceTime or demand deposits into "secure court accounts." Telling you to keep the camera on is meant to keep you from checking with anyone.', redFlags: ['Judge on a video call', 'Warrant claim', 'Deposit to avoid jail', 'Instructions to stay on camera'], takeaway: 'Hang up. Check with the court using the phone number on its official website.' }
-),
-s('gov_017', 'sms', 2, 'government', true,
-  { senderName: 'Toll Services', senderAddress: '+14695550182', subject: '', bodyText: 'Final reminder: Our records show an unpaid toll balance of $6.99 for your vehicle. Pay by 11:59 PM tonight to avoid a $50 late fee and possible suspension of your registration: {{URL:https://tollpay-services.com}}' },
-  { explanation: 'Unpaid toll texts are one of the most widespread text scams. The FTC\'s advice is not to click, and to check with your state\'s toll agency using a phone number or website you already know is real.', redFlags: ['Unexpected text about an unpaid toll', 'Tonight deadline with a fee and registration threat', 'Payment link on an unfamiliar website'], takeaway: 'Don\'t click toll links in texts. Check your account through the toll agency\'s official website or app, report the text by forwarding it to 7726 (SPAM), then delete it.' }
 ),
 s('gov_018', 'web', 2, 'government', true,
   { senderName: 'USPS Change of Address', senderAddress: 'usps-moversguide-online.com', subject: 'Official USPS Change of Address | File Online in Minutes', platform: 'Search results', sponsored: true, bodyText: 'Update your mailing address today. Fast processing for all 50 states. Service fee applies.' },
@@ -497,10 +488,6 @@ s('tech_016', 'email', 3, 'tech_support', false,
 // ═══════════════════════════════════════════════════════════════════
 // ROMANCE & FRIENDSHIP
 // ═══════════════════════════════════════════════════════════════════
-s('rom_001', 'sms', 1, 'romance', true,
-  { senderName: 'Unknown', senderAddress: '+19876543999', subject: '', bodyText: 'Hey Dave, are we still on for dinner Saturday?' },
-  { explanation: 'A friendly "wrong number" text is a common opener for scams that build a relationship and later pitch an investment. The scammer is hoping you\'ll reply.', redFlags: ['Unexpected text from an unknown number', 'Friendly message meant to start a conversation'], takeaway: 'Don\'t reply to wrong-number texts from strangers. Delete or block the number.' }
-),
 s('rom_002', 'sms', 1, 'romance', true,
   { senderName: 'Sarah', senderAddress: '+19876543999', subject: '', bodyText: 'Sorry wrong number! But you seem nice, I\'m Sarah by the way 😊 What do you do for work?' },
   { explanation: 'A real wrong number ends the conversation. This one turns it into a chat and asks about your work, the first step in building trust for a later money request.', redFlags: ['Turns a wrong number into a conversation', 'Personal questions right away'], takeaway: 'If a stranger keeps chatting after a "wrong number," stop replying. That\'s the start of a scam, not a new friendship.' }
@@ -693,6 +680,14 @@ s('shop_005', 'email', 1, 'online_shopping', false,
   { senderName: 'Riverbend Outfitters', senderAddress: 'orders@riverbendoutfitters.com', subject: 'Your order #RB-20419 has shipped', toAddress: 'you', date: 'Today, 3:12 PM', bodyText: 'Thanks for your order! Your Men\'s Fleece Jacket (Navy, L) shipped today with UPS.\n\nTrack it from your order history at riverbendoutfitters.com.\n\nQuestions? Reply to this email or call (555) 301-7788.' },
   { explanation: 'This shipping notice matches an order you placed, comes from the store\'s own address, and asks for nothing.', redFlags: [], takeaway: 'If you get a shipping notice for something you didn\'t order, don\'t click or call. Check your accounts by signing in yourself.' }
 ),
+s('shop_006', 'social', 2, 'online_shopping', true,
+  { senderName: 'Brandi M.', senderAddress: 'Marketplace seller', subject: '', platform: 'Facebook Marketplace', bodyText: 'Yes the patio set is still available! I have 4 other people asking though. If you Zelle me a $75 deposit now I can hold it for you. I\'m out of town, my cousin will be at the house Saturday, I\'ll send the address after.' },
+  { explanation: 'The seller wants money before you\'ve seen anything, and won\'t give an address until you pay. If the patio set doesn\'t exist, a Zelle payment is very hard to get back.', redFlags: ['Deposit before you can see the item', '"4 other people asking" pressure', 'No address until you pay'], takeaway: 'For local sales, see the item first and pay when you pick it up. If a seller won\'t agree to that, walk away.' }
+),
+s('shop_007', 'sms', 1, 'online_shopping', false,
+  { senderName: 'Maple Hollow Hardware', senderAddress: '+13035550172', subject: '', bodyText: 'Maple Hollow Hardware: Your order is ready for pickup at the front counter. We\'ll hold it until Saturday at 6 PM. Please bring a photo ID.' },
+  { explanation: 'You placed this order, and the text only tells you it\'s ready. It has no link and doesn\'t ask for a payment or any personal details. Showing ID at a store counter is normal.', redFlags: [], takeaway: 'A pickup notice for something you ordered is normal. If you didn\'t order anything, don\'t reply. Look up the store\'s number yourself if you want to check.' }
+),
 
 // ═══════════════════════════════════════════════════════════════════
 // EMPLOYMENT
@@ -804,10 +799,6 @@ s('fam_011', 'email', 1, 'family_emergency', false,
 s('fam_012', 'sms', 1, 'family_emergency', false,
   { senderName: 'School Alert', senderAddress: '+18335550123', subject: '', bodyText: 'Lincoln Elementary: School will be closed tomorrow due to facility maintenance. Make-up learning details will be sent by the principal.' },
   { explanation: 'This school closure notice is informational. It names the school and asks for nothing.', redFlags: [], takeaway: 'Real school alerts inform you. Be wary of school messages that ask for payment through a link.' }
-),
-s('fam_013', 'sms', 2, 'family_emergency', false,
-  { senderName: 'Emma', senderAddress: '+17205550133', subject: '', bodyText: 'Hi Grandma, it\'s Emma! I\'m at urgent care with Dad, I twisted my ankle at soccer. I\'m fine, just getting an X-ray. Dad said to text you so you wouldn\'t worry. Love you!' },
-  { explanation: 'This is an emergency, but not a scam. It asks for no money or secrecy, and it mentions a parent who\'s with her, someone you can easily call.', redFlags: [], takeaway: 'Real family emergencies rarely come with a demand for money and secrecy. When money is involved, call another family member first.' }
 ),
 s('fam_014', 'call', 3, 'family_emergency', false,
   { senderName: 'St. Mary\'s Hospital', senderAddress: '+19705550188', subject: '', bodyText: '', callMessage: 'Transcript: "Hello, this is Rachel, a nurse in the emergency department at St. Mary\'s Hospital. Your husband Robert asked me to call you. He fell and hurt his wrist, but he\'s alert and comfortable and getting an X-ray now. If you\'d like to check on him, call the hospital\'s main number and ask for the emergency department."' },
@@ -1033,6 +1024,22 @@ s('char_004', 'web', 2, 'charity', false,
   { senderName: 'American Red Cross', senderAddress: 'redcross.org', subject: 'Donate Now | American Red Cross', platform: 'Search results', sponsored: false, bodyText: 'Help people affected by disasters. Give online, or donate by phone or mail.' },
   { explanation: 'This is a regular search result, not an ad, for a charity you know, at its real web address, redcross.org.', redFlags: [], takeaway: 'Check the web address before you give. Donating on a charity\'s own website, by credit card, is one of the safest ways to give.' }
 ),
+s('char_005', 'social', 2, 'charity', true,
+  { senderName: 'Help Owen Heal', senderAddress: 'Page created 3 days ago', subject: '', platform: 'Facebook', bodyText: 'Thank you for following Owen\'s story 🙏 His surgery is Friday and the hospital needs $3,000 by tonight. Fundraiser sites take a cut, so please send gifts straight to our Cash App or Zelle. Every dollar counts!' },
+  { explanation: 'Photos and stories can be copied from a real family. This page is only days old, needs the money tonight, and only takes payment apps. The FTC warns that a charity that can only be paid that way is likely a scam.', redFlags: ['Page is only a few days old', 'Money needed by tonight', 'Only takes Cash App or Zelle'], takeaway: 'Before you give to someone\'s personal fundraiser, check with a person who knows the family. If nobody can confirm it, give to a charity you can look up instead.' }
+),
+s('char_006', 'call', 2, 'charity', true,
+  { senderName: 'Fallen Officers Fund', senderAddress: '+18665550128', subject: '', bodyText: '', callMessage: 'Transcript: "Good afternoon, this is Rick with the Fallen Officers Fund. We\'re helping the families of officers in your county. I have a driver in your neighborhood until five today. If you put $100 cash in an envelope, he can pick it up at your door. Can I put you down for that?"' },
+  { explanation: 'The FTC lists cash donations and offers to send someone to collect right away as signs of a charity scam. The name sounds official, but a name proves nothing.', redFlags: ['Asks for cash', 'Offers to send a driver to your door', 'Has to happen today'], takeaway: 'Real charities are happy to get your gift tomorrow. Ask for the information by mail, look the group up yourself, and never hand cash to someone who comes to collect it.' }
+),
+s('char_007', 'email', 2, 'charity', false,
+  { senderName: 'Maple Hollow Animal Rescue', senderAddress: 'giving@maplehollowrescue.org', subject: 'Your monthly gift for this month', toAddress: 'you', date: 'Today, 8:30 AM', bodyText: 'Thank you for being a monthly donor. Your gift of $15 was charged to your card ending 4410 today.\n\nYou can change or stop your monthly gift at any time by signing in at maplehollowrescue.org or calling the front desk.\n\nMaple Hollow Animal Rescue' },
+  { explanation: 'You signed up for this monthly gift, and the amount is the one you chose. The email comes from the rescue\'s own address, has no link to click, and tells you how to stop.', redFlags: [], takeaway: 'Notices about a gift you set up are normal. Check your card statement now and then to make sure the amount is what you agreed to.' }
+),
+s('char_008', 'call', 1, 'charity', false,
+  { senderName: 'Maple Hollow Food Pantry', senderAddress: '+13035550185', subject: '', bodyText: '', callMessage: 'Transcript: "Hi, this is Linda, one of the volunteers at the Maple Hollow Food Pantry. Thanks for signing up to help with the canned food drive. Just a reminder that drop-off is this Saturday from nine to noon at the pantry. No need to call back. See you there!"' },
+  { explanation: 'This call is about something you signed up for. It doesn\'t ask for money, card numbers, or a call back.', redFlags: [], takeaway: 'Judge a call by what it asks you to do. A reminder that asks for nothing is fine. If a caller moves on to money, hang up and call the group yourself.' }
+),
 
 ]; // end scenarios
 
@@ -1065,11 +1072,12 @@ export const CATEGORY_WEIGHTS: Record<CategoryID, number> = {
  *   scenarios are preferred; seen ones are used only once everything else is excluded.
  * Falls back to ignoring `seen`, then to the full pool, so it never returns empty.
  */
-export function buildWeightedPool(exclude?: string[], seen?: string[]): Scenario[] {
+export function buildWeightedPool(exclude?: string[], seen?: string[], category?: CategoryID): Scenario[] {
   const build = (skip: Set<string>) => {
     const pool: Scenario[] = [];
     for (const scenario of scenarios) {
       if (skip.has(scenario.id)) continue;
+      if (category && scenario.category !== category) continue;
       const weight = CATEGORY_WEIGHTS[scenario.category] ?? 1;
       for (let i = 0; i < weight; i++) pool.push(scenario);
     }
@@ -1089,7 +1097,33 @@ export function buildWeightedPool(exclude?: string[], seen?: string[]): Scenario
  * @param exclude - Optional scenario IDs to exclude (session-level dedup)
  * @param seen - Optional scenario IDs answered in earlier sessions (from progress history)
  */
-export function getWeightedScenario(exclude?: string[], seen?: string[]): Scenario {
-  const pool = buildWeightedPool(exclude, seen);
+export function getWeightedScenario(exclude?: string[], seen?: string[], category?: CategoryID): Scenario {
+  const pool = buildWeightedPool(exclude, seen, category);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+/**
+ * A message to practice on after reading a Scamopedia article, or null when every message in
+ * the category is excluded. Half the time it's a real one, so the article's topic doesn't give
+ * the answer away. Prefers messages linked to the article, then ones not answered before.
+ */
+export function getArticleScenario(
+  entryId: string,
+  category: CategoryID,
+  exclude: string[] = [],
+  seen: string[] = [],
+  wantScam = Math.random() < 0.5
+): Scenario | null {
+  const available = scenarios.filter((s) => s.category === category && !exclude.includes(s.id));
+  if (available.length === 0) return null;
+  let pool = available;
+  for (const prefer of [
+    (s: Scenario) => s.isScam === wantScam,
+    (s: Scenario) => !seen.includes(s.id),
+    (s: Scenario) => s.scamopediaEntryId === entryId
+  ]) {
+    const narrowed = pool.filter(prefer);
+    if (narrowed.length > 0) pool = narrowed;
+  }
   return pool[Math.floor(Math.random() * pool.length)];
 }

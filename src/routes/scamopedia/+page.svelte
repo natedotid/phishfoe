@@ -141,6 +141,9 @@
 						</a>
 					{/each}
 				</div>
+				{#if sel}
+					<a href="/quiz?topic={category.id}" class="practice-link" onclick={() => trackEvent('nav: quiz from scamopedia')}>Practice 5 on {category.title}</a>
+				{/if}
 			</section>
 		{/each}
 	</div>
@@ -148,6 +151,31 @@
 
 <style>
 	.text-muted { color: var(--color-text-muted); }
+
+	.practice-link {
+		display: block;
+		margin-top: var(--space-lg);
+		padding: var(--space-md) var(--space-lg);
+		background: var(--color-primary);
+		color: #fff;
+		border-radius: var(--radius-md);
+		font-weight: 600;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.practice-link:hover {
+		background: var(--color-primary-deep);
+	}
+
+	/* Dark mode: the sky-blue primary fill needs near-black text (white fails at 2.1:1). */
+	:global([data-theme='dark']) .practice-link {
+		color: #111827;
+	}
+
+	:global([data-theme='dark']) .practice-link:hover {
+		background: var(--color-primary-light);
+	}
 
 	header {
 		margin-bottom: var(--space-md);

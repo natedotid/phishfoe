@@ -2,14 +2,20 @@
 	import QuizFlow from '$lib/ui/QuizFlow.svelte';
 	import SessionSummary from '$lib/ui/SessionSummary.svelte';
 	import type { Scenario } from '$lib/scenarios';
-	import { onMount, tick } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { tick } from 'svelte';
 	import { trackEvent } from '$lib/analytics';
-	import { saveSession, loadSession, clearSession, takeFinishedRound } from '$lib/quiz-session';
+	import { saveSession, loadSessionFor, clearSession, takeFinishedRound, roundLength, topicFromUrl } from '$lib/quiz-session';
+	import { categories, type CategoryID } from '$lib/scamopedia/categories';
 	import { loadProgress } from '$lib/db/store';
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
-	const QUESTIONS_PER_SESSION = 10;
-	const HALFWAY = QUESTIONS_PER_SESSION / 2;
+	const HALFWAY = roundLength(null) / 2;
+
+	// The one topic being practiced (/quiz?topic=romance), or null for the full quiz
+	let topic = $state<CategoryID | null>(null);
+	const topicTitle = $derived(categories.find((c) => c.id === topic)?.title ?? null);
+	const questionsInRound = $derived(roundLength(topic));
 
 	let currentScenario: Scenario | null = $state(null);
 	let questionCount = $state(0);
@@ -27,6 +33,7 @@
 	function persist() {
 		if (!currentScenario) return;
 		saveSession({
+			...(topic ? { topic } : {}),
 			questionCount,
 			correctInSession,
 			shownIds,
@@ -46,7 +53,7 @@
 
 	async function loadScenario(exclude: string[] = []): Promise<Scenario> {
 		const { getWeightedScenario } = await import('$lib/scenarios');
-		return getWeightedScenario(exclude.length > 0 ? exclude : undefined, seenIds);
+		return getWeightedScenario(exclude.length > 0 ? exclude : undefined, seenIds, topic ?? undefined);
 	}
 
 	async function startNewSession() {
@@ -56,7 +63,7 @@
 		sessionComplete = false;
 		currentAnswered = false;
 		clearSession();
-		trackEvent('quiz_started');
+		trackEvent(topic ? `topic_started: ${topic}` : 'quiz_started');
 		currentScenario = await loadScenario();
 		shownIds = [currentScenario.id];
 		persist();
@@ -94,22 +101,36 @@
 		if (currentScenario && !seenIds.includes(currentScenario.id)) seenIds.push(currentScenario.id);
 		if (correct) correctInSession++;
 		// How far rounds get, counted at two points. The answer itself is never sent.
-		if (questionCount === 1) trackEvent('quiz_answered: question 1');
-		if (questionCount === HALFWAY) trackEvent(`quiz_answered: question ${HALFWAY}`);
+		if (!topic && questionCount === 1) trackEvent('quiz_answered: question 1');
+		if (!topic && questionCount === HALFWAY) trackEvent(`quiz_answered: question ${HALFWAY}`);
 		currentAnswered = true;
 		persist();
 	}
 
-	onMount(async () => {
+	// Runs when the page opens, and again when a link switches between a topic and the full quiz
+	let opened = false;
+	afterNavigate(({ to }) => {
+		const next = to ? topicFromUrl(to.url) : null;
+		if (opened && next === topic) return;
+		opened = true;
+		topic = next;
+		currentScenario = null;
+		sessionComplete = false;
+		questionCount = 0;
+		void openRound(next);
+	});
+
+	async function openRound(forTopic: CategoryID | null) {
 		await loadSeenIds();
-		const finishedScore = takeFinishedRound(QUESTIONS_PER_SESSION);
+		if (forTopic !== topic) return; // another link was followed in the meantime
+		const finishedScore = takeFinishedRound(topic);
 		if (finishedScore !== null) {
 			correctInSession = finishedScore;
 			sessionComplete = true;
 			return;
 		}
-		const saved = loadSession();
-		if (saved && saved.questionCount <= QUESTIONS_PER_SESSION) {
+		const saved = loadSessionFor(topic);
+		if (saved && saved.questionCount <= questionsInRound) {
 			correctInSession = saved.correctInSession;
 			shownIds = [...saved.shownIds];
 			if (saved.currentAnswered) {
@@ -128,7 +149,7 @@
 			return;
 		}
 		await startNewSession();
-	});
+	}
 </script>
 
 <svelte:head>
@@ -150,28 +171,35 @@
 <div class="quiz-layout">
 	{#if !sessionComplete}
 		<h1 class="visually-hidden" bind:this={questionHeading} tabindex="-1">
-			{questionCount >= 1 ? `Question ${questionCount} of ${QUESTIONS_PER_SESSION}: real or scam?` : 'Quiz'}
+			{questionCount >= 1 ? `Question ${questionCount} of ${questionsInRound}: real or scam?` : 'Quiz'}
 		</h1>
+	{/if}
+	{#if topicTitle}
+		<p class="topic-line">
+			Practicing: <strong>{topicTitle}</strong>
+			<a href="/quiz">Switch to the full quiz</a>
+		</p>
 	{/if}
 	{#if !sessionComplete && questionCount >= 1}
 		<div
 			class="progress-bar"
 			role="progressbar"
-			aria-label="Question {questionCount} of {QUESTIONS_PER_SESSION}"
+			aria-label="Question {questionCount} of {questionsInRound}"
 			aria-valuemin="1"
-			aria-valuemax={QUESTIONS_PER_SESSION}
+			aria-valuemax={questionsInRound}
 			aria-valuenow={questionCount}
-			aria-valuetext="Question {questionCount} of {QUESTIONS_PER_SESSION}"
+			aria-valuetext="Question {questionCount} of {questionsInRound}"
 		>
-			<div class="progress-fill" style="width: {((questionCount - 1) / QUESTIONS_PER_SESSION) * 100}%"></div>
-			<span class="progress-counter" aria-hidden="true">{questionCount} / {QUESTIONS_PER_SESSION}</span>
+			<div class="progress-fill" style="width: {((questionCount - 1) / questionsInRound) * 100}%"></div>
+			<span class="progress-counter" aria-hidden="true">{questionCount} / {questionsInRound}</span>
 		</div>
 	{/if}
 
 	{#if sessionComplete}
 		<SessionSummary
 			correctInSession={correctInSession}
-			totalInSession={QUESTIONS_PER_SESSION}
+			totalInSession={questionsInRound}
+			{topic}
 			onContinue={handleContinue}
 		/>
 	{:else if currentScenario}
@@ -179,7 +207,7 @@
 			scenario={currentScenario}
 			onnext={handleNext}
 			onanswered={handleAnswered}
-			onfinish={questionCount >= QUESTIONS_PER_SESSION ? handleFinish : undefined}
+			onfinish={questionCount >= questionsInRound ? handleFinish : undefined}
 		/>
 	{:else}
 		<div class="flex-center" style="height: 200px;">
@@ -193,6 +221,20 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+
+	/* ── Topic practice ── */
+
+	.topic-line {
+		margin: 0 0 var(--space-sm);
+		text-align: center;
+		line-height: 1.5;
+	}
+
+	.topic-line a {
+		display: block;
+		font-size: var(--font-sm);
+		color: var(--color-primary);
 	}
 
 	/* ── Integrated Progress Bar ── */

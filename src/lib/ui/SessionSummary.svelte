@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { trackEvent } from '$lib/analytics';
 	import { onMount } from 'svelte';
+	import type { CategoryID } from '$lib/scamopedia/categories';
+	import ShareButton from './ShareButton.svelte';
 
 	interface Props {
 		correctInSession: number;
 		totalInSession: number;
+		/** The one topic practiced, or null for the full quiz */
+		topic?: CategoryID | null;
 		onContinue: () => void;
 	}
 
-	let { correctInSession, totalInSession, onContinue }: Props = $props();
+	let { correctInSession, totalInSession, topic = null, onContinue }: Props = $props();
 
 	let heading = $state<HTMLElement | null>(null);
 
@@ -18,7 +22,7 @@
 		heading?.focus({ preventScroll: true });
 		const acc = Math.round((correctInSession / totalInSession) * 100);
 		const bucket = acc === 100 ? 'perfect' : acc >= 80 ? 'great' : acc >= 60 ? 'good' : 'practice';
-		trackEvent(`quiz_session_complete: ${bucket}`);
+		trackEvent(topic ? `topic_complete: ${topic}` : `quiz_session_complete: ${bucket}`);
 	});
 
 	let accuracy = $derived(Math.round((correctInSession / totalInSession) * 100));
@@ -50,8 +54,18 @@
 
 	<div class="summary-actions">
 		<button class="btn-continue" onclick={onContinue}>
-			Keep Going: 10 More
+			Keep Going: {totalInSession} More
 		</button>
+		{#if topic}
+			<a href="/quiz" class="btn-stats">Take the Full Quiz</a>
+		{/if}
+		<ShareButton
+			place="round"
+			label="Send the Quiz"
+			title="Real or a scam?"
+			text="Can you tell a real message from a scam? This quiz is free, with no sign-up."
+			path="/quiz"
+		/>
 		<a href="/stats" class="btn-stats" onclick={() => trackEvent('nav: stats from summary')}>View Stats</a>
 		<a href="/" class="btn-home" onclick={() => trackEvent('nav: home from summary')}>Back Home</a>
 	</div>

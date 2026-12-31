@@ -133,21 +133,22 @@
 		{#if categoryBreakdown.length > 0}
 			<section class="mt-xl">
 				<h2 class="text-md">Areas to Review</h2>
-				<p class="text-muted text-sm mb-md">Scam types you've missed at least once. Select one to read about it.</p>
+				<p class="text-muted text-sm mb-md">Scam types you've missed at least once. Read about one, or practice just that type.</p>
 				<div class="category-list">
 					{#each categoryBreakdown as cat}
-						<a href="/scamopedia?category={cat.categoryId}" class="category-card-link">
-							<div class="category-review-card">
-								<div class="category-review-header">
-									<span class="category-review-icon"><CategoryIcon id={cat.categoryId} size={28} /></span>
-									<div class="category-review-info">
-										<span class="category-review-name">{cat.categoryName}</span>
-										<span class="category-review-accuracy">{cat.accuracy}% accuracy ({cat.correct}/{cat.total})</span>
-									</div>
+						<div class="category-review-card">
+							<div class="category-review-header">
+								<span class="category-review-icon"><CategoryIcon id={cat.categoryId} size={28} /></span>
+								<div class="category-review-info">
+									<span class="category-review-name">{cat.categoryName}</span>
+									<span class="category-review-accuracy">{cat.accuracy}% accuracy ({cat.correct}/{cat.total})</span>
 								</div>
-								<span class="category-review-link">Read in the Scamopedia →</span>
 							</div>
-						</a>
+							<div class="category-review-links">
+								<a href="/quiz?topic={cat.categoryId}" class="category-review-link" aria-label="Practice 5 on {cat.categoryName}">Practice 5 →</a>
+								<a href="/scamopedia?category={cat.categoryId}" class="category-review-link" aria-label="Read about {cat.categoryName} in the Scamopedia">Read about it →</a>
+							</div>
+						</div>
 					{/each}
 				</div>
 			</section>
@@ -226,23 +227,18 @@
 		gap: var(--space-md);
 	}
 
-	.category-card-link {
-		text-decoration: none;
-	}
-
 	.category-review-card {
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		padding: var(--space-lg);
 		box-shadow: var(--shadow-sm);
-		transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
 	}
 
-	.category-card-link:hover .category-review-card {
-		border-color: var(--color-primary);
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-md);
+	.category-review-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--space-lg);
 	}
 
 	.category-review-header {
@@ -280,8 +276,9 @@
 		font-size: var(--font-sm);
 		color: var(--color-primary);
 		font-weight: 600;
-		display: block;
-		margin-top: var(--space-xs);
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
 	}
 
 	.btn-start-quiz {
