@@ -9,6 +9,7 @@
 	import { siteUrl, OG_IMAGE, SITE_NAME } from '$lib/site';
 
 	const QUESTIONS_PER_SESSION = 10;
+	const HALFWAY = QUESTIONS_PER_SESSION / 2;
 
 	let currentScenario: Scenario | null = $state(null);
 	let questionCount = $state(0);
@@ -92,6 +93,9 @@
 		if (currentScenario) shownIds.push(currentScenario.id);
 		if (currentScenario && !seenIds.includes(currentScenario.id)) seenIds.push(currentScenario.id);
 		if (correct) correctInSession++;
+		// How far rounds get, counted at two points. The answer itself is never sent.
+		if (questionCount === 1) trackEvent('quiz_answered: question 1');
+		if (questionCount === HALFWAY) trackEvent(`quiz_answered: question ${HALFWAY}`);
 		currentAnswered = true;
 		persist();
 	}

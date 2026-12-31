@@ -161,15 +161,15 @@
 			<ul class="privacy-facts" aria-label="About PhishFoe">
 				<li>Free</li>
 				<li>No account or sign-up</li>
-				<li>Your progress stays on your device</li>
+				<li>Your answers and progress are saved only on your device</li>
 			</ul>
 			<p class="info-text">
 				Except for the contact form below, no personal information is collected.
 			</p>
 			<p class="info-text">
 				The site uses <a href="https://usefathom.com/privacy" target="_blank" rel="noopener noreferrer" class="inline-link">Fathom Analytics</a> to count
-				page views and a few actions, like starting a quiz. Fathom doesn't use cookies or collect
-				personal data.
+				page views and a few actions, like opening an article, how far a quiz round gets, and
+				roughly how it went. Fathom doesn't use cookies or collect personal data.
 			</p>
 			<p class="info-text">
 				If you use the contact form, your name, email, and message are sent to Formspree, which
