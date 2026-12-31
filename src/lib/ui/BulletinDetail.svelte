@@ -4,6 +4,7 @@
 	import { formatDate, type BulletinEntry } from '$lib/bulletins/index.js';
 	import { categories } from '$lib/scamopedia/categories';
 	import { trackEvent } from '$lib/analytics';
+	import ShareButton from './ShareButton.svelte';
 	import VectorBadge from './VectorBadge.svelte';
 	import TargetTag from './TargetTag.svelte';
 
@@ -49,6 +50,15 @@
 	<div class="bulletin-detail-section">
 		<h2>What to do</h2>
 		<div class="what-to-do-box">{entry.whatToDo}</div>
+	</div>
+
+	<div class="bulletin-detail-section">
+		<ShareButton
+			place="bulletin"
+			title={entry.title}
+			text="Scam alert: {entry.title}"
+			path="/scams/{entry.id}"
+		/>
 	</div>
 
 	{#if category}
