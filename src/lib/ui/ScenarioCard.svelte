@@ -2,6 +2,8 @@
 	import Mail from '@lucide/svelte/icons/mail';
 	import type { Scenario } from '$lib/scenarios';
 
+	import { displayNumber } from '$lib/phone';
+
 	interface Props {
 		scenario: Scenario;
 		answerRevealed?: 'real' | 'scam' | null;
@@ -77,7 +79,7 @@
 	{:else if scenario.type === 'sms'}
 		<!-- ── SMS Mockup ── -->
 		<div class="scenario-sms-container">
-			<div class="scenario-sender-address">{scenario.renderData.senderAddress}</div>
+			<div class="scenario-sender-address">{displayNumber(scenario.renderData.senderAddress)}</div>
 			<div class="scenario-message-bubble">
 				{#each bodyParagraphs as paragraph}
 					<p>{@html renderBodyText(paragraph)}</p>
@@ -91,7 +93,7 @@
 			<div class="call-label">Voicemail</div>
 			<div class="scenario-caller-info">
 				<span class="scenario-sender-name">{scenario.renderData.senderName}</span>
-				<span class="text-muted">{scenario.renderData.senderAddress}</span>
+				<span class="text-muted">{displayNumber(scenario.renderData.senderAddress)}</span>
 			</div>
 			<div class="scenario-voicemail-box">
 				<span class="transcript-label">Transcript</span>
