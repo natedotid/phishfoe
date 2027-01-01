@@ -1,19 +1,15 @@
-import { siteUrl } from '$lib/site';
-
 /**
  * Fathom analytics helpers.
  * +layout.svelte adds the Fathom script only when VITE_FATHOM_SITE_ID is set at build time.
- * Its automatic page views are off (data-auto="false"): the layout calls trackPageview()
- * after each navigation and names the page, so every view is counted for the right one.
+ * The script counts page views and time on page by itself; this file is only for named actions.
  *
- * The script loads separately from the app, often after the first page is ready. Calls made
+ * The script loads separately from the app, often after the first page is ready. Events sent
  * before then wait in a queue. If the script never arrives (blocked, offline, or not part of
  * the build), the queue is dropped.
  */
 
 interface Fathom {
 	trackEvent: (eventName: string) => void;
-	trackPageview: (options: { url: string }) => void;
 }
 
 declare global {
@@ -65,9 +61,4 @@ function flush(fathom: Fathom): void {
 /** Count a named action. Names are fixed strings and IDs from the code, never typed text. */
 export function trackEvent(eventName: string): void {
 	whenReady((fathom) => fathom.trackEvent(eventName));
-}
-
-/** Count a view of a page, given its path without any parameters. */
-export function trackPageview(path: string): void {
-	whenReady((fathom) => fathom.trackPageview({ url: siteUrl(path) }));
 }

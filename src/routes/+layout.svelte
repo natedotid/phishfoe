@@ -8,22 +8,11 @@
 	import '../styles/globals.css';
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
-	import { afterNavigate, goto } from '$app/navigation';
-	import { trackPageview } from '$lib/analytics';
+	import { goto } from '$app/navigation';
 	import { hasMovedFlag, withoutMovedFlag } from '$lib/moved';
 	import { FATHOM_SITE_ID } from '$lib/config';
 
 	let { children } = $props();
-
-	// Count each page once it's on screen, including the first. Changes that stay on
-	// the same page, like picking a Scamopedia category, aren't new views.
-	let countedPath = '';
-	afterNavigate(({ to }) => {
-		const path = to?.url.pathname;
-		if (!path || path === countedPath) return;
-		countedPath = path;
-		trackPageview(path);
-	});
 
 	// One-time notice for visitors redirected from learn.phishfoe.com (the old
 	// address appends ?moved=1). Shown once, then the flag is stripped from the URL.
@@ -40,7 +29,10 @@
 
 <svelte:head>
 	{#if FATHOM_SITE_ID}
-		<script src="https://cdn.usefathom.com/script.js" data-site={FATHOM_SITE_ID} data-auto="false" defer></script>
+		<!-- data-spa: Fathom follows page changes itself, which is the only way it also sends the time
+		     spent on the page being left. data-canonical: use the address bar, because on a page
+		     change the canonical link still names the page being left. -->
+		<script src="https://cdn.usefathom.com/script.js" data-site={FATHOM_SITE_ID} data-spa="auto" data-canonical="false" defer></script>
 	{/if}
 </svelte:head>
 
